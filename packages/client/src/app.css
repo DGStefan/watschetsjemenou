@@ -163,6 +163,18 @@ button.secondary {
 }
 .timer.low { background: #ff5a5a; color: #fff; }
 
+.category-chip {
+  display: block;
+  width: fit-content;
+  margin: 12px auto 0;
+  font-size: 0.82rem;
+  font-weight: 800;
+  color: #4b3fb0;
+  background: #e3def9;
+  border: 2.5px solid var(--ink);
+  border-radius: 20px;
+  padding: 4px 14px;
+}
 .prompt-word {
   font-size: 1.7rem;
   font-weight: 800;
