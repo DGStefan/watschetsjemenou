@@ -268,7 +268,14 @@ export class Game {
       last.type === "drawing"
         ? { kind: "image", dataUrl: last.value }
         : { kind: "word", text: last.value };
-    return { index: this.phase, total: n, type, endsAt, prompt };
+    // Alleen de eerste tekenfase toont de categorie: dat is de enige tekenfase
+    // waarin de prompt nog het originele startwoord is (last.type === "word").
+    // Latere tekenfases tekenen een gok en de relay-/raadfases krijgen niets.
+    const category =
+      type === "draw" && last.type === "word"
+        ? dictionary.categoryFor(last.value)
+        : undefined;
+    return { index: this.phase, total: n, type, endsAt, prompt, category };
   }
 
   private lastEntry(chainIndex: number): Entry {
