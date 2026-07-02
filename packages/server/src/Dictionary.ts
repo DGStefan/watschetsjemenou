@@ -23,6 +23,8 @@ class DictionaryImpl {
   private readonly sets: WordSets;
   // Aliassen van álle woorden (alle talen/niveaus), voor de gok-controle.
   private readonly aliasByWord = new Map<string, string[]>();
+  // Categorie van álle woorden, voor de hint bij de eerste tekenfase.
+  private readonly categoryByWord = new Map<string, string>();
 
   constructor(sets: WordSets) {
     this.sets = sets;
@@ -30,6 +32,7 @@ class DictionaryImpl {
       for (const list of Object.values(byDifficulty)) {
         for (const entry of list as WordEntry[]) {
           this.aliasByWord.set(normalize(entry.word), entry.aliases ?? []);
+          this.categoryByWord.set(normalize(entry.word), entry.category);
         }
       }
     }
@@ -50,6 +53,11 @@ class DictionaryImpl {
   /** Aliassen van een bekend woord (leeg als het woord niet voorkomt). */
   aliasesFor(word: string): string[] {
     return this.aliasByWord.get(normalize(word)) ?? [];
+  }
+
+  /** Categorie van een bekend woord (undefined als het woord niet voorkomt). */
+  categoryFor(word: string): string | undefined {
+    return this.categoryByWord.get(normalize(word));
   }
 }
 

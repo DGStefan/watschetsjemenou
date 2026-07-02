@@ -28,6 +28,9 @@ export interface PhasePayload {
   type: PhaseType;
   endsAt: number; // epoch ms waarop de timer afloopt
   prompt: Prompt;
+  // Categorie (ruwe sleutel, bijv. "food-drink") van het startwoord. Alleen
+  // gezet in de eerste tekenfase, als hint voor wie het woord niet kent.
+  category?: string;
 }
 
 export interface PlayerScore {
