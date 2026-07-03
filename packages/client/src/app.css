@@ -226,18 +226,24 @@ canvas {
 }
 
 .chain {
-  border: 2.5px solid var(--ink);
+  border: none;
   border-radius: 16px;
-  padding: 14px;
+  padding: 14px 16px;
   margin-bottom: 16px;
-  background: #fbfdff;
+  background: #f3f0ff;
 }
+/* Zachte, roterende pasteltinten zodat boekjes zich onderscheiden zonder nóg
+   een witte rand-in-rand. */
+.chain.c0 { background: #ffeef4; }
+.chain.c1 { background: #e9f9f1; }
+.chain.c2 { background: #efeafe; }
+.chain.c3 { background: #fff1e2; }
 .step {
   display: flex;
   gap: 10px;
   align-items: center;
   padding: 8px 0;
-  border-top: 2px dashed #cbd9ef;
+  border-top: 2px dashed rgba(31, 45, 77, 0.18);
 }
 .step:first-of-type { border-top: none; }
 .step img {

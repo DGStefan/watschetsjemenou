@@ -39,8 +39,8 @@
     </div>
   {/if}
 
-  {#each chains as chain}
-    <div class="chain">
+  {#each chains as chain, i}
+    <div class="chain c{i % 4}">
       <h3>Boekje van {chain.owner}</h3>
       {#each chain.entries as entry}
         <div class="step">
