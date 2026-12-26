@@ -1,8 +1,9 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
+import { test, type TestContext } from "node:test";
 import type { PhasePayload, RevealChain, ScoreRow } from "@krabbelketen/shared";
 import { Game, type GameEmitter } from "./Game";
 import { Player } from "./Player";
+import { config } from "./config";
 
 /** Emitter die de fase-payloads per socket onthoudt, voor assertions. */
 class CapturingEmitter implements GameEmitter {
@@ -45,4 +46,58 @@ test("relay-fase stuurt geen categorie mee (alleen de eerste tekenfase)", () => 
   assert.equal(emitter.phases.get("sock0")?.type, "relay");
   assert.equal(emitter.phases.get("sock0")?.category, undefined);
   game.stop();
+});
+
+/**
+ * Speelt een potje met 4 spelers. In het boekje van speler 0 (startwoord
+ * "mummie") zijn de gokken `first` en `last`; de andere boekjes gaan steeds mis.
+ */
+function playMummie(t: TestContext, first: string, last: string) {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const players = makePlayers(4);
+  let result: { chains: RevealChain[]; points: number[] } | undefined;
+  const game = new Game(players, new CapturingEmitter(), (chains, scores) => {
+    result = { chains, points: scores.map((s) => s.points) };
+  });
+  game.start(["mummie", "aap", "aardappel", "fiets"]);
+
+  for (let phase = 0; phase < 4; phase++) {
+    players.forEach((player, p) => {
+      // Per fase andere onzin, anders raadt fase 3 de gok uit fase 1 goed.
+      let value = phase % 2 === 0 ? "tekening" : (phase === 1 ? "q" : "z").repeat(12);
+      // In fase i werkt speler i aan het boekje van speler 0.
+      if (p === phase && phase === 1) value = first;
+      if (p === phase && phase === 3) value = last;
+      game.submit(player.id, value);
+    });
+    t.mock.timers.tick(config.passMs);
+  }
+  assert.ok(result, "potje is niet afgerond");
+  const guesses = result.chains[0].entries.filter((e) => e.type === "guess");
+  return { matches: guesses.map((g) => g.match), points: result.points };
+}
+
+test("afgedwaald, maar de laatste raadt alsnog het startwoord: goed + punten", (t) => {
+  const { matches, points } = playMummie(t, "spook", "mummie");
+  assert.deepEqual(matches, ["wrong", "exact"]);
+  // speler 0: woord overleefd; speler 2: tekenaar; speler 3: rader
+  assert.deepEqual(points, [4, 0, 2, 2]);
+});
+
+test("mummy telt als goed voor mummie, en andersom", (t) => {
+  const { matches, points } = playMummie(t, "mummy", "mummie");
+  assert.deepEqual(matches, ["exact", "exact"]);
+  assert.deepEqual(points, [6, 2, 2, 2]);
+});
+
+test("het afgedwaalde woord goed raden blijft goed, zonder startwoord-bonus", (t) => {
+  const { matches, points } = playMummie(t, "spook", "spook");
+  assert.deepEqual(matches, ["wrong", "exact"]);
+  assert.deepEqual(points, [0, 0, 2, 2]);
+});
+
+test("een gok die nergens op lijkt blijft fout", (t) => {
+  const { matches, points } = playMummie(t, "spook", "vrachtwagen");
+  assert.deepEqual(matches, ["wrong", "wrong"]);
+  assert.deepEqual(points, [0, 0, 0, 0]);
 });

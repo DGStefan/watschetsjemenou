@@ -10,7 +10,7 @@ import type {
 } from "@krabbelketen/shared";
 import { Player } from "./Player";
 import { dictionary } from "./Dictionary";
-import { matchGuess } from "./matching";
+import { bestMatch } from "./matching";
 import { config } from "./config";
 
 /**
@@ -189,17 +189,17 @@ export class Game {
         let match: MatchResult | undefined;
         if (entry.type === "guess") {
           // Een gok hoort bij de tekening ervoor (k-1), die op zijn beurt
-          // gemaakt is van het woord daarvoor (k-2).
+          // gemaakt is van het woord daarvoor (k-2). Is de keten onderweg
+          // afgedwaald, dan telt het oorspronkelijke startwoord ook als goed.
           const source = entries[k - 2];
           const drawer = entries[k - 1]?.by ?? null;
           if (source) {
-            const outcome = matchGuess(
+            match = bestMatch(
               entry.value,
-              source.value,
-              dictionary.aliasesFor(source.value),
+              [source.value, seed.value],
+              (word) => dictionary.aliasesFor(word),
             );
-            match = outcome.result;
-            if (isGood(outcome.result)) {
+            if (isGood(match)) {
               // Tekening goed geraden door de speler na je:
               // de tekenaar én de rader krijgen punten.
               add(drawer, config.points.correctGuessDrawer);
@@ -219,12 +219,10 @@ export class Game {
       // gok met het startwoord -> bonus voor de eigenaar van het boekje.
       const lastGuess = [...entries].reverse().find((e) => e.type === "guess");
       if (lastGuess) {
-        const survived = matchGuess(
-          lastGuess.value,
-          seed.value,
-          dictionary.aliasesFor(seed.value),
+        const survived = bestMatch(lastGuess.value, [seed.value], (word) =>
+          dictionary.aliasesFor(word),
         );
-        if (isGood(survived.result)) {
+        if (isGood(survived)) {
           add(chain.owner, config.points.wordSurvived);
         }
       }

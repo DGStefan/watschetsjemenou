@@ -161,7 +161,8 @@ wijziging even opnieuw bouwen (`npm run build`) of de dev-server herstarten.
 ## Scoring
 
 Bij de onthulling wordt elke gok vergeleken met het woord dat de getekende
-afbeelding moest voorstellen. De vergelijking is mild: hoofdletters, accenten en
+afbeelding moest voorstellen. Is een boekje onderweg afgedwaald en raadt iemand
+alsnog het oorspronkelijke startwoord, dan telt dat ook als goed. De vergelijking is mild: hoofdletters, accenten en
 een lidwoord ("de/het/een") tellen niet mee, een alias geldt als goed, en een
 kleine tikfout (zoals een omgewisselde of vergeten letter) telt mee als goed
 geraden. Op het onthullingsscherm zie je per gok een badge (✓ goed / ≈ bijna /

@@ -84,3 +84,20 @@ export function matchGuess(
     ? { result: "close", distance: best }
     : { result: "wrong", distance: best };
 }
+
+/**
+ * Vergelijkt een gok met meerdere woorden die goed gerekend mogen worden en
+ * geeft de gunstigste uitkomst terug (exact > close > wrong).
+ */
+export function bestMatch(
+  guess: string,
+  targets: string[],
+  aliasesFor: (word: string) => string[],
+): MatchResult {
+  const results = targets.map(
+    (target) => matchGuess(guess, target, aliasesFor(target)).result,
+  );
+  if (results.includes("exact")) return "exact";
+  if (results.includes("close")) return "close";
+  return "wrong";
+}
