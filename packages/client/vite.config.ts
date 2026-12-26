@@ -19,12 +19,14 @@ export default defineConfig({
     __GIT_SHA__: JSON.stringify(gitSha),
   },
   server: {
-    port: 5173,
+    // Eigen poorten, zodat dit naast andere Vite-projecten kan draaien.
+    port: 5180,
+    strictPort: true, // liever een duidelijke fout dan stilletjes een andere poort
     host: true, // luister ook op je netwerk-IP, zodat andere apparaten erbij kunnen
-    // In dev draait de client hier en praat met de server op poort 3000.
+    // In dev draait de client hier en praat met de server op poort 3100.
     proxy: {
       "/socket.io": {
-        target: "http://localhost:3000",
+        target: "http://localhost:3100",
         ws: true,
       },
     },

@@ -81,15 +81,15 @@ npm run dev
 
 Dit start twee dingen tegelijk:
 
-- de **server** op poort 3000 (herstart automatisch bij wijzigingen),
-- de **Vite-dev-server** voor de client op <http://localhost:5173>.
+- de **server** op poort 3100 (herstart automatisch bij wijzigingen),
+- de **Vite-dev-server** voor de client op <http://localhost:5180>.
 
-Open <http://localhost:5173>. Vite stuurt de socket-verbinding automatisch door
-naar de server op 3000. Wijzigingen in Svelte-componenten zie je meteen.
+Open <http://localhost:5180>. Vite stuurt de socket-verbinding automatisch door
+naar de server op 3100. Wijzigingen in Svelte-componenten zie je meteen.
 
 ### Testen met twee spelers
 
-Open <http://localhost:5173> in een gewoon tabblad én in een incognito-venster,
+Open <http://localhost:5180> in een gewoon tabblad én in een incognito-venster,
 vul dezelfde spelcode in (`TEST`), en start vanuit de wachtkamer. Met 2 spelers
 is een potje kort (teken → raad → onthulling); met 4+ krijg je de lange
 afdwalingen.
