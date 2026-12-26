@@ -34,6 +34,9 @@ interface Chain {
   entries: Entry[];
 }
 
+/** Invulling voor een speler die geen gok instuurde; telt nooit als goed. */
+const NO_GUESS = "(niets)";
+
 /** De punten die één speler in één potje verdiende. */
 export interface RoundScore {
   id: string;
@@ -148,7 +151,7 @@ export class Game {
         const chainIndex = Game.mod(p - i, n);
         let value = this.submissions.get(player.id);
         if (value === undefined || value === "") {
-          value = type === "draw" ? "" : "(niets)";
+          value = type === "draw" ? "" : NO_GUESS;
         }
         this.chains[chainIndex].entries.push({
           type: type === "draw" ? "drawing" : "guess",
@@ -180,6 +183,10 @@ export class Game {
     };
 
     const isGood = (r: MatchResult) => r === "exact" || r === "close";
+    const compare = (guess: string, targets: string[]): MatchResult =>
+      guess === NO_GUESS
+        ? "wrong"
+        : bestMatch(guess, targets, (word) => dictionary.aliasesFor(word));
 
     const chains: RevealChain[] = this.chains.map((chain) => {
       const entries = chain.entries;
@@ -194,16 +201,17 @@ export class Game {
           const source = entries[k - 2];
           const drawer = entries[k - 1]?.by ?? null;
           if (source) {
-            match = bestMatch(
-              entry.value,
-              [source.value, seed.value],
-              (word) => dictionary.aliasesFor(word),
-            );
+            match = compare(entry.value, [source.value, seed.value]);
             if (isGood(match)) {
-              // Tekening goed geraden door de speler na je:
-              // de tekenaar én de rader krijgen punten.
-              add(drawer, config.points.correctGuessDrawer);
               add(entry.by, config.points.correctGuessGuesser);
+              // De tekenaar verdient alleen iets als zíjn woord geraden is,
+              // of als dat woord zelf al op het startwoord neerkwam (mummy).
+              const drawnWordGuessed =
+                isGood(compare(entry.value, [source.value])) ||
+                isGood(compare(source.value, [seed.value]));
+              if (drawnWordGuessed) {
+                add(drawer, config.points.correctGuessDrawer);
+              }
             }
           }
         }
@@ -219,10 +227,7 @@ export class Game {
       // gok met het startwoord -> bonus voor de eigenaar van het boekje.
       const lastGuess = [...entries].reverse().find((e) => e.type === "guess");
       if (lastGuess) {
-        const survived = bestMatch(lastGuess.value, [seed.value], (word) =>
-          dictionary.aliasesFor(word),
-        );
-        if (isGood(survived)) {
+        if (isGood(compare(lastGuess.value, [seed.value]))) {
           add(chain.owner, config.points.wordSurvived);
         }
       }

@@ -1,0 +1,49 @@
+import assert from "node:assert/strict";
+import { test } from "node:test";
+import type { PhasePayload, RevealChain } from "@krabbelketen/shared";
+import { config } from "./config";
+import type { Shuffle } from "./Deck";
+import type { GameEmitter } from "./Game";
+import { Room } from "./Room";
+
+test("elk potje krijgt een nieuw geschudde doorgeefvolgorde", (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const ids = ["a", "b", "c", "d"];
+  const orders = [
+    ["c", "a", "d", "b"],
+    ["b", "d", "a", "c"],
+  ];
+  let round = 0;
+  const shuffle = ((items: readonly { id: string }[]) =>
+    orders[round++].map((id) => items.find((p) => p.id === id)!)) as Shuffle;
+
+  let chains: RevealChain[] = [];
+  const emitter: GameEmitter = {
+    sendPhase: (_socketId: string, _payload: PhasePayload) => {},
+    sendPassing: () => {},
+    sendReveal: (c) => {
+      chains = c;
+    },
+  };
+
+  const room = new Room("TEST", shuffle);
+  for (const id of ids) room.addPlayer(id, `sock-${id}`, id, "a01");
+
+  for (const order of orders) {
+    room.startGame(emitter);
+    for (let phase = 0; phase < ids.length; phase++) {
+      for (const id of ids) room.submit(id, "x");
+      t.mock.timers.tick(config.passMs);
+    }
+    assert.equal(room.status, "reveal");
+    // Het eerste boekje gaat precies in de geschudde volgorde rond, en elk
+    // boekje komt nog steeds bij iedereen langs.
+    assert.deepEqual(chains[0].entries.slice(1).map((e) => e.by), order);
+    for (const chain of chains) {
+      assert.deepEqual(chain.entries.slice(1).map((e) => e.by).sort(), ids);
+    }
+    // De lobby zelf verandert niet van volgorde.
+    assert.deepEqual(room.waitingPayload().players, ids);
+    room.resetToWaiting();
+  }
+});

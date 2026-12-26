@@ -6,7 +6,7 @@ import type {
 } from "@krabbelketen/shared";
 import { Player } from "./Player";
 import { Game, type GameEmitter } from "./Game";
-import { Deck } from "./Deck";
+import { Deck, fisherYates, type Shuffle } from "./Deck";
 import { dictionary } from "./Dictionary";
 import { config } from "./config";
 
@@ -32,7 +32,10 @@ export class Room {
   // rooms die te lang stil zijn.
   lastActivity = Date.now();
 
-  constructor(public readonly code: string) {}
+  constructor(
+    public readonly code: string,
+    private readonly shuffle: Shuffle = fisherYates,
+  ) {}
 
   /** Markeer activiteit, zodat de room niet als inactief wordt opgeruimd. */
   touch(now: number): void {
@@ -115,8 +118,10 @@ export class Room {
     if (this.status === "playing" || !this.canStart) return;
     this.status = "playing";
     this.lastReveal = null;
-    // Snapshot van de huidige spelers; de Game houdt deze referenties vast.
-    this.game = new Game([...this.players], emitter, (chains, roundScores) => {
+    // Snapshot van de huidige spelers; de Game houdt deze referenties vast. De
+    // volgorde bepaalt wie aan wie doorgeeft, dus elk potje opnieuw schudden.
+    // De lobby-volgorde (this.players) blijft ongewijzigd.
+    this.game = new Game(this.shuffle(this.players), emitter, (chains, roundScores) => {
       // Tel de ronde-punten op bij het lobby-totaal.
       for (const rs of roundScores) {
         this.totals.set(rs.id, (this.totals.get(rs.id) ?? 0) + rs.points);

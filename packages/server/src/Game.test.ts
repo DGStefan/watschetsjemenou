@@ -80,8 +80,9 @@ function playMummie(t: TestContext, first: string, last: string) {
 test("afgedwaald, maar de laatste raadt alsnog het startwoord: goed + punten", (t) => {
   const { matches, points } = playMummie(t, "spook", "mummie");
   assert.deepEqual(matches, ["wrong", "exact"]);
-  // speler 0: woord overleefd; speler 2: tekenaar; speler 3: rader
-  assert.deepEqual(points, [4, 0, 2, 2]);
+  // speler 0: startwoord klopt aan het eind; speler 3: rader. Speler 2 tekende
+  // "spook" en dat is niet geraden, dus die krijgt niets.
+  assert.deepEqual(points, [4, 0, 0, 2]);
 });
 
 test("mummy telt als goed voor mummie, en andersom", (t) => {
@@ -98,6 +99,12 @@ test("het afgedwaalde woord goed raden blijft goed, zonder startwoord-bonus", (t
 
 test("een gok die nergens op lijkt blijft fout", (t) => {
   const { matches, points } = playMummie(t, "spook", "vrachtwagen");
+  assert.deepEqual(matches, ["wrong", "wrong"]);
+  assert.deepEqual(points, [0, 0, 0, 0]);
+});
+
+test("twee keer niets invullen levert geen punten op", (t) => {
+  const { matches, points } = playMummie(t, "", "");
   assert.deepEqual(matches, ["wrong", "wrong"]);
   assert.deepEqual(points, [0, 0, 0, 0]);
 });

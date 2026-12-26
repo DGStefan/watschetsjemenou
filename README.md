@@ -8,7 +8,7 @@ Socket.IO-server die gedeelde types gebruiken.
 
 Een potje bestaat uit fases; in elke fase werken alle spelers tegelijk. Elke
 speler heeft een eigen "boekje" dat na elke fase doorschuift naar de volgende
-speler.
+speler. De doorgeefvolgorde wordt elk potje opnieuw willekeurig bepaald.
 
 1. **Tekenfase** — iedereen krijgt een geheim woord en tekent het (met timer).
 2. **Doorgeven** — kort tussenscherm, elke tekening schuift door.
@@ -162,10 +162,11 @@ wijziging even opnieuw bouwen (`npm run build`) of de dev-server herstarten.
 
 Bij de onthulling wordt elke gok vergeleken met het woord dat de getekende
 afbeelding moest voorstellen. Is een boekje onderweg afgedwaald en raadt iemand
-alsnog het oorspronkelijke startwoord, dan telt dat ook als goed. De vergelijking is mild: hoofdletters, accenten en
-een lidwoord ("de/het/een") tellen niet mee, een alias geldt als goed, en een
-kleine tikfout (zoals een omgewisselde of vergeten letter) telt mee als goed
-geraden. Op het onthullingsscherm zie je per gok een badge (✓ goed / ≈ bijna /
+alsnog het oorspronkelijke startwoord, dan telt dat voor de rader ook als goed;
+de tekenaar krijgt dan niets, want zijn woord is niet geraden. De vergelijking is
+mild: hoofdletters, accenten en een lidwoord ("de/het/een") tellen niet mee, een
+alias geldt als goed, en een kleine tikfout (zoals een omgewisselde of vergeten
+letter) telt mee als goed geraden. Op het onthullingsscherm zie je per gok een badge (✓ goed / ≈ bijna /
 ✗ mis).
 
 Punten worden zo verdeeld:
