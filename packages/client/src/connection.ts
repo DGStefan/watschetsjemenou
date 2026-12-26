@@ -56,6 +56,8 @@ export const actions = {
     socket.emit("setDifficulty", { difficulty }),
   start: () => socket.emit("start"),
   submit: (value: string) => socket.emit("submit", { value }),
+  // Toch nog verder tekenen of raden: trek je inzending weer in.
+  unsubmit: () => socket.emit("unsubmit"),
   // Alleen jíj gaat terug naar de lobby; de anderen blijven op de onthulling.
   backToLobby: () => {
     socket.emit("newgame");

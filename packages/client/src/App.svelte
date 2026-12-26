@@ -1,6 +1,7 @@
 <script lang="ts">
   import { game } from "./stores";
   import Lobby from "./components/Lobby.svelte";
+  import InstallApp from "./components/InstallApp.svelte";
   import Waiting from "./components/Waiting.svelte";
   import DrawPhase from "./components/DrawPhase.svelte";
   import GuessPhase from "./components/GuessPhase.svelte";
@@ -14,6 +15,7 @@
 
 {#if $game.screen === "lobby"}
   <Lobby />
+  <InstallApp />
 {:else if $game.screen === "waiting"}
   <Waiting />
 {:else if $game.screen === "phase"}

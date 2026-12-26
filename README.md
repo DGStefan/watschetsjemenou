@@ -17,6 +17,9 @@ speler. De doorgeefvolgorde wordt elk potje opnieuw willekeurig bepaald.
    zodat elk boekje bij iedereen langskomt.
 5. **Onthulling** — alle boekjes naast elkaar.
 
+Al klaar, maar toch nog iets aanpassen? Zolang de tijd loopt en nog niet iedereen
+klaar is, kun je verder tekenen of je antwoord wijzigen.
+
 Je ziet altijd alleen wat je voorganger doorgaf, nooit het oorspronkelijke woord
 van een andermans boekje — de server bewaakt dat.
 
@@ -136,6 +139,18 @@ instances "sticky sessions" nodig, en dat wil je nu niet.
 > Let op: de spelstaat zit in het geheugen. Bij een nieuwe deploy of herstart
 > zijn lopende potjes weg — voor een hobby-spel prima.
 
+## Installeren als app
+
+Het spel is vanuit de browser te installeren (`public/manifest.webmanifest`):
+
+- **Android / Chrome / Edge**: de knop "Installeer als app" op het startscherm.
+- **iPhone / iPad**: Deel → "Zet op beginscherm".
+- **Mac (Safari)**: Archief → "Voeg toe aan Dock".
+
+Chrome en Edge installeren alleen via HTTPS of `localhost`, dus niet via een
+netwerk-IP tijdens het ontwikkelen. Er is bewust geen service worker: zonder
+server valt er niets te spelen, en zo heeft iedereen altijd de nieuwste versie.
+
 ## Moeilijkheidsgraden
 
 Er zijn twee woordenlijsten, te kiezen in de wachtkamer. De keuze is **gedeeld**:
@@ -165,7 +180,7 @@ afbeelding moest voorstellen. Is een boekje onderweg afgedwaald en raadt iemand
 alsnog het oorspronkelijke startwoord, dan telt dat voor de rader ook als goed;
 de tekenaar krijgt dan niets, want zijn woord is niet geraden. De vergelijking is
 mild: hoofdletters, accenten en een lidwoord ("de/het/een") tellen niet mee, een
-alias geldt als goed, en een kleine tikfout (zoals een omgewisselde of vergeten
+alias geldt als goed, -y en -ie aan het eind zijn gelijk (lolly/lollie), en een kleine tikfout (zoals een omgewisselde of vergeten
 letter) telt mee als goed geraden. Op het onthullingsscherm zie je per gok een badge (✓ goed / ≈ bijna /
 ✗ mis).
 

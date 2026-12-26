@@ -31,6 +31,8 @@ export interface ClientToServerEvents {
   setDifficulty: (payload: StartPayload) => void;
   start: () => void;
   submit: (payload: SubmitPayload) => void;
+  // Trek je inzending in zolang de fase nog loopt (toch verder tekenen/raden).
+  unsubmit: () => void;
   newgame: () => void;
   // Verlaat de huidige room bewust (terug naar het beginscherm).
   leave: () => void;

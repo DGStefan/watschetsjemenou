@@ -1,23 +1,30 @@
 <script lang="ts">
   import { onMount } from "svelte";
 
-  // Lijndiktes in canvas-pixels; `dot` is de grootte van het bolletje op de knop.
+  // Diktes in canvas-pixels; de gum is iets dikker dan de pen. `dot` is de grootte van het bolletje op de knop.
   const SIZES = [
-    { label: "Dun", width: 4, dot: 5 },
-    { label: "Normaal", width: 10, dot: 11 },
-    { label: "Dik", width: 24, dot: 20 },
+    { label: "Dun", width: 4, eraser: 8, dot: 5 },
+    { label: "Normaal", width: 10, eraser: 16, dot: 11 },
+    { label: "Dik", width: 24, eraser: 36, dot: 20 },
   ];
+
+  // Zoveel stappen kun je terug (elke stap is ~2 MB beeldgeheugen).
+  const MAX_UNDO = 20;
+
+  // Vergrendeld zolang de tekening is ingestuurd.
+  export let locked = false;
 
   let canvas: HTMLCanvasElement;
   let ctx: CanvasRenderingContext2D;
   let color = "#222222";
-  let lineWidth = SIZES[1].width;
-  let erasing = false; // de gum gebruikt dezelfde dikte als de pen
+  let size = SIZES[1];
+  let erasing = false;
   let drawing = false;
   let last: { x: number; y: number } | null = null;
+  let history: ImageData[] = []; // het beeld van vóór elke streek of wisactie
 
   onMount(() => {
-    ctx = canvas.getContext("2d")!;
+    ctx = canvas.getContext("2d", { willReadFrequently: true })!;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
   });
@@ -27,7 +34,27 @@
     return canvas.toDataURL("image/png");
   }
 
-  export function clear(): void {
+  function remember(): void {
+    const image = ctx.getImageData(0, 0, canvas.width, canvas.height);
+    history = [...history, image].slice(-MAX_UNDO);
+  }
+
+  function undo(): void {
+    const image = history[history.length - 1];
+    if (locked || !image) return;
+    end();
+    ctx.putImageData(image, 0, 0);
+    history = history.slice(0, -1);
+  }
+
+  function onKeydown(e: KeyboardEvent) {
+    if (!(e.ctrlKey || e.metaKey) || e.shiftKey || e.key.toLowerCase() !== "z") return;
+    e.preventDefault();
+    undo();
+  }
+
+  function clear(): void {
+    remember();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     erasing = false; // op een leeg vel wil je weer tekenen
   }
@@ -42,6 +69,8 @@
   }
 
   function start(e: MouseEvent | TouchEvent) {
+    if (locked) return;
+    remember();
     drawing = true;
     last = pos(e);
     dot(last); // één tik zet (of gumt) meteen een stip
@@ -53,14 +82,14 @@
     ctx.globalCompositeOperation = erasing ? "destination-out" : "source-over";
     ctx.strokeStyle = color;
     ctx.fillStyle = color;
-    ctx.lineWidth = lineWidth;
+    ctx.lineWidth = erasing ? size.eraser : size.width;
   }
 
   // Een lijn zonder lengte wordt niet getekend, vandaar een los rondje.
   function dot(at: { x: number; y: number }) {
     applyTool();
     ctx.beginPath();
-    ctx.arc(at.x, at.y, lineWidth / 2, 0, Math.PI * 2);
+    ctx.arc(at.x, at.y, ctx.lineWidth / 2, 0, Math.PI * 2);
     ctx.fill();
   }
 
@@ -73,7 +102,7 @@
   }
 
   function move(e: MouseEvent | TouchEvent) {
-    if (!drawing || !last) return;
+    if (locked || !drawing || !last) return;
     const p = pos(e);
     stroke(last, p);
     last = p;
@@ -85,7 +114,10 @@
   }
 </script>
 
+<svelte:window on:keydown={onKeydown} />
+
 <canvas
+  class:locked
   bind:this={canvas}
   width="800"
   height="600"
@@ -98,7 +130,7 @@
   on:touchend={end}
 ></canvas>
 
-<div class="toolbar">
+<fieldset class="toolbar" disabled={locked}>
   <!-- Een kleur kiezen betekent: weer tekenen. -->
   <input
     type="color"
@@ -107,16 +139,16 @@
     aria-label="Kleur"
   />
   <div class="sizes" role="group" aria-label="Lijndikte">
-    {#each SIZES as size}
+    {#each SIZES as option}
       <button
         class="tool"
-        class:active={lineWidth === size.width}
-        aria-label={size.label}
-        aria-pressed={lineWidth === size.width}
-        title={size.label}
-        on:click={() => (lineWidth = size.width)}
+        class:active={size === option}
+        aria-label={option.label}
+        aria-pressed={size === option}
+        title={option.label}
+        on:click={() => (size = option)}
       >
-        <span class="dot" style="width: {size.dot}px; height: {size.dot}px"></span>
+        <span class="dot" style="width: {option.dot}px; height: {option.dot}px"></span>
       </button>
     {/each}
   </div>
@@ -126,11 +158,26 @@
     aria-pressed={erasing}
     on:click={() => (erasing = !erasing)}>Gum</button
   >
-  <button class="secondary clear" on:click={clear}>Alles wissen</button>
-</div>
+  <button
+    class="secondary undo"
+    disabled={history.length === 0}
+    aria-label="Ongedaan maken"
+    title="Ongedaan maken"
+    on:click={undo}>↶ Undo</button
+  >
+  <button class="secondary" on:click={clear}>Alles wissen</button>
+</fieldset>
 
 <style>
-  .toolbar { flex-wrap: wrap; }
+  .toolbar {
+    flex-wrap: wrap;
+    min-width: 0;
+    margin: 12px 0 0;
+    padding: 0;
+    border: none;
+  }
+  .toolbar:disabled { opacity: 0.45; }
+  .locked { cursor: default; }
   .sizes { display: flex; gap: 6px; }
   .tool {
     display: flex;
@@ -150,5 +197,6 @@
   .tool.gum { width: auto; padding: 0 12px; }
   .tool.active { background: var(--purple); color: #fff; }
   .dot { border-radius: 50%; background: currentColor; }
-  .clear { margin-left: auto; }
+  .undo { margin-left: auto; }
+  .undo:disabled { background: #fff; color: #8a97b3; box-shadow: 3px 3px 0 #8a97b3; }
 </style>

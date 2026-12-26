@@ -153,6 +153,10 @@ export class Room {
     this.game?.submit(id, value);
   }
 
+  unsubmit(id: string): void {
+    this.game?.unsubmit(id);
+  }
+
   resetToWaiting(): void {
     this.game?.stop();
     this.game = null;

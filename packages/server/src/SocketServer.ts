@@ -152,6 +152,16 @@ export class SocketServer {
       if (player) r.submit(player.id, value);
     });
 
+    socket.on("unsubmit", () => {
+      const code = socket.data.room;
+      if (!code) return;
+      const r = this.rooms.get(code);
+      if (!r) return;
+      r.touch(Date.now());
+      const player = r.getPlayerBySocket(socket.id);
+      if (player) r.unsubmit(player.id);
+    });
+
     // "Terug naar de lobby" vanaf het onthullingsscherm. Mag een lopend potje
     // niet onderbreken; de spelers die nog kijken laten we met rust (de client
     // blijft op de onthulling tot ze zelf teruggaan).

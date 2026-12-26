@@ -96,6 +96,12 @@ export class Game {
     if (this.submissions.size >= this.players.length) this.endPhase();
   }
 
+  /** Inzending intrekken; kan alleen zolang de fase nog loopt. */
+  unsubmit(playerId: string): void {
+    if (!this.accepting) return;
+    this.submissions.delete(playerId);
+  }
+
   /** Lopende timers stoppen (bij afbreken / nieuw potje). */
   stop(): void {
     this.clearTimer();

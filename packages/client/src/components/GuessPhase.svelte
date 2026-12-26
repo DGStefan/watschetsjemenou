@@ -5,6 +5,7 @@
 
   let guess = "";
   let submitted = false;
+  let timeUp = false; // na de tijd kun je je antwoord niet meer aanpassen
 
   $: phase = $game.phase!;
 
@@ -13,12 +14,22 @@
     submitted = true;
     actions.submit(guess.trim());
   }
+
+  function resume() {
+    submitted = false;
+    actions.unsubmit();
+  }
+
+  function onTimeUp() {
+    timeUp = true;
+    submit();
+  }
 </script>
 
 <div class="card">
   <div class="phase-head">
     <span class="tag">Fase {phase.index + 1}/{phase.total} · Raden</span>
-    <Timer endsAt={phase.endsAt} on:timeup={submit} />
+    <Timer endsAt={phase.endsAt} on:timeup={onTimeUp} />
   </div>
 
   {#if phase.prompt.kind === "image"}
@@ -28,6 +39,7 @@
   <input
     type="text"
     bind:value={guess}
+    readonly={submitted}
     maxlength="40"
     placeholder="Wat zie je hier? Typ je antwoord…"
     on:keydown={(e) => e.key === "Enter" && submit()}
@@ -37,5 +49,8 @@
 
   {#if submitted}
     <p class="status">✅ Verstuurd! Even wachten op de anderen…</p>
+    {#if !timeUp}
+      <button class="secondary" on:click={resume}>Antwoord aanpassen</button>
+    {/if}
   {/if}
 </div>

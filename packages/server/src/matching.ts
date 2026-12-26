@@ -5,11 +5,14 @@ const ARTICLES = new Set(["de", "het", "een"]);
 /**
  * Maakt een gok of woord vergelijkbaar: kleine letters, accenten eraf,
  * leestekens weg, en een eventueel lidwoord ("de/het/een") vooraan eraf.
+ * Een -y aan het eind wordt -ie, want dat is hetzelfde woord in een andere
+ * spelling: lolly/lollie, mummy/mummie, hockey/hockie (ook lolly's/lollies).
  */
 export function normalize(input: string): string {
   let text = input.toLowerCase().trim();
   text = text.normalize("NFD").replace(/[̀-ͯ]/g, ""); // accenten weg
   text = text.replace(/[^a-z0-9\s]/g, " ").replace(/\s+/g, " ").trim();
+  text = text.replace(/([b-df-hj-np-tv-xz])e?y(?: ?(s))?\b/g, "$1ie$2");
   const parts = text.split(" ");
   if (parts.length > 1 && ARTICLES.has(parts[0])) parts.shift();
   return parts.join(" ");

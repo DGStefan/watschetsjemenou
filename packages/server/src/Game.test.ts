@@ -108,3 +108,36 @@ test("twee keer niets invullen levert geen punten op", (t) => {
   assert.deepEqual(matches, ["wrong", "wrong"]);
   assert.deepEqual(points, [0, 0, 0, 0]);
 });
+
+test("inzending intrekken: de fase wacht en de nieuwe inzending telt", (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const players = makePlayers(2);
+  const emitter = new CapturingEmitter();
+  let chains: RevealChain[] = [];
+  const game = new Game(players, emitter, (c) => {
+    chains = c;
+  });
+  game.start(["aap", "beer"]);
+
+  game.submit("id0", "eerste");
+  game.unsubmit("id0");
+  game.submit("id1", "x");
+  t.mock.timers.tick(config.passMs);
+  assert.equal(emitter.phases.get("sock0")?.index, 0, "fase had moeten wachten");
+
+  game.submit("id0", "tweede");
+  game.unsubmit("id0"); // te laat: iedereen was klaar, de fase is voorbij
+  t.mock.timers.tick(config.passMs);
+  assert.equal(emitter.phases.get("sock0")?.index, 1);
+
+  game.submit("id0", "a");
+  game.submit("id1", "b");
+  t.mock.timers.tick(config.passMs);
+  assert.equal(chains[0].entries[1].value, "tweede");
+});
+
+test("lollie/lolly na afdwalen: rader en tekenaar krijgen punten", (t) => {
+  const { matches, points } = playMummie(t, "Lollie", "Lolly");
+  assert.deepEqual(matches, ["wrong", "exact"]);
+  assert.deepEqual(points, [0, 0, 2, 2]);
+});
