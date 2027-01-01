@@ -237,7 +237,11 @@ async function drawHeader(ctx: Ctx, chain: RevealChain) {
 
   ctx.drawImage(await loadAvatar(chain.avatar), MARGIN, MARGIN, HEADER, HEADER);
   const left = MARGIN + HEADER + 18;
-  ctx.fillText(fit(ctx, `Boekje van ${chain.owner}`, 46, logo - left - 30), left, middle);
+  ctx.fillText(fit(ctx, `Boekje van ${chain.owner}`, 44, logo - left - 30), left, middle - 14);
+  const date = new Date().toLocaleDateString("nl-NL", { day: "numeric", month: "long", year: "numeric" });
+  ctx.fillStyle = MUTED;
+  setFont(ctx, 26, 500);
+  ctx.fillText(date, left, middle + 25);
 }
 
 /** Het hele boekje als PNG-bestand, met onderaan het adres van het spel. */
