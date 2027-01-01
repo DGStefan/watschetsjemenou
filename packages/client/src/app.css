@@ -258,6 +258,17 @@ canvas {
 .step .by { color: var(--muted); font-size: 0.78rem; }
 .seed { font-weight: 800; color: #4b3fb0; }
 
+/* Telefoon: kleinere marges, zodat de inhoud de breedte krijgt. */
+@media (max-width: 600px) {
+  #app { padding: 14px 12px 28px; }
+  h1 {
+    margin: 2px 0 12px;
+    font-size: min(2rem, 9vw); /* ook met grote letters op één regel */
+    white-space: nowrap;
+  }
+  .card { padding: 16px; }
+}
+
 /* Telefoon: tijdens het spelen gaat de ruimte naar de tekening. */
 @media (max-width: 600px) {
   body.playing #app { padding: 8px; }
