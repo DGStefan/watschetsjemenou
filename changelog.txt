@@ -14,7 +14,7 @@ Nieuw
 - Eén speler is de leider en start het spel.
 - Nodig anderen uit met een link, met een plaatje erbij.
 - Een nieuw beginscherm en een nieuw logo: Krabbel.
-- Nieuwe avatars: mensen en mislukte dieren.
+- Nieuwe avatars: dieren en mensen.
 - Je krijgt een melding als een spelcode niet bestaat.
 
 Gewijzigd

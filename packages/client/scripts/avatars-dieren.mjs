@@ -1,4 +1,4 @@
-// Tekent de avatarset "Mislukte dieren" (public/avatars/d01.svg enz.): expres
+// Tekent de avatarset "Dieren" (public/avatars/d01.svg enz.): expres
 // knullig, met bibberlijnen, scheve ogen en kleur die net naast de lijn valt.
 // Een dier toevoegen: zet het achteraan in ANIMALS en draai in packages/client
 //   node scripts/avatars-dieren.mjs
