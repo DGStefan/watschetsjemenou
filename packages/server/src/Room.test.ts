@@ -47,3 +47,21 @@ test("elk potje krijgt een nieuw geschudde doorgeefvolgorde", (t) => {
     room.resetToWaiting();
   }
 });
+
+test("een weggevallen speler doet niet mee aan het volgende potje", () => {
+  const emitter: GameEmitter = {
+    sendPhase: () => {},
+    sendPassing: () => {},
+    sendReveal: () => {},
+  };
+  const room = new Room("TEST");
+  for (const id of ["a", "b", "c"]) room.addPlayer(id, `sock-${id}`, id, "a01");
+  room.startGame(emitter);
+  room.getPlayer("b")!.markGone();
+  room.getPlayer("c")!.markGone();
+  room.getPlayer("c")!.reconnect("sock-c2"); // op tijd terug: blijft
+  assert.ok(room.getPlayer("b"), "tijdens het potje blijft de plek bestaan");
+
+  room.resetToWaiting();
+  assert.deepEqual(room.waitingPayload().players, ["a", "c"]);
+});

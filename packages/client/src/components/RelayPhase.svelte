@@ -3,7 +3,7 @@
   import { actions } from "../connection";
   import Timer from "./Timer.svelte";
 
-  let submitted = false;
+  let submitted = $game.phase!.submission !== undefined;
 
   $: phase = $game.phase!;
 

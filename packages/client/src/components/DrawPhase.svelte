@@ -6,7 +6,9 @@
   import DrawingBoard from "./DrawingBoard.svelte";
 
   let board: DrawingBoard;
-  let submitted = false;
+  // Na een refresh: was je al klaar, dan krijg je je eigen tekening terug.
+  const restored = $game.phase!.submission;
+  let submitted = restored !== undefined;
   let timeUp = false; // na de tijd kun je je tekening niet meer terugpakken
 
   $: phase = $game.phase!;
@@ -42,7 +44,7 @@
     <div class="prompt-word">{phase.prompt.text}</div>
   {/if}
 
-  <DrawingBoard bind:this={board} locked={submitted} />
+  <DrawingBoard bind:this={board} initial={restored} locked={submitted} />
 
   <button on:click={submit} disabled={submitted}>Klaar met tekenen</button>
 

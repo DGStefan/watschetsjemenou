@@ -13,6 +13,8 @@
 
   // Vergrendeld zolang de tekening is ingestuurd.
   export let locked = false;
+  // Eerder ingestuurde tekening (data-URL) om mee verder te gaan.
+  export let initial: string | undefined = undefined;
 
   let canvas: HTMLCanvasElement;
   let ctx: CanvasRenderingContext2D;
@@ -27,6 +29,11 @@
     ctx = canvas.getContext("2d", { willReadFrequently: true })!;
     ctx.lineCap = "round";
     ctx.lineJoin = "round";
+    if (initial) {
+      const image = new Image();
+      image.onload = () => ctx.drawImage(image, 0, 0);
+      image.src = initial;
+    }
   });
 
   // Door de parent aangeroepen bij het insturen.

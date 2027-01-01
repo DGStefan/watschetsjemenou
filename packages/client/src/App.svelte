@@ -1,5 +1,6 @@
 <script lang="ts">
   import { game } from "./stores";
+  import { keyOf } from "./connection";
   import Lobby from "./components/Lobby.svelte";
   import InstallApp from "./components/InstallApp.svelte";
   import Waiting from "./components/Waiting.svelte";
@@ -19,7 +20,7 @@
 {:else if $game.screen === "waiting"}
   <Waiting />
 {:else if $game.screen === "phase"}
-  {#key $game.phase?.index}
+  {#key $game.phase && keyOf($game.phase)}
     {#if $game.phase?.type === "draw"}
       <DrawPhase />
     {:else if $game.phase?.type === "guess"}

@@ -53,6 +53,8 @@ export interface RoundScore {
  * - draw/guess wisselen af; na N fases (= aantal spelers) volgt de onthulling.
  */
 export class Game {
+  private static lastId = 0;
+  private readonly id = ++Game.lastId;
   private chains: Chain[] = [];
   private phase = -1;
   private accepting = false;
@@ -88,10 +90,9 @@ export class Game {
     this.nextPhase();
   }
 
-  /** Inzending van een speler verwerken. */
+  /** Inzending van een speler verwerken; opnieuw insturen vervangt de vorige. */
   submit(playerId: string, value: string): void {
     if (!this.accepting) return;
-    if (this.submissions.has(playerId)) return;
     this.submissions.set(playerId, value);
     if (this.submissions.size >= this.players.length) this.endPhase();
   }
@@ -129,13 +130,12 @@ export class Game {
         : type === "draw"
           ? config.drawSeconds
           : config.guessSeconds;
-    const endsAt = Date.now() + seconds * 1000;
     this.currentType = type;
-    this.currentEndsAt = endsAt;
+    this.currentEndsAt = Date.now() + seconds * 1000;
     this.currentPassingMessage = null;
 
     this.players.forEach((player, p) => {
-      this.emitter.sendPhase(player.socketId, this.phaseFor(p, type, endsAt));
+      this.emitter.sendPhase(player.socketId, this.phaseFor(p, type));
     });
 
     this.clearTimer();
@@ -261,7 +261,7 @@ export class Game {
     if (this.accepting && this.currentType) {
       this.emitter.sendPhase(
         this.players[p].socketId,
-        this.phaseFor(p, this.currentType, this.currentEndsAt),
+        this.phaseFor(p, this.currentType),
       );
     } else if (this.currentPassingMessage) {
       this.emitter.sendPassing(this.currentPassingMessage);
@@ -269,7 +269,7 @@ export class Game {
   }
 
   /** Bouw het fase-scherm voor de speler op plek p in de huidige fase. */
-  private phaseFor(p: number, type: PhaseType, endsAt: number): PhasePayload {
+  private phaseFor(p: number, type: PhaseType): PhasePayload {
     const n = this.players.length;
     const chainIndex = Game.mod(p - this.phase, n);
     const last = this.lastEntry(chainIndex);
@@ -284,7 +284,16 @@ export class Game {
       type === "draw" && last.type === "word"
         ? dictionary.categoryFor(last.value)
         : undefined;
-    return { index: this.phase, total: n, type, endsAt, prompt, category };
+    return {
+      gameId: this.id,
+      index: this.phase,
+      total: n,
+      type,
+      remainingMs: Math.max(0, this.currentEndsAt - Date.now()),
+      prompt,
+      category,
+      submission: this.submissions.get(this.players[p].id),
+    };
   }
 
   private lastEntry(chainIndex: number): Entry {

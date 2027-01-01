@@ -8,12 +8,15 @@ import type {
 
 export type Screen = "lobby" | "waiting" | "phase" | "passing" | "reveal";
 
+/** Een fase met de eindtijd omgerekend naar de klok van dit apparaat. */
+export type ActivePhase = PhasePayload & { endsAt: number };
+
 export interface GameState {
   screen: Screen;
   room: string;
   info: string;
   waiting?: WaitingPayload;
-  phase?: PhasePayload;
+  phase?: ActivePhase;
   passing?: PassingPayload;
   reveal?: RevealPayload;
 }

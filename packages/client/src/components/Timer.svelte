@@ -8,8 +8,12 @@
   let fired = false;
   let handle: ReturnType<typeof setInterval> | null = null;
 
-  function tick() {
+  function update() {
     remaining = Math.max(0, Math.ceil((endsAt - Date.now()) / 1000));
+  }
+
+  function tick() {
+    update();
     if (remaining <= 0 && !fired) {
       fired = true;
       dispatch("timeup");
@@ -20,7 +24,8 @@
   $: if (endsAt) {
     fired = false;
     if (handle) clearInterval(handle);
-    tick();
+    // Geen tick(): tijdens het aanmaken luistert de parent nog niet naar "timeup".
+    update();
     handle = setInterval(tick, 250);
   }
 

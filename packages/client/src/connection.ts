@@ -1,4 +1,4 @@
-import type { Difficulty } from "@krabbelketen/shared";
+import type { Difficulty, PhasePayload } from "@krabbelketen/shared";
 import { socket } from "./socket";
 import { game } from "./stores";
 import {
@@ -14,6 +14,33 @@ import {
 // zodat de speler meteen terugkeert in zijn potje in plaats van in de lobby.
 let lastJoin: LastSession | null = loadSession();
 
+// Pas na "joined" weet de server bij welke room deze verbinding hoort; wat je
+// eerder stuurt gaat verloren.
+let joined = false;
+
+// Het laatste antwoord in de huidige fase (null = ingetrokken). Na een
+// herverbinding sturen we dit opnieuw, want het kan onderweg verloren zijn.
+let phaseKey = "";
+let answer: { value: string | null } | null = null;
+
+function sendAnswer(): void {
+  if (!joined || !answer) return;
+  if (answer.value === null) socket.emit("unsubmit");
+  else socket.emit("submit", { value: answer.value });
+}
+
+function setAnswer(value: string | null): void {
+  answer = { value };
+  sendAnswer();
+}
+
+/** Uniek per fase, ook over potjes heen. */
+export const keyOf = (phase: PhasePayload) => `${phase.gameId}:${phase.index}`;
+
+socket.on("disconnect", () => {
+  joined = false;
+});
+
 socket.on("connect", () => {
   if (lastJoin) {
     socket.emit("join", { ...lastJoin, clientId: clientId() });
@@ -21,9 +48,17 @@ socket.on("connect", () => {
 });
 
 // Koppel de inkomende server-events aan de store.
-socket.on("joined", ({ room }) =>
-  game.update((s) => ({ ...s, room, screen: "waiting", info: "" })),
-);
+socket.on("joined", ({ room }) => {
+  joined = true;
+  game.update((s) => ({
+    ...s,
+    room,
+    // Bij een herverbinding blijft het huidige scherm staan, anders ben je kwijt
+    // wat je aan het tekenen was. De server stuurt hierna de actuele stand.
+    screen: s.screen === "lobby" ? "waiting" : s.screen,
+    info: "",
+  }));
+});
 socket.on("waiting", (waiting) =>
   game.update((s) => ({
     ...s,
@@ -33,16 +68,31 @@ socket.on("waiting", (waiting) =>
     screen: s.screen === "reveal" ? "reveal" : "waiting",
   })),
 );
-socket.on("phase", (phase) =>
-  game.update((s) => ({ ...s, screen: "phase", phase })),
-);
+socket.on("phase", (phase) => {
+  if (keyOf(phase) === phaseKey) {
+    sendAnswer();
+  } else {
+    phaseKey = keyOf(phase);
+    answer = null;
+  }
+  const endsAt = Date.now() + phase.remainingMs;
+  game.update((s) => ({ ...s, screen: "phase", phase: { ...phase, endsAt } }));
+});
 socket.on("passing", (passing) =>
   game.update((s) => ({ ...s, screen: "passing", passing })),
 );
 socket.on("reveal", (reveal) =>
   game.update((s) => ({ ...s, screen: "reveal", reveal })),
 );
-socket.on("info", (info) => game.update((s) => ({ ...s, info })));
+socket.on("info", (info) =>
+  game.update((s) => ({
+    ...s,
+    info,
+    // Niet (meer) toegelaten tot de room: terug naar het beginscherm, waar de
+    // melding staat, in plaats van achterblijven op een oud scherm.
+    screen: joined ? s.screen : "lobby",
+  })),
+);
 
 /** De acties die de client naar de server stuurt. */
 export const actions = {
@@ -55,9 +105,9 @@ export const actions = {
   setDifficulty: (difficulty: Difficulty) =>
     socket.emit("setDifficulty", { difficulty }),
   start: () => socket.emit("start"),
-  submit: (value: string) => socket.emit("submit", { value }),
+  submit: (value: string) => setAnswer(value),
   // Toch nog verder tekenen of raden: trek je inzending weer in.
-  unsubmit: () => socket.emit("unsubmit"),
+  unsubmit: () => setAnswer(null),
   // Alleen jíj gaat terug naar de lobby; de anderen blijven op de onthulling.
   backToLobby: () => {
     socket.emit("newgame");
@@ -67,6 +117,7 @@ export const actions = {
   // een refresh niet opnieuw joint) en ga terug naar het beginscherm.
   leave: () => {
     socket.emit("leave");
+    joined = false;
     lastJoin = null;
     clearSession();
     game.set({ screen: "lobby", room: "", info: "" });

@@ -3,8 +3,10 @@
   import { actions } from "../connection";
   import Timer from "./Timer.svelte";
 
-  let guess = "";
-  let submitted = false;
+  // Na een refresh: was je al klaar, dan krijg je je eigen antwoord terug.
+  const restored = $game.phase!.submission;
+  let guess = restored ?? "";
+  let submitted = restored !== undefined;
   let timeUp = false; // na de tijd kun je je antwoord niet meer aanpassen
 
   $: phase = $game.phase!;
