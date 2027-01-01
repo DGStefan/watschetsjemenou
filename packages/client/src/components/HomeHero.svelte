@@ -18,7 +18,7 @@
 </script>
 
 <div class="hero">
-  <p class="tagline">Teken, raad en lach om wat ervan wordt.</p>
+  <p class="tagline"><span>Hoe slechter je tekent,</span> <span>hoe leuker het wordt.</span></p>
   <div class="strip" role="img" aria-label="Een kasteel wordt een taart en eindigt als feesthoed">
     {#each STEPS as { word, path }, i}
       {#if i > 0}
@@ -35,6 +35,7 @@
 <style>
   .hero { width: 100%; max-width: 480px; margin-bottom: 22px; text-align: center; }
   .tagline { margin: 0 0 16px; font-size: 1.05rem; font-weight: 700; }
+  .tagline span { display: inline-block; } /* breekt alleen af bij de komma */
   .strip { display: flex; align-items: center; justify-content: center; gap: 4px; }
   svg {
     display: block;

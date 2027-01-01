@@ -5,7 +5,6 @@ hier weg en komt in `changelog.txt`.
 
 ## Nu
 
-- [ ] Voorbeeld (plaatje en zin) bij een uitnodigingslink, bijv. in WhatsApp
 - [ ] Testen op echte telefoons: deelmenu, gum, leider met scherm op slot
 - [ ] Versie 0.5.0 uitbrengen ("Volgende versie" in de changelog een nummer geven)
 
