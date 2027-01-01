@@ -17,7 +17,8 @@ speler. De doorgeefvolgorde wordt elk potje opnieuw willekeurig bepaald.
    zodat elk boekje bij iedereen langskomt.
 5. **Onthulling** — jullie bladeren samen door de boekjes: eerst de tekening, na
    een paar seconden de gok. Tikt iemand op volgende, dan gaat iedereen mee. Op
-   het eind volgt het scorebord; daarna leest ieder in eigen tempo terug.
+   het eind volgt het scorebord; daarna leest ieder in eigen tempo terug. Elk
+   boekje kun je als plaatje delen of opslaan.
 
 Al klaar, maar toch nog iets aanpassen? Zolang de tijd loopt en nog niet iedereen
 klaar is, kun je verder tekenen of je antwoord wijzigen.

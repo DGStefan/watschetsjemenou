@@ -24,6 +24,7 @@ export const icons = {
   wow: `<circle cx="12" cy="12" r="10" fill="${YELLOW}"/><path d="m8.2 5.2 1.1 2.3 2.5.3-1.8 1.8.45 2.5-2.25-1.2-2.25 1.2.45-2.5-1.8-1.8 2.5-.3z" fill="currentColor" stroke="none"/><path d="m15.8 5.2 1.1 2.3 2.5.3-1.8 1.8.45 2.5-2.25-1.2-2.25 1.2.45-2.5-1.8-1.8 2.5-.3z" fill="currentColor" stroke="none"/><path d="M7 13.8h10a5 5 0 0 1-10 0z" fill="${CORAL}" stroke-width="1.8"/>`,
   sick: `<circle cx="12" cy="12" r="10" fill="#a5d98a"/><path d="m6.5 7 2.8 1.7-2.8 1.7M17.5 7l-2.8 1.7 2.8 1.7"/><path d="M8.5 14h7v7.5a1.75 1.75 0 0 1-3.5 0 1.75 1.75 0 0 1-3.5 1z" fill="#5fae3a" stroke-width="1.8"/>`,
   puzzled: `<circle cx="11" cy="13" r="9" fill="#a9d4ff"/><path d="M7.8 12.2v.5M13.8 12.2v.5M6 9.8l3-.6M8 17.3c1.5-1.4 2.6.3 3.8-.1s1.2-1 2.4-1"/><path d="M17.8 3.5a2.3 2.3 0 1 1 3.4 2c-.8.5-1.1.9-1.1 1.8M20.1 10.4v.1" stroke="#fff" stroke-width="5"/><path d="M17.8 3.5a2.3 2.3 0 1 1 3.4 2c-.8.5-1.1.9-1.1 1.8M20.1 10.4v.1"/>`,
+  share: '<path d="M8 9.5H5v11h14v-11h-3M12 15V3M8 6.5l4-4 4 4"/>',
   exact: '<path d="m4.5 12.5 5 5 10-11"/>',
   close: '<path d="M4 9.5c2.7-3 5.3-3 8 0s5.3 3 8 0M4 16c2.7-3 5.3-3 8 0s5.3 3 8 0"/>',
   wrong: '<path d="m6 6 12 12M18 6 6 18"/>',

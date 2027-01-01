@@ -4,6 +4,12 @@ Wat er per versie is veranderd, nieuwste bovenaan. Elke nieuwe versie krijgt
 hier een eigen blok. De datum is de dag waarop de versie is afgerond.
 
 
+Volgende versie
+---------------
+Nieuw
+- Deel een boekje als plaatje.
+
+
 Versie 0.4.0 - 1 jan 2027
 -------------------------
 Nieuw
