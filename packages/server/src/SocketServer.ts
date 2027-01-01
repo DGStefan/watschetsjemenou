@@ -90,9 +90,10 @@ export class SocketServer {
       // gedraagt de speler zich als voorheen (geen reconnect over een refresh heen).
       const id = (clientId || "").replace(/[^a-z0-9-]/gi, "").slice(0, 64) || socket.id;
 
-      // Na lange tijd terug: alleen als de room er nog is. Anders begin je opnieuw,
-      // in plaats van alleen in een lege kopie van de oude room.
-      if (resume === true && !this.rooms.get(code)) {
+      // Na lange tijd terug: alleen als er in de room nog gespeeld wordt. Anders
+      // begin je opnieuw, in plaats van in een room die al af is.
+      const known = this.rooms.get(code);
+      if (resume === true && (!known || known.isQuiet(Date.now()))) {
         socket.emit("closed", { reason: "over" });
         return;
       }

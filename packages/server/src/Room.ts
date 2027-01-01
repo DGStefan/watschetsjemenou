@@ -58,6 +58,11 @@ export class Room {
     this.lastActivity = now;
   }
 
+  /** Al een tijdje niets gebeurd; wie nu pas terugkomt, is beter af met een nieuw spel. */
+  isQuiet(now: number): boolean {
+    return now - this.lastActivity > config.emptyRoomMs;
+  }
+
   /** Klaar om op te ruimen: te lang stil, of al even helemaal verlaten. */
   isExpired(now: number): boolean {
     return (

@@ -144,7 +144,7 @@ instances "sticky sessions" nodig, en dat wil je nu niet.
 
 Rooms ruimen zichzelf op: 5 minuten nadat iedereen weg is (`EMPTY_ROOM_MS`), of na
 30 minuten zonder activiteit (`ROOM_TIMEOUT_MS`). Wie langer dan 5 minuten weg was
-en terugkomt, keert alleen terug als de room nog bestaat.
+en terugkomt, keert alleen terug als er in de room nog gespeeld wordt.
 
 ## Installeren als app
 

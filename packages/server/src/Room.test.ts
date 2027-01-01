@@ -250,3 +250,10 @@ test("een room verloopt na lange stilte, of als iedereen weg is", () => {
   room.reconnect("b", "nieuw", "b", "a01", false, 3000);
   assert.ok(!room.isExpired(3000 + config.emptyRoomMs), "b is terug");
 });
+
+test("een room is stil als er een tijd niets gebeurt", () => {
+  const { room } = lobby("a", "b");
+  room.touch(1000);
+  assert.ok(!room.isQuiet(1000 + config.emptyRoomMs));
+  assert.ok(room.isQuiet(1001 + config.emptyRoomMs));
+});

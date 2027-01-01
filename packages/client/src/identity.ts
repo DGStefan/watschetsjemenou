@@ -7,7 +7,7 @@ const SESSION_KEY = "krabbelketen:lastSession";
 const SEEN_KEY = "krabbelketen:lastSeen";
 const PROFILE_KEY = "krabbelketen:profile";
 
-// Langer weg dan dit, dan keer je alleen terug als de room nog bestaat.
+// Langer weg dan dit, dan keer je alleen terug als er nog gespeeld wordt.
 const AWAY_MS = 5 * 60 * 1000;
 
 export interface LastSession {
@@ -93,9 +93,9 @@ let lastSeen = readLastSeen();
 
 function readLastSeen(): number {
   try {
-    return Number(localStorage.getItem(SEEN_KEY)) || Date.now();
+    return Number(localStorage.getItem(SEEN_KEY)); // onbekend = 0 = lang geleden
   } catch {
-    return Date.now();
+    return 0;
   }
 }
 
