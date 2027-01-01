@@ -4,7 +4,7 @@ const ids = (prefix: string, count: number) =>
 
 export const AVATAR_SETS = [
   { title: "Monstertjes", avatars: ids("a", 12) },
-  { title: "Mensen", avatars: ids("m", 16) }, // zie scripts/avatars-mensen.mjs
+  { title: "Mensen", avatars: ids("m", 24) }, // zie scripts/avatars-mensen.mjs
 ];
 
 export const AVATARS = AVATAR_SETS.flatMap((set) => set.avatars);

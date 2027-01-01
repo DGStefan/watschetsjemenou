@@ -105,6 +105,8 @@ const freckles = [[88, 98], [93, 102], [87, 104], [122, 99], [127, 102]]
   .map(([x, y]) => dot(x, y, 1.6))
   .join("");
 const blush = dot(89, 101, 5.5, "#ff7a59", 'fill-opacity=".4"') + dot(126, 101, 4.5, "#ff7a59", 'fill-opacity=".4"');
+const wrinkles = line("M87 92l-4 1.5M88 97l-3.5 2.5M128 92l2.5 1", 2.6);
+const gap = patch("M103 110.5h5v5.5h-5z", INK); // een tand eruit
 const hoop =
   `<circle cx="60" cy="113" r="8.5" stroke-width="8"/>` +
   `<circle cx="60" cy="113" r="8.5" stroke="#ffd84d" stroke-width="3.5"/>`;
@@ -170,8 +172,8 @@ const HAIR = {
     "",
     shape("M64 82C60 66 60 52 68 44h19c-3 16-3 34-6 49L71 81z", c) +
       curls([[66, 52, 11], [74, 36], [89, 25], [107, 23], [123, 30], [133, 44], [90, 46, 11], [105, 47, 11], [120, 47, 11]], 13, c) +
-      patch("M80 26h42v22H80zM68 34h62v14H68zM66 42h17v16H66z", c) +
-      line("M83 31c3-4 8-5 12-3M107 30c4-2 8-1 11 2M94 42c3-3 7-3 10 0M76 47c2-3 6-4 9-2", 3.3, c === INK ? WHITE : "#c98f2b"),
+      patch("M80 26h42v22H80zM68 34h62v14H68zM65 42h17v28H65z", c) +
+      line("M83 31c3-4 8-5 12-3M107 30c4-2 8-1 11 2M94 42c3-3 7-3 10 0M76 47c2-3 6-4 9-2", 3.3, { [INK]: WHITE, [COLORS.grijs]: "#9aa7bd" }[c] ?? "#c98f2b"),
   ],
   kaal: () => ["", line("M88 43c7-4 14-5 21-3", 3)],
   kalend: (c) => [
@@ -188,6 +190,12 @@ const HAIR = {
     shape("M78 14a15 15 0 1 1 30 0 15 15 0 1 1-30 0z", c) + line("M86 12c3-5 8-6 12-4", 3.3, shine(c)),
     short("C56 44 70 20 104 20c32 0 41 23 31.5 50C130 55 122 46 110 41c-8 12-24 20-29 52", c, "M76 50c6-10 14-16 24-18M122 34c5 4 8 9 10 14")[1],
   ],
+  staartjes: (c) => [
+    shape("M68 62C46 54 30 72 31 96c1 12 10 15 15 8 9-10 17-18 24-28zM132 58c18-8 33 8 31 31-1 11-9 14-14 7-7-9-13-17-19-26z", c) +
+      line("M44 76c-3 5-4 10-4 15M150 72c3 4 4 8 4 13", 3.3, shine(c)),
+    short("C56 44 70 18 104 18c32 0 41 24 31.500 52C131 60 126 54 118 50l-8 6-7-7-8 9-7-4c-4 10-5 24-7 38".replace(".500", ".5"), c, "M76 46c6-10 14-15 25-18M110 28c6 1 11 4 15 8")[1] +
+      dot(63, 66, 5.5) + dot(63, 66, 3, "#ffd84d"),
+  ],
   golf: (c) =>
     long(
       shape("M100 14C58 12 44 44 50 76c-13 14 0 28-8 44-11 16 1 30-7 48 20 12 38 6 46-6h40c12 14 28 12 40 4-9-14 3-28-6-44-7-14 3-30-7-44C152 42 140 14 100 14z", c) +
@@ -199,7 +207,7 @@ const HAIR = {
   steil: (c) =>
     long(
       shape("M100 14C58 12 46 46 49 80c2 30-2 58-7 88 16 6 32 4 42-2h36c12 6 26 6 38 0-7-30-9-58-8-88 1-36-12-64-50-64z", c) +
-        line("M58 116c0 12-1 20-2 30M141 108c0 14 1 26 3 38", 3.5, shine(c)),
+        line("M57 132c0 5-1 10-1 14M141 108c0 14 1 26 3 38", 3.5, shine(c)),
       "M134.5 78C132 62 128 50 121 42c-12 16-26 22-40 28-1 8-1 15-1 23L71 81",
       c,
       "M121 42c-2-8-6-15-12-22M68 54c5-12 14-20 27-24M82 56c8-4 16-9 22-16",
@@ -250,13 +258,25 @@ const PEOPLE = [
   { bg: "#ffe2c2", skin: "perzik", hair: "knot", color: "bruin", wear: clothes(WHITE, "v", dots("#ff7a59")), face: squareGlasses + grin, glasses: true, down: 7 },
   { bg: "#c8f2e2", skin: "licht", hair: "kalend", color: "grijs", wear: clothes("#ff7a59", "collar"), face: moustache, flip: true },
   { bg: "#ffd0e0", skin: "licht", hair: "krul", color: "blond", wear: clothes("#6c5ce7", "rib", stripes(WHITE)), face: roundGlasses + smirk, glasses: true, flip: true },
+  { bg: "#ffb9ad", skin: "donker", hair: "krul", color: "grijs", wear: clothes("#2aa79b", "v", flowers("#ffd84d", WHITE)), face: wrinkles + grin, extra: stud },
+  { bg: "#e3def9", skin: "warm", hair: "scheiding", color: "grijs", wear: clothes("#3aa83f", "collar"), face: squareGlasses + smile, glasses: true, flip: true },
+  { bg: "#ffd84d", skin: "getint", hair: "kort", color: "grijs", wear: clothes("#6c5ce7", "hood"), beard: beard(COLORS.grijs) },
+  { bg: "#a9d4ff", skin: "licht", hair: "staartjes", color: "rood", wear: clothes("#ffd84d", "crew", dots("#ff7a59")), face: freckles + grin + gap, kid: true, flip: true },
+  { bg: "#c8f2e2", skin: "bruin", hair: "krul", color: "zwart", wear: clothes("#ff7a59", "crew", stripes(WHITE)), face: grin, kid: true },
+  { bg: "#ffe2c2", skin: "getint", hair: "steil", color: "zwart", wear: clothes("#ff6fa3", "v"), face: lashes + smile, extra: hoop, flip: true },
+  { bg: "#ffd0e0", skin: "perzik", hair: "bob", color: "bruin", wear: clothes("#2aa79b", "rib"), face: roundGlasses + grin, brows: false },
+  { bg: "#c8f2e2", skin: "licht", hair: "golf", color: "kastanje", wear: clothes("#2456d6", "crew", stripes("#ffd84d")), beard: beard(COLORS.kastanje), flip: true },
 ];
 
 function draw(p) {
   const skin = SKIN[p.skin];
   const [back, front] = HAIR[p.hair](COLORS[p.color]);
-  const y = 15 + (p.down ?? 0);
-  const place = p.flip ? `matrix(-.96 0 0 .96 196 ${y})` : `matrix(.96 0 0 .96 4 ${y})`;
+  const size = p.kid ? 0.84 : 0.96;
+  const x = Math.round(100 - 100 * size);
+  const y = (p.kid ? 30 : 15) + (p.down ?? 0);
+  const place = p.flip
+    ? `matrix(${-size} 0 0 ${size} ${200 - x} ${y})`
+    : `matrix(${size} 0 0 ${size} ${x} ${y})`;
   return (
     `<svg xmlns="http://www.w3.org/2000/svg" width="200" height="200" viewBox="0 0 200 200">` +
     `<defs><clipPath id="tile"><rect x="8" y="8" width="184" height="184" rx="38"/></clipPath>` +
