@@ -28,6 +28,10 @@ export class Room {
   // Laatste onthulling, bewaard zolang status "reveal" is, zodat een speler die
   // op dat scherm refresht het terugkrijgt.
   private lastReveal: RevealPayload | null = null;
+  // Waar de groep is in de onthulling. Staat los van lastReveal: gaat iemand
+  // alvast naar de lobby, dan bladeren de anderen gewoon samen verder.
+  private page = 0;
+  private lastPage = 0; // het scorebord; 0 = er valt niets te bladeren
   // Tijdstip (epoch ms) van de laatste betekenisvolle actie; de opruimer sluit
   // rooms die te lang stil zijn.
   lastActivity = Date.now();
@@ -77,7 +81,24 @@ export class Room {
 
   /** De bewaarde onthulling (alleen zinvol zolang status "reveal" is). */
   currentReveal(): RevealPayload | null {
-    return this.lastReveal;
+    return this.lastReveal && { ...this.lastReveal, page: this.page };
+  }
+
+  /**
+   * Sla voor iedereen de bladzijde om. Geeft false als dat niet kan, ook als de
+   * groep niet meer op `from` is: zo slaan twee spelers die tegelijk tikken niets
+   * over en trekt een trage verbinding niemand terug. Is het scorebord eenmaal
+   * bereikt, dan bladert ieder verder voor zichzelf.
+   */
+  turnPage(from: number, to: number): boolean {
+    if (from !== this.page || this.page === this.lastPage) return false;
+    if (!Number.isInteger(to) || to < 0 || to > this.lastPage) return false;
+    this.page = to;
+    return true;
+  }
+
+  get currentPage(): number {
+    return this.page;
   }
 
   /** Stuur een terugkerende speler het scherm dat bij een lopend potje hoort. */
@@ -120,10 +141,11 @@ export class Room {
     if (!this.canStart) return;
     this.status = "playing";
     this.lastReveal = null;
+    this.page = this.lastPage = 0;
     // Snapshot van de huidige spelers; de Game houdt deze referenties vast. De
     // volgorde bepaalt wie aan wie doorgeeft, dus elk potje opnieuw schudden.
     // De lobby-volgorde (this.players) blijft ongewijzigd.
-    this.game = new Game(this.shuffle(this.players), emitter, (chains, roundScores) => {
+    const game = new Game(this.shuffle(this.players), emitter, (chains, roundScores) => {
       // Tel de ronde-punten op bij het lobby-totaal.
       for (const rs of roundScores) {
         this.totals.set(rs.id, (this.totals.get(rs.id) ?? 0) + rs.points);
@@ -134,12 +156,15 @@ export class Room {
           avatar: rs.avatar,
           points: this.totals.get(rs.id) ?? rs.points,
           roundPoints: rs.points,
+          reasons: rs.reasons,
         }))
         .sort((a, b) => b.points - a.points);
       this.status = "reveal";
-      this.lastReveal = { chains, scores };
-      emitter.sendReveal(chains, scores);
+      this.lastPage = chains.reduce((sum, c) => sum + c.entries.length - 1, 0);
+      this.lastReveal = { gameId: game.id, page: 0, chains, scores };
+      emitter.sendReveal(this.lastReveal);
     });
+    this.game = game;
     // Trek per speler een woord uit de stapel van het gekozen niveau.
     const words = this.deckFor(this.difficulty).draw(this.players.length);
     if (words.length < this.players.length) {

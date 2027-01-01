@@ -3,10 +3,12 @@ import type {
   MatchResult,
   PhasePayload,
   PhaseType,
+  PointAward,
+  PointReason,
   Prompt,
   RevealChain,
   RevealEntry,
-  ScoreRow,
+  RevealPayload,
 } from "@krabbelketen/shared";
 import { Player } from "./Player";
 import { dictionary } from "./Dictionary";
@@ -20,7 +22,7 @@ import { config } from "./config";
 export interface GameEmitter {
   sendPhase(socketId: string, payload: PhasePayload): void;
   sendPassing(message: string): void;
-  sendReveal(chains: RevealChain[], scores: ScoreRow[]): void;
+  sendReveal(payload: RevealPayload): void;
 }
 
 interface Entry {
@@ -43,6 +45,7 @@ export interface RoundScore {
   name: string;
   avatar: string;
   points: number;
+  reasons: Partial<Record<PointReason, number>>;
 }
 
 /**
@@ -56,7 +59,7 @@ export class Game {
   // Begint bij de starttijd, zodat een id na een herstart niet opnieuw voorkomt:
   // de client bewaart tekeningen per gameId.
   private static lastId = Date.now();
-  private readonly id = ++Game.lastId;
+  readonly id = ++Game.lastId;
   private chains: Chain[] = [];
   private phase = -1;
   private accepting = false;
@@ -183,11 +186,24 @@ export class Game {
 
   private reveal(): void {
     // Punten per speler-id (zodat de Room ze over potjes heen kan optellen).
-    const pointsById = new Map<string, number>();
-    for (const player of this.players) pointsById.set(player.id, 0);
-    const add = (player: Player | null, n: number) => {
-      if (!player) return;
-      pointsById.set(player.id, (pointsById.get(player.id) ?? 0) + n);
+    const reasonsById = new Map<string, RoundScore["reasons"]>();
+    for (const player of this.players) reasonsById.set(player.id, {});
+    // Geef punten en noteer bij de gok (`awards`) wie ze waarvoor kreeg.
+    const add = (
+      awards: PointAward[],
+      player: Player | null,
+      points: number,
+      reason: PointReason,
+    ) => {
+      const reasons = player && reasonsById.get(player.id);
+      if (!reasons) return;
+      reasons[reason] = (reasons[reason] ?? 0) + points;
+      awards.push({
+        name: player.displayName,
+        avatar: player.avatar,
+        points,
+        reason,
+      });
     };
 
     const isGood = (r: MatchResult) => r === "exact" || r === "close";
@@ -202,6 +218,7 @@ export class Game {
 
       const out: RevealEntry[] = entries.map((entry, k) => {
         let match: MatchResult | undefined;
+        const awards: PointAward[] = [];
         if (entry.type === "guess") {
           // Een gok hoort bij de tekening ervoor (k-1), die op zijn beurt
           // gemaakt is van het woord daarvoor (k-2). Is de keten onderweg
@@ -211,44 +228,53 @@ export class Game {
           if (source) {
             match = compare(entry.value, [source.value, seed.value]);
             if (isGood(match)) {
-              add(entry.by, config.points.correctGuessGuesser);
+              add(awards, entry.by, config.points.correctGuessGuesser, "guessed");
               // De tekenaar verdient alleen iets als zíjn woord geraden is,
               // of als dat woord zelf al op het startwoord neerkwam (mummy).
               const drawnWordGuessed =
                 isGood(compare(entry.value, [source.value])) ||
                 isGood(compare(source.value, [seed.value]));
               if (drawnWordGuessed) {
-                add(drawer, config.points.correctGuessDrawer);
+                add(awards, drawer, config.points.correctGuessDrawer, "drawn");
               }
             }
           }
         }
         return {
           type: entry.type,
-          value: entry.value,
+          value: entry.value === NO_GUESS ? "" : entry.value,
           by: entry.by ? entry.by.displayName : null,
+          avatar: entry.by ? entry.by.avatar : null,
           match,
+          awards: entry.type === "guess" ? awards : undefined,
         };
       });
 
       // Heeft het beginwoord de hele keten overleefd? Vergelijk de laatste
       // gok met het startwoord -> bonus voor de eigenaar van het boekje.
-      const lastGuess = [...entries].reverse().find((e) => e.type === "guess");
-      if (lastGuess) {
-        if (isGood(compare(lastGuess.value, [seed.value]))) {
-          add(chain.owner, config.points.wordSurvived);
-        }
+      const last = entries.length - 1;
+      const lastAwards = out[last].awards;
+      if (lastAwards && isGood(compare(entries[last].value, [seed.value]))) {
+        add(lastAwards, chain.owner, config.points.wordSurvived, "survived");
       }
 
-      return { owner: chain.owner.displayName, entries: out };
+      return {
+        owner: chain.owner.displayName,
+        avatar: chain.owner.avatar,
+        entries: out,
+      };
     });
 
-    const roundScores: RoundScore[] = this.players.map((player) => ({
-      id: player.id,
-      name: player.displayName,
-      avatar: player.avatar,
-      points: pointsById.get(player.id) ?? 0,
-    }));
+    const roundScores: RoundScore[] = this.players.map((player) => {
+      const reasons = reasonsById.get(player.id) ?? {};
+      return {
+        id: player.id,
+        name: player.displayName,
+        avatar: player.avatar,
+        points: Object.values(reasons).reduce((sum, n) => sum + n, 0),
+        reasons,
+      };
+    });
 
     this.onComplete(chains, roundScores);
   }

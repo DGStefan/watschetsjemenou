@@ -4,6 +4,24 @@ Wat er per versie is veranderd, nieuwste bovenaan. Elke nieuwe versie krijgt
 hier een eigen blok. De datum is de dag waarop de versie is afgerond.
 
 
+Versie 0.4.0 - 1 jan 2027
+-------------------------
+Nieuw
+- De onthulling is nu een boekje waar je samen doorheen bladert: eerst de
+  tekening groot in beeld, en even later wat er geraden werd.
+- Bij elke gok zie je wie er punten krijgt en waarvoor.
+- Het scorebord komt op het eind en laat zien waar je punten vandaan komen.
+  Daarna kun je de boekjes in je eigen tempo teruglezen.
+
+Gewijzigd
+- Op een computer zie je naast de bladzijde hoe het woord onderweg veranderde.
+- Is er geen tekening gemaakt, dan staat dat er, in plaats van een leeg vlak.
+
+Opgelost
+- De knoppen voor de moeilijkheid passen nu ook op smalle telefoons en met
+  grote letters op het scherm.
+
+
 Versie 0.3.0 - 1 jan 2027
 -------------------------
 Nieuw

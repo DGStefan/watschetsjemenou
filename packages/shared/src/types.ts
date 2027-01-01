@@ -62,15 +62,31 @@ export type EntryType = "word" | "drawing" | "guess";
 /** Uitkomst van het vergelijken van een gok met het bedoelde woord. */
 export type MatchResult = "exact" | "close" | "wrong";
 
+/**
+ * Waarvoor je punten krijgt: goed geraden, je tekening is goed geraden, of je
+ * startwoord klopt nog aan het eind.
+ */
+export type PointReason = "guessed" | "drawn" | "survived";
+
+export interface PointAward {
+  name: string;
+  avatar: string;
+  points: number;
+  reason: PointReason;
+}
+
 export interface RevealEntry {
   type: EntryType;
-  value: string; // woord, of data-URL bij een tekening
+  value: string; // woord, of data-URL bij een tekening; leeg = niets ingestuurd
   by: string | null; // naam van de speler (null bij het startwoord)
+  avatar: string | null;
   match?: MatchResult; // alleen bij een gok: hoe goed die was
+  awards?: PointAward[]; // alleen bij een gok: wie er punten mee verdiende
 }
 
 export interface RevealChain {
   owner: string;
+  avatar: string;
   entries: RevealEntry[];
 }
 
@@ -79,11 +95,26 @@ export interface ScoreRow {
   avatar: string;
   points: number; // totaal over de hele lobby
   roundPoints: number; // punten in de laatste ronde (de "+X")
+  reasons: Partial<Record<PointReason, number>>; // waar roundPoints uit bestaat
 }
 
 export interface RevealPayload {
+  gameId: number;
+  // De bladzijde waar de groep is. Elk boekje telt één bladzijde per tekening en
+  // per gok (het startwoord staat bij de eerste tekening); de laatste bladzijde,
+  // na alle boekjes, is het scorebord.
+  page: number;
   chains: RevealChain[];
   scores: ScoreRow[];
+}
+
+export interface PagePayload {
+  page: number;
+}
+
+export interface TurnPagePayload {
+  from: number; // de bladzijde die je zag; klopt die niet meer, dan telt het niet
+  to: number;
 }
 
 export interface JoinedPayload {

@@ -36,7 +36,11 @@
   </div>
 
   {#if phase.prompt.kind === "image"}
-    <img class="prompt-img" src={phase.prompt.dataUrl} alt="tekening van je voorganger" />
+    {#if phase.prompt.dataUrl}
+      <img class="prompt-img" src={phase.prompt.dataUrl} alt="tekening van je voorganger" />
+    {:else}
+      <div class="prompt-img no-drawing">Je voorganger stuurde geen tekening in. Doe een gok!</div>
+    {/if}
   {/if}
 
   <input

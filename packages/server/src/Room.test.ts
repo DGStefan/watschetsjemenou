@@ -21,8 +21,8 @@ test("elk potje krijgt een nieuw geschudde doorgeefvolgorde", (t) => {
   const emitter: GameEmitter = {
     sendPhase: (_socketId: string, _payload: PhasePayload) => {},
     sendPassing: () => {},
-    sendReveal: (c) => {
-      chains = c;
+    sendReveal: (reveal) => {
+      chains = reveal.chains;
     },
   };
 
@@ -64,4 +64,41 @@ test("een weggevallen speler doet niet mee aan het volgende potje", () => {
 
   room.resetToWaiting();
   assert.deepEqual(room.waitingPayload().players, ["a", "c"]);
+});
+
+test("samen door de boekjes bladeren", (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const emitter: GameEmitter = {
+    sendPhase: () => {},
+    sendPassing: () => {},
+    sendReveal: () => {},
+  };
+  const room = new Room("TEST");
+  for (const id of ["a", "b"]) room.addPlayer(id, `sock-${id}`, id, "a01");
+  assert.equal(room.turnPage(0, 1), false, "zonder onthulling valt er niets te bladeren");
+
+  room.startGame(emitter);
+  for (let phase = 0; phase < 2; phase++) {
+    for (const id of ["a", "b"]) room.submit(id, "x");
+    t.mock.timers.tick(config.passMs);
+  }
+  // 2 boekjes x (tekening + gok) = bladzijde 0 t/m 3, en 4 is het scorebord.
+  assert.equal(room.currentReveal()?.page, 0);
+  assert.equal(room.turnPage(0, 1), true);
+  assert.equal(room.turnPage(0, 1), false, "een ander was net voor");
+  assert.equal(room.turnPage(0, 2), false, "liep achter op de groep");
+  assert.equal(room.currentReveal()?.page, 1, "wie terugkomt ziet dezelfde bladzijde");
+  for (const wrong of [-1, 5, 1.5, NaN, "2" as unknown as number]) {
+    assert.equal(room.turnPage(1, wrong), false);
+  }
+  assert.equal(room.turnPage(1, 0), true, "terugbladeren mag");
+
+  // Gaat iemand alvast naar de lobby, dan bladeren de anderen gewoon door.
+  room.resetToWaiting();
+  assert.equal(room.turnPage(0, 4), true);
+  assert.equal(room.turnPage(4, 0), false, "na het scorebord bladert ieder voor zich");
+
+  room.startGame(emitter);
+  assert.equal(room.turnPage(0, 1), false, "niet tijdens een potje");
+  room.dispose();
 });

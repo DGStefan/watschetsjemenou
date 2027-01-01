@@ -15,7 +15,9 @@ speler. De doorgeefvolgorde wordt elk potje opnieuw willekeurig bepaald.
 3. **Raadfase** — je ziet de tekening van je voorganger en typt wat het is.
 4. Tekenen en raden wisselen elkaar af. Het aantal fases = het aantal spelers,
    zodat elk boekje bij iedereen langskomt.
-5. **Onthulling** — alle boekjes naast elkaar.
+5. **Onthulling** — jullie bladeren samen door de boekjes: eerst de tekening, na
+   een paar seconden de gok. Tikt iemand op volgende, dan gaat iedereen mee. Op
+   het eind volgt het scorebord; daarna leest ieder in eigen tempo terug.
 
 Al klaar, maar toch nog iets aanpassen? Zolang de tijd loopt en nog niet iedereen
 klaar is, kun je verder tekenen of je antwoord wijzigen.
@@ -181,8 +183,8 @@ alsnog het oorspronkelijke startwoord, dan telt dat voor de rader ook als goed;
 de tekenaar krijgt dan niets, want zijn woord is niet geraden. De vergelijking is
 mild: hoofdletters, accenten en een lidwoord ("de/het/een") tellen niet mee, een
 alias geldt als goed, -y en -ie aan het eind zijn gelijk (lolly/lollie), en een kleine tikfout (zoals een omgewisselde of vergeten
-letter) telt mee als goed geraden. Op het onthullingsscherm zie je per gok een badge (✓ goed / ≈ bijna /
-✗ mis).
+letter) telt mee als goed geraden. Bij de onthulling zie je per gok of die goed,
+bijna goed of mis was, en wie er welke punten mee verdiende.
 
 Punten worden zo verdeeld:
 
