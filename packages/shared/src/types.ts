@@ -118,7 +118,7 @@ export interface TurnPagePayload {
 }
 
 /** Een gezichtje waarmee je in de onthulling op een tekening reageert. */
-export type Reaction = "happy" | "sad" | "angry";
+export type Reaction = "wow" | "sick" | "puzzled";
 
 export interface ReactPayload {
   reaction: Reaction;

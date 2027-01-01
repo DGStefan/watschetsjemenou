@@ -12,9 +12,9 @@
   const dispatch = createEventDispatcher<{ react: Reaction }>();
 
   const REACTIONS: [Reaction, string][] = [
-    ["happy", "Blij"],
-    ["sad", "Verdrietig"],
-    ["angry", "Boos"],
+    ["wow", "Wow, super gedaan!"],
+    ["sick", "Echt lelijk"],
+    ["puzzled", "Wat is dit nou weer?"],
   ];
   const MATCHES: Record<MatchResult, string> = {
     exact: "goed",

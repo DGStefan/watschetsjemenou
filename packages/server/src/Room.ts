@@ -14,7 +14,7 @@ import { config } from "./config";
 
 export type RoomStatus = "waiting" | "playing" | "reveal";
 
-const REACTIONS: readonly Reaction[] = ["happy", "sad", "angry"];
+const REACTIONS: readonly Reaction[] = ["wow", "sick", "puzzled"];
 /** Zo lang moet je wachten tussen twee reacties; tegen overspoelen. */
 const REACTION_INTERVAL_MS = 250;
 
