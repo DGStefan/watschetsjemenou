@@ -14,6 +14,8 @@ Gewijzigd
 - Op een telefoon is het tekenvlak ongeveer twee keer zo groot en past alles op
   één scherm.
 - Het tekenvlak is nu vierkant, voor iedereen gelijk.
+- Op een telefoon speel je rechtop; houd je hem op zijn kant, dan vraagt de app
+  je om te draaien.
 
 Opgelost
 - Valt je verbinding tijdens het tekenen even weg, dan blijft je tekening staan

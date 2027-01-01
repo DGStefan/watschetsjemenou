@@ -9,6 +9,7 @@
   import RelayPhase from "./components/RelayPhase.svelte";
   import Passing from "./components/Passing.svelte";
   import Reveal from "./components/Reveal.svelte";
+  import RotateHint from "./components/RotateHint.svelte";
   import VersionFooter from "./components/VersionFooter.svelte";
 
   // Tijdens het spelen laten we op een telefoon de titel en footer weg (app.css).
@@ -41,4 +42,5 @@
   <Reveal />
 {/if}
 
+<RotateHint />
 <VersionFooter />
