@@ -9,6 +9,10 @@ Volgende versie
 Nieuw
 - Deel een boekje als plaatje.
 
+Gewijzigd
+- Iedereen tekent met dezelfde kleuren.
+- Sneller door de boekjes bladeren.
+
 
 Versie 0.4.0 - 1 jan 2027
 -------------------------
