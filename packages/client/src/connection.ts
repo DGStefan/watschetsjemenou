@@ -1,4 +1,4 @@
-import type { Difficulty, PhasePayload } from "@krabbelketen/shared";
+import type { Difficulty, PhasePayload, Reaction } from "@krabbelketen/shared";
 import { socket } from "./socket";
 import { game } from "./stores";
 import {
@@ -119,6 +119,7 @@ export const actions = {
     setPage(to);
     socket.emit("turnPage", { from, to });
   },
+  react: (reaction: Reaction, page: number) => socket.emit("react", { reaction, page }),
   // Alleen jíj gaat terug naar de lobby; de anderen blijven op de onthulling.
   backToLobby: () => {
     socket.emit("newgame");

@@ -1,5 +1,6 @@
 <script lang="ts">
-  import type { MatchResult, PointReason, RevealChain } from "@krabbelketen/shared";
+  import { createEventDispatcher } from "svelte";
+  import type { MatchResult, PointReason, Reaction, RevealChain } from "@krabbelketen/shared";
   import { avatarUrl } from "../avatars";
   import Icon from "./Icon.svelte";
 
@@ -8,6 +9,13 @@
   export let tint: number;
   export let wait: number; // zo lang duurt het (ms) tot de gok verschijnt
 
+  const dispatch = createEventDispatcher<{ react: Reaction }>();
+
+  const REACTIONS: [Reaction, string][] = [
+    ["happy", "Blij"],
+    ["sad", "Verdrietig"],
+    ["angry", "Boos"],
+  ];
   const MATCHES: Record<MatchResult, string> = {
     exact: "goed",
     close: "bijna goed",
@@ -49,9 +57,19 @@
       {/key}
     </div>
 
-    <p class="by">
-      <img src={avatarUrl(drawing.avatar ?? "")} alt="" /> Getekend door {drawing.by}
-    </p>
+    <div class="below">
+      <p class="by">
+        <img src={avatarUrl(drawing.avatar ?? "")} alt="" />
+        <span>Getekend door {drawing.by}</span>
+      </p>
+      <div class="reactions" role="group" aria-label="Reageer op de tekening">
+        {#each REACTIONS as [reaction, label]}
+          <button aria-label={label} title={label} on:click={() => dispatch("react", reaction)}>
+            <Icon name={reaction} />
+          </button>
+        {/each}
+      </div>
+    </div>
 
     <div class="answer" aria-live="polite">
       {#if guess}
@@ -118,7 +136,7 @@
 
   .drawing {
     display: flex;
-    width: min(100%, max(280px, 100dvh - 500px));
+    width: min(100%, max(280px, 100dvh - 520px));
     aspect-ratio: 1;
     margin-inline: auto;
     object-fit: contain;
@@ -130,13 +148,36 @@
   .by {
     display: flex;
     align-items: center;
-    justify-content: center;
     gap: 6px;
-    margin: 8px 0;
+    min-width: 0;
+    margin: 0;
     font-size: 0.85rem;
     color: var(--muted);
   }
-  .by img { width: 22px; height: 22px; }
+  .by img { flex: none; width: 22px; height: 22px; }
+  .by span { overflow-wrap: anywhere; }
+  .below {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    margin: 6px 0;
+  }
+  .reactions { display: flex; flex: none; gap: 2px; }
+  .reactions button {
+    margin: 0;
+    padding: 5px 7px;
+    font-size: 1.6rem;
+    line-height: 1;
+    color: var(--ink);
+    background: none;
+    border: none;
+    border-radius: 12px;
+    box-shadow: none;
+    transition: transform 0.12s ease;
+  }
+  .reactions button:hover { transform: scale(1.12); }
+  .reactions button:active:not(:disabled) { transform: scale(0.85); box-shadow: none; }
 
   /* Vaste hoogte, zodat de tekening niet verspringt als de gok verschijnt. */
   .answer { min-height: 104px; }
@@ -266,7 +307,7 @@
       width: 100%;
       width: min(100cqw, 100cqh);
     }
-    .by { margin: 5px 0; }
+    .below { margin: 3px 0; }
     .answer { flex: none; }
     .guess { padding: 5px 10px; }
   }

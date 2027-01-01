@@ -6,6 +6,8 @@ import type {
   JoinedPayload,
   WaitingPayload,
   PhasePayload,
+  ReactPayload,
+  ReactionPayload,
   PagePayload,
   PassingPayload,
   RevealPayload,
@@ -25,6 +27,8 @@ export interface ServerToClientEvents {
   reveal: (payload: RevealPayload) => void;
   // Iemand sloeg een bladzijde om in de onthulling.
   page: (payload: PagePayload) => void;
+  // Iemand reageerde op een tekening; vluchtig, wordt niet bewaard.
+  reaction: (payload: ReactionPayload) => void;
   info: (message: string) => void;
 }
 
@@ -39,6 +43,7 @@ export interface ClientToServerEvents {
   unsubmit: () => void;
   // Sla voor iedereen de bladzijde om in de onthulling.
   turnPage: (payload: TurnPagePayload) => void;
+  react: (payload: ReactPayload) => void;
   newgame: () => void;
   // Verlaat de huidige room bewust (terug naar het beginscherm).
   leave: () => void;

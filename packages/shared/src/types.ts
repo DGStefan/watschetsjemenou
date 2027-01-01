@@ -117,6 +117,20 @@ export interface TurnPagePayload {
   to: number;
 }
 
+/** Een gezichtje waarmee je in de onthulling op een tekening reageert. */
+export type Reaction = "happy" | "sad" | "angry";
+
+export interface ReactPayload {
+  reaction: Reaction;
+  page: number; // de bladzijde waarop je reageert
+}
+
+/** Wat de anderen van een reactie zien: ook van wie hij komt. */
+export interface ReactionPayload extends ReactPayload {
+  name: string;
+  avatar: string;
+}
+
 export interface JoinedPayload {
   room: string;
   name: string;

@@ -102,3 +102,29 @@ test("samen door de boekjes bladeren", (t) => {
   assert.equal(room.turnPage(0, 1), false, "niet tijdens een potje");
   room.dispose();
 });
+
+test("reageren met een gezichtje op een bladzijde", (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const emitter: GameEmitter = {
+    sendPhase: () => {},
+    sendPassing: () => {},
+    sendReveal: () => {},
+  };
+  const room = new Room("TEST");
+  for (const id of ["a", "b"]) room.addPlayer(id, `sock-${id}`, `naam-${id}`, "a01");
+  assert.equal(room.react("a", "happy", 0, 0), null, "nog geen onthulling");
+
+  room.startGame(emitter);
+  for (let phase = 0; phase < 2; phase++) {
+    for (const id of ["a", "b"]) room.submit(id, "x");
+    t.mock.timers.tick(config.passMs);
+  }
+  const sent = { name: "naam-a", avatar: "a01", reaction: "happy", page: 1 };
+  assert.deepEqual(room.react("a", "happy", 1, 1000), sent);
+  assert.equal(room.react("a", "happy", 1, 1100), null, "te snel achter elkaar");
+  assert.ok(room.react("b", "angry", 1, 1100), "een ander mag wel meteen");
+  assert.ok(room.react("a", "sad", 1, 1300));
+  assert.equal(room.react("a", "<b>" as never, 1, 5000), null, "onbekende reactie");
+  assert.equal(room.react("a", "happy", 4, 5000), null, "het scorebord heeft geen tekening");
+  assert.equal(room.react("x", "happy", 1, 5000), null, "onbekende speler");
+});

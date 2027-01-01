@@ -172,6 +172,17 @@ export class SocketServer {
       else if (r.status !== "playing") socket.emit("page", { page: r.currentPage });
     });
 
+    socket.on("react", ({ reaction, page }) => {
+      const code = socket.data.room;
+      if (!code) return;
+      const r = this.rooms.get(code);
+      const player = r?.getPlayerBySocket(socket.id);
+      if (!r || !player) return;
+      r.touch(Date.now());
+      const shown = r.react(player.id, reaction, page, Date.now());
+      if (shown) this.io.to(code).emit("reaction", shown);
+    });
+
     // "Terug naar de lobby" vanaf het onthullingsscherm. Mag een lopend potje
     // niet onderbreken; de spelers die nog kijken laten we met rust (de client
     // blijft op de onthulling tot ze zelf teruggaan).

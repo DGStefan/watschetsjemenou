@@ -1,5 +1,7 @@
 import type {
   Difficulty,
+  Reaction,
+  ReactionPayload,
   RevealPayload,
   ScoreRow,
   WaitingPayload,
@@ -11,6 +13,10 @@ import { dictionary } from "./Dictionary";
 import { config } from "./config";
 
 export type RoomStatus = "waiting" | "playing" | "reveal";
+
+const REACTIONS: readonly Reaction[] = ["happy", "sad", "angry"];
+/** Zo lang moet je wachten tussen twee reacties; tegen overspoelen. */
+const REACTION_INTERVAL_MS = 250;
 
 /** Eén room: de spelers en (als er gespeeld wordt) het lopende potje. */
 export class Room {
@@ -31,6 +37,7 @@ export class Room {
   // Waar de groep is in de onthulling. Staat los van lastReveal: gaat iemand
   // alvast naar de lobby, dan bladeren de anderen gewoon samen verder.
   private page = 0;
+  private readonly lastReactionAt = new Map<string, number>();
   private lastPage = 0; // het scorebord; 0 = er valt niets te bladeren
   // Tijdstip (epoch ms) van de laatste betekenisvolle actie; de opruimer sluit
   // rooms die te lang stil zijn.
@@ -95,6 +102,19 @@ export class Room {
     if (!Number.isInteger(to) || to < 0 || to > this.lastPage) return false;
     this.page = to;
     return true;
+  }
+
+  /**
+   * Een reactie op een tekening in de onthulling. Geeft terug wat de anderen te
+   * zien krijgen, of null als hij niet meetelt.
+   */
+  react(id: string, reaction: Reaction, page: number, now: number): ReactionPayload | null {
+    const player = this.getPlayer(id);
+    if (!player || !REACTIONS.includes(reaction)) return null;
+    if (!Number.isInteger(page) || page < 0 || page >= this.lastPage) return null;
+    if (now - (this.lastReactionAt.get(id) ?? -Infinity) < REACTION_INTERVAL_MS) return null;
+    this.lastReactionAt.set(id, now);
+    return { name: player.displayName, avatar: player.avatar, reaction, page };
   }
 
   get currentPage(): number {

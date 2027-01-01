@@ -3,6 +3,7 @@
   import { game } from "../stores";
   import { actions } from "../connection";
   import { avatarUrl } from "../avatars";
+  import Reactions from "./Reactions.svelte";
   import BookPage from "./BookPage.svelte";
   import Scoreboard from "./Scoreboard.svelte";
 
@@ -42,6 +43,9 @@
     return at !== undefined && chains[at.book].entries[at.step].type === "guess";
   };
 
+  // Tekening en gok zijn twee bladzijden, maar reageren doe je op de tekening.
+  const drawingOf = (p: number) => (isGuess(p) ? p - 1 : p);
+
   // De gok hoort bij de tekening, dus terug is meteen naar de vorige tekening.
   $: previous = isGuess(page) ? page - 2 : page - 1;
 
@@ -69,6 +73,8 @@
 
 <svelte:window on:keydown={onKeydown} />
 
+<Reactions drawing={drawingOf(page)} {drawingOf} />
+
 {#if current}
   <div class="card play book">
     <nav class="books" aria-label="Boekjes">
@@ -87,7 +93,13 @@
       {/each}
     </nav>
 
-    <BookPage chain={chains[current.book]} step={current.step} tint={current.book % 4} wait={GUESS_AFTER_MS} />
+    <BookPage
+      chain={chains[current.book]}
+      step={current.step}
+      tint={current.book % 4}
+      wait={GUESS_AFTER_MS}
+      on:react={(e) => actions.react(e.detail, page)}
+    />
 
     <div class="turn">
       <button class="secondary" disabled={previous < 0} on:click={() => turn(previous)}>
