@@ -6,7 +6,6 @@ hier weg en komt in `changelog.txt`.
 ## Nu
 
 - [ ] Testen op echte telefoons: deelmenu, gum, leider met scherm op slot
-- [ ] Versie 0.5.0 uitbrengen ("Volgende versie" in de changelog een nummer geven)
 
 ## Daarna
 

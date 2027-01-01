@@ -7,8 +7,8 @@ Alles staat in dit bestand. Het spel zelf toont alleen wat spelers merken; het
 kopje "Techniek" (server, code) laat het weg.
 
 
-Volgende versie
----------------
+Versie 0.5.0 - 1 jan 2027
+-------------------------
 Nieuw
 - Deel een boekje als plaatje.
 - Eén speler is de leider en start het spel.
