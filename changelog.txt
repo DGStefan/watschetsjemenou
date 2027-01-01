@@ -30,6 +30,7 @@ Techniek
 - Een gesloten room stuurt achtergebleven spelers naar het beginscherm.
 - Wie in de wachtkamer kort wegvalt, houdt zijn plek.
 - De server kiest de spelcode van een nieuw spel, altijd een die nog vrij is.
+- Beveiligingsupdates voor de server.
 
 
 Versie 0.4.0 - 1 jan 2027
