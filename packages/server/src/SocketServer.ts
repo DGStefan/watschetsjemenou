@@ -57,7 +57,7 @@ export class SocketServer {
     return {
       sendPhase: (socketId, payload) => this.io.to(socketId).emit("phase", payload),
       sendPassing: (message) => this.io.to(code).emit("passing", { message }),
-      sendReveal: (chains, scores) => this.io.to(code).emit("reveal", { chains, scores }),
+      sendReveal: (payload) => this.io.to(code).emit("reveal", payload),
     };
   }
 
@@ -160,6 +160,27 @@ export class SocketServer {
       r.touch(Date.now());
       const player = r.getPlayerBySocket(socket.id);
       if (player) r.unsubmit(player.id);
+    });
+
+    socket.on("turnPage", ({ from, to }) => {
+      const code = socket.data.room;
+      if (!code) return;
+      const r = this.rooms.get(code);
+      if (!r) return;
+      r.touch(Date.now());
+      if (r.turnPage(from, to)) this.io.to(code).emit("page", { page: to });
+      else if (r.status !== "playing") socket.emit("page", { page: r.currentPage });
+    });
+
+    socket.on("react", ({ reaction, page }) => {
+      const code = socket.data.room;
+      if (!code) return;
+      const r = this.rooms.get(code);
+      const player = r?.getPlayerBySocket(socket.id);
+      if (!r || !player) return;
+      r.touch(Date.now());
+      const shown = r.react(player.id, reaction, page, Date.now());
+      if (shown) this.io.to(code).emit("reaction", shown);
     });
 
     // "Terug naar de lobby" vanaf het onthullingsscherm. Mag een lopend potje

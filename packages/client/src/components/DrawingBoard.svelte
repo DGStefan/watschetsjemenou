@@ -41,8 +41,10 @@
     }
   });
 
-  // Door de parent aangeroepen bij het insturen.
+  // Door de parent aangeroepen bij het insturen. Een leeg vel geeft "", zodat de
+  // anderen "geen tekening" zien in plaats van een wit vlak.
   export function getDataUrl(): string {
+    if (!snapshot().data.some((value) => value !== 0)) return "";
     return canvas.toDataURL("image/png");
   }
 

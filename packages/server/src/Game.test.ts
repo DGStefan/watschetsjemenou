@@ -1,7 +1,7 @@
 import assert from "node:assert/strict";
 import { test, type TestContext } from "node:test";
-import type { PhasePayload, RevealChain, ScoreRow } from "@krabbelketen/shared";
-import { Game, type GameEmitter } from "./Game";
+import type { PhasePayload, RevealChain, RevealPayload } from "@krabbelketen/shared";
+import { Game, type GameEmitter, type RoundScore } from "./Game";
 import { Player } from "./Player";
 import { config } from "./config";
 
@@ -12,7 +12,7 @@ class CapturingEmitter implements GameEmitter {
     this.phases.set(socketId, payload);
   }
   sendPassing(_message: string): void {}
-  sendReveal(_chains: RevealChain[], _scores: ScoreRow[]): void {}
+  sendReveal(_payload: RevealPayload): void {}
 }
 
 function makePlayers(n: number): Player[] {
@@ -55,9 +55,15 @@ test("relay-fase stuurt geen categorie mee (alleen de eerste tekenfase)", () => 
 function playMummie(t: TestContext, first: string, last: string) {
   t.mock.timers.enable({ apis: ["setTimeout"] });
   const players = makePlayers(4);
-  let result: { chains: RevealChain[]; points: number[] } | undefined;
+  let result:
+    | { chains: RevealChain[]; points: number[]; reasons: RoundScore["reasons"][] }
+    | undefined;
   const game = new Game(players, new CapturingEmitter(), (chains, scores) => {
-    result = { chains, points: scores.map((s) => s.points) };
+    result = {
+      chains,
+      points: scores.map((s) => s.points),
+      reasons: scores.map((s) => s.reasons),
+    };
   });
   game.start(["mummie", "aap", "aardappel", "fiets"]);
 
@@ -74,7 +80,7 @@ function playMummie(t: TestContext, first: string, last: string) {
   }
   assert.ok(result, "potje is niet afgerond");
   const guesses = result.chains[0].entries.filter((e) => e.type === "guess");
-  return { matches: guesses.map((g) => g.match), points: result.points };
+  return { matches: guesses.map((g) => g.match), guesses, ...result };
 }
 
 test("afgedwaald, maar de laatste raadt alsnog het startwoord: goed + punten", (t) => {
@@ -200,4 +206,36 @@ test("elk potje heeft een eigen gameId", () => {
   });
   assert.notEqual(ids[0], undefined);
   assert.notEqual(ids[0], ids[1]);
+});
+
+test("bij elke gok staat wie waarvoor punten verdient", (t) => {
+  const { guesses, reasons } = playMummie(t, "mummy", "mummie");
+  const award = (name: string, points: number, reason: string) => ({
+    name,
+    avatar: "a01",
+    points,
+    reason,
+  });
+  assert.deepEqual(guesses[0].awards, [
+    award("speler1", 2, "guessed"),
+    award("speler0", 2, "drawn"),
+  ]);
+  assert.deepEqual(guesses[1].awards, [
+    award("speler3", 2, "guessed"),
+    award("speler2", 2, "drawn"),
+    award("speler0", 4, "survived"), // startwoord klopt nog aan het eind
+  ]);
+  assert.deepEqual(reasons, [
+    { drawn: 2, survived: 4 },
+    { guessed: 2 },
+    { drawn: 2 },
+    { guessed: 2 },
+  ]);
+});
+
+test("geen gok ingestuurd: leeg in de onthulling, zonder punten", (t) => {
+  const { guesses } = playMummie(t, "", "vrachtwagen");
+  assert.equal(guesses[0].value, "");
+  assert.equal(guesses[0].match, "wrong");
+  assert.deepEqual(guesses[0].awards, []);
 });

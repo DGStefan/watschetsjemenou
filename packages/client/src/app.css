@@ -228,41 +228,38 @@ canvas {
   padding: 28px 0;
 }
 
-.chain {
-  border: none;
-  border-radius: 16px;
-  padding: 14px 16px;
-  margin-bottom: 16px;
-  background: #f3f0ff;
-}
-/* Zachte, roterende pasteltinten zodat boekjes zich onderscheiden zonder nóg
-   een witte rand-in-rand. */
-.chain.c0 { background: #ffeef4; }
-.chain.c1 { background: #e9f9f1; }
-.chain.c2 { background: #efeafe; }
-.chain.c3 { background: #fff1e2; }
-.step {
+/* In plaats van een tekening die er niet is; even groot en vierkant. */
+.no-drawing {
   display: flex;
-  gap: 10px;
   align-items: center;
-  padding: 8px 0;
-  border-top: 2px dashed rgba(31, 45, 77, 0.18);
+  justify-content: center;
+  aspect-ratio: 1;
+  padding: 24px;
+  text-align: center;
+  color: var(--muted);
 }
-.step:first-of-type { border-top: none; }
-.step img {
-  width: 120px;
-  border: 2.5px solid var(--ink);
-  border-radius: 10px;
-  background: #fff;
-}
-.step .by { color: var(--muted); font-size: 0.78rem; }
-.seed { font-weight: 800; color: #4b3fb0; }
 
-/* Telefoon: tijdens het spelen gaat de ruimte naar de tekening. */
+/* Laag computerscherm: zonder titel past een bladzijde van een boekje in beeld. */
+@media (min-width: 601px) and (max-height: 850px) {
+  body.reading h1 { display: none; }
+  body.reading .card.play { padding-block: 14px; }
+}
+
+/* Telefoon: kleinere marges, zodat de inhoud de breedte krijgt. */
 @media (max-width: 600px) {
-  body.playing #app { padding: 8px; }
-  body.playing h1,
-  body.playing #app > footer { display: none; }
+  #app { padding: 14px 12px 28px; }
+  h1 {
+    margin: 2px 0 12px;
+    font-size: min(2rem, 9vw); /* ook met grote letters op één regel */
+    white-space: nowrap;
+  }
+  .card { padding: 16px; }
+}
+
+/* Telefoon: tijdens het spelen en in de boekjes gaat de ruimte naar de tekening. */
+@media (max-width: 600px) {
+  :is(body.playing, body.reading) #app { padding: 8px; }
+  :is(body.playing, body.reading) :is(h1, #app > footer) { display: none; }
 
   .card.play {
     margin: 0;

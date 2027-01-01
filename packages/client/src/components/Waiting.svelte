@@ -2,6 +2,7 @@
   import { game } from "../stores";
   import { actions } from "../connection";
   import { avatarUrl } from "../avatars";
+  import { ranksOf } from "../ranks";
   import Icon from "./Icon.svelte";
 
   $: waiting = $game.waiting;
@@ -9,6 +10,8 @@
   $: difficulty = waiting?.difficulty ?? "eenvoudig";
   $: scores = waiting?.scores ?? [];
   $: anyPoints = scores.some((s) => s.points > 0);
+  // Voor het eerste potje zijn er nog geen plaatsen; dan is het gewoon een telling.
+  $: ranks = anyPoints ? ranksOf(scores) : scores.map((_, i) => i + 1);
 </script>
 
 <div class="card">
@@ -17,7 +20,7 @@
   <div class="scores">
     {#each scores as row, i}
       <div class="score-row">
-        <span class="rank">{#if anyPoints && i === 0}<Icon name="trophy" />{:else}{i + 1}.{/if}</span>
+        <span class="rank">{#if anyPoints && ranks[i] === 1}<Icon name="trophy" />{:else}{ranks[i]}.{/if}</span>
         <img class="pavatar" src={avatarUrl(row.avatar)} alt="" />
         <span class="pname">{row.name}</span>
         <span class="pscore">{row.points}<span class="pt">pt</span></span>
@@ -94,6 +97,7 @@
     color: #888780;
   }
   .pavatar {
+    flex: none;
     width: 44px;
     height: 44px;
     border-radius: 12px;
@@ -102,6 +106,8 @@
   }
   .pname {
     flex: 1;
+    min-width: 0;
+    overflow-wrap: anywhere;
     font-size: 1.3rem;
     font-weight: 800;
     color: #1f2d4d;
@@ -146,11 +152,13 @@
   }
   .diff-toggle {
     display: flex;
+    flex-wrap: wrap; /* past het niet naast elkaar, dan onder elkaar */
     gap: 10px;
   }
   .diff-toggle button {
-    flex: 1;
+    flex: 1 0 auto;
     margin-top: 0;
+    padding-inline: 12px;
     background: #fff;
     color: #1f2d4d;
     box-shadow: 3px 3px 0 #1f2d4d;
@@ -168,12 +176,14 @@
   }
   .actions {
     display: flex;
+    flex-wrap: wrap;
     align-items: stretch;
     gap: 10px;
     margin-top: 22px;
   }
   .actions button {
     margin-top: 0;
+    white-space: nowrap;
   }
   .leave {
     background: #fff;
@@ -189,5 +199,17 @@
   }
   .room-hint strong {
     letter-spacing: 1px;
+  }
+
+  @media (max-width: 600px) {
+    .score-row { padding: 8px 0; }
+    .settings {
+      margin-top: 14px;
+      padding: 14px 12px;
+    }
+    .diff-label { margin: 12px 0 8px; }
+    .diff-hint { margin-top: 12px; }
+    .actions { margin-top: 16px; }
+    .actions .cta { flex: 1 0 auto; }
   }
 </style>

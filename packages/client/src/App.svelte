@@ -18,6 +18,7 @@
     "playing",
     $game.screen === "phase" || $game.screen === "passing",
   );
+  $: if ($game.screen !== "reveal") document.body.classList.remove("reading");
 </script>
 
 <h1>Krabbel<span class="hi">keten</span> <Icon name="pencil" /></h1>
@@ -40,7 +41,9 @@
 {:else if $game.screen === "passing"}
   <Passing />
 {:else if $game.screen === "reveal"}
-  <Reveal />
+  {#key $game.reveal?.gameId}
+    <Reveal />
+  {/key}
 {/if}
 
 <RotateHint />

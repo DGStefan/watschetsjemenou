@@ -1,4 +1,4 @@
-import type { Difficulty, PhasePayload } from "@krabbelketen/shared";
+import type { Difficulty, PhasePayload, Reaction } from "@krabbelketen/shared";
 import { socket } from "./socket";
 import { game } from "./stores";
 import {
@@ -32,6 +32,11 @@ function sendAnswer(): void {
 function setAnswer(value: string | null): void {
   answer = { value };
   sendAnswer();
+}
+
+/** De bladzijde waar de groep is in de onthulling. */
+function setPage(page: number): void {
+  game.update((s) => (s.reveal ? { ...s, reveal: { ...s.reveal, page } } : s));
 }
 
 /** Uniek per fase, ook over potjes heen. */
@@ -84,6 +89,7 @@ socket.on("passing", (passing) =>
 socket.on("reveal", (reveal) =>
   game.update((s) => ({ ...s, screen: "reveal", reveal })),
 );
+socket.on("page", ({ page }) => setPage(page));
 socket.on("info", (info) =>
   game.update((s) => ({
     ...s,
@@ -108,6 +114,12 @@ export const actions = {
   submit: (value: string) => setAnswer(value),
   // Toch nog verder tekenen of raden: trek je inzending weer in.
   unsubmit: () => setAnswer(null),
+  // Sla de bladzijde om voor de hele groep; zelf zie je hem meteen.
+  turnPage: (from: number, to: number) => {
+    setPage(to);
+    socket.emit("turnPage", { from, to });
+  },
+  react: (reaction: Reaction, page: number) => socket.emit("react", { reaction, page }),
   // Alleen jíj gaat terug naar de lobby; de anderen blijven op de onthulling.
   backToLobby: () => {
     socket.emit("newgame");
