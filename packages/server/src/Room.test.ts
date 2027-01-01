@@ -235,3 +235,18 @@ test("na een minuut wachten mag een ander de leiding overnemen", (t) => {
   assert.equal(room.waitingPayload(310_000).takeoverInMs, wait - 10_000);
   assert.ok(room.takeLead("a", 300_000 + wait));
 });
+
+test("een room verloopt na lange stilte, of als iedereen weg is", () => {
+  const { room } = lobby("a", "b");
+  room.touch(0);
+  assert.ok(!room.isExpired(config.roomTimeoutMs));
+  assert.ok(room.isExpired(config.roomTimeoutMs + 1), "niemand deed iets");
+
+  room.playerGone("a", 1000);
+  assert.ok(!room.isExpired(1000 + config.emptyRoomMs), "b is er nog");
+  room.playerGone("b", 2000);
+  assert.ok(!room.isExpired(1999 + config.emptyRoomMs));
+  assert.ok(room.isExpired(2000 + config.emptyRoomMs), "iedereen is weg");
+  room.reconnect("b", "nieuw", "b", "a01", false, 3000);
+  assert.ok(!room.isExpired(3000 + config.emptyRoomMs), "b is terug");
+});

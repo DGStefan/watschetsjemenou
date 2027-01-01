@@ -42,15 +42,21 @@ export class SocketServer {
   /** Ruim periodiek rooms op die te lang stil zijn, zodat spelcodes vrijkomen. */
   private startSweeper(): void {
     setInterval(() => {
-      this.rooms.sweepInactive(Date.now(), config.roomTimeoutMs, (room) => {
-        this.io
-          .to(room.code)
-          .emit(
-            "info",
-            "Deze room is gesloten wegens inactiviteit. Start een nieuw potje om verder te spelen.",
-          );
-      });
+      this.rooms.sweepExpired(Date.now(), (room) => this.closeRoom(room.code));
     }, config.sweepIntervalMs);
+  }
+
+  /**
+   * Stuur wie er nog is naar het beginscherm en maak de verbindingen los, zodat
+   * ze niets meekrijgen van een nieuwe room met dezelfde spelcode.
+   */
+  private closeRoom(code: string): void {
+    this.io.to(code).emit("closed", { reason: "idle" });
+    for (const id of this.io.sockets.adapter.rooms.get(code) ?? []) {
+      const socket = this.io.sockets.sockets.get(id);
+      if (socket) socket.data.room = undefined;
+    }
+    this.io.socketsLeave(code);
   }
 
   private emitterFor(code: string): GameEmitter {
@@ -75,7 +81,7 @@ export class SocketServer {
   }
 
   private onConnection(socket: GameSocket): void {
-    socket.on("join", ({ name, room, avatar, clientId, reading }) => {
+    socket.on("join", ({ name, room, avatar, clientId, reading, resume }) => {
       const cleanName = (name || "Naamloos").trim().slice(0, 20) || "Naamloos";
       const code = (room || "TEST").trim().toUpperCase().slice(0, 8) || "TEST";
       // Avatar-id opschonen: alleen letters/cijfers, kort. Leeg -> "a01".
@@ -83,6 +89,13 @@ export class SocketServer {
       // Client-id opschonen. Ontbreekt die, dan val terug op de socket-id: dan
       // gedraagt de speler zich als voorheen (geen reconnect over een refresh heen).
       const id = (clientId || "").replace(/[^a-z0-9-]/gi, "").slice(0, 64) || socket.id;
+
+      // Na lange tijd terug: alleen als de room er nog is. Anders begin je opnieuw,
+      // in plaats van alleen in een lege kopie van de oude room.
+      if (resume === true && !this.rooms.get(code)) {
+        socket.emit("closed", { reason: "over" });
+        return;
+      }
 
       const r = this.rooms.getOrCreate(code);
       const existing = r.getPlayer(id);
@@ -93,7 +106,8 @@ export class SocketServer {
         r.reconnect(id, socket.id, cleanName, cleanAvatar, reading === true);
         socket.join(code);
         socket.data.room = code;
-        r.touch(Date.now());
+        // Geen touch: een toestel dat steeds even wakker wordt, houdt een verlaten
+        // room anders eindeloos open.
         socket.emit("joined", { room: code, name: cleanName, nr: existing.nr });
         this.sendCurrentState(socket, r);
         return;

@@ -2,6 +2,7 @@
 // Door deze interfaces aan Socket.IO mee te geven worden emit/on volledig getypt.
 
 import type {
+  ClosedPayload,
   JoinPayload,
   JoinedPayload,
   MakeLeaderPayload,
@@ -30,6 +31,8 @@ export interface ServerToClientEvents {
   page: (payload: PagePayload) => void;
   // Iemand reageerde op een tekening; vluchtig, wordt niet bewaard.
   reaction: (payload: ReactionPayload) => void;
+  // De room bestaat niet (meer); terug naar het beginscherm.
+  closed: (payload: ClosedPayload) => void;
   info: (message: string) => void;
 }
 

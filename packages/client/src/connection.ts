@@ -7,6 +7,9 @@ import {
   saveSession,
   loadSession,
   clearSession,
+  markSeen,
+  saveProfile,
+  wasAway,
   type LastSession,
 } from "./identity";
 
@@ -43,6 +46,12 @@ function setPage(page: number): void {
 /** Uniek per fase, ook over potjes heen. */
 export const keyOf = (phase: PhasePayload) => `${phase.gameId}:${phase.index}`;
 
+// Houd bij tot wanneer je er was. Een toestel dat uit de slaapstand komt denkt
+// eerst nog dat het verbonden is; die lange stilte telt dus als weg.
+setInterval(() => {
+  if (joined && !wasAway()) markSeen();
+}, 20_000);
+
 socket.on("disconnect", () => {
   joined = false;
 });
@@ -50,13 +59,14 @@ socket.on("disconnect", () => {
 socket.on("connect", () => {
   if (lastJoin) {
     const reading = get(game).screen === "reveal";
-    socket.emit("join", { ...lastJoin, clientId: clientId(), reading });
+    socket.emit("join", { ...lastJoin, clientId: clientId(), reading, resume: wasAway() });
   }
 });
 
 // Koppel de inkomende server-events aan de store.
 socket.on("joined", ({ room, nr }) => {
   joined = true;
+  markSeen();
   game.update((s) => ({
     ...s,
     room,
@@ -96,6 +106,13 @@ socket.on("reveal", (reveal) =>
   game.update((s) => ({ ...s, screen: "reveal", reveal })),
 );
 socket.on("page", ({ page }) => setPage(page));
+socket.on("closed", ({ reason }) =>
+  toStart(
+    reason === "idle"
+      ? "De room is gesloten omdat het lang stil was. Begin gerust opnieuw!"
+      : "Je vorige spel is afgelopen. Begin gerust opnieuw!",
+  ),
+);
 socket.on("info", (info) =>
   game.update((s) => ({
     ...s,
@@ -106,12 +123,21 @@ socket.on("info", (info) =>
   })),
 );
 
+/** Terug naar een schoon beginscherm; een refresh keert dan niet meer terug. */
+function toStart(info = ""): void {
+  joined = false;
+  lastJoin = null;
+  clearSession();
+  game.set({ screen: "lobby", room: "", info });
+}
+
 /** De acties die de client naar de server stuurt. */
 export const actions = {
   join: (name: string, room: string, avatar: string) => {
     lastJoin = { name, room, avatar };
     // Bewaar de sessie zodat een refresh automatisch terugkeert in dit potje.
     saveSession(lastJoin);
+    saveProfile(name, avatar);
     socket.emit("join", { ...lastJoin, clientId: clientId() });
   },
   setDifficulty: (difficulty: Difficulty) =>
@@ -137,9 +163,6 @@ export const actions = {
   // een refresh niet opnieuw joint) en ga terug naar het beginscherm.
   leave: () => {
     socket.emit("leave");
-    joined = false;
-    lastJoin = null;
-    clearSession();
-    game.set({ screen: "lobby", room: "", info: "" });
+    toStart();
   },
 };

@@ -45,6 +45,12 @@ export interface PlayerScore {
   points: number;
 }
 
+export interface ClosedPayload {
+  // "idle" = gesloten omdat het te lang stil was; "over" = de room waar je naar
+  // terug wilde bestaat niet meer.
+  reason: "idle" | "over";
+}
+
 export interface MakeLeaderPayload {
   nr: number;
 }
@@ -159,6 +165,7 @@ export interface JoinPayload {
   // Stabiele, zelf-gegenereerde client-identiteit (uit localStorage). Overleeft
   // een refresh en laat de server een terugkerende speler herkennen.
   clientId: string;
+  resume?: boolean; // lang weggeweest: alleen terug als de room nog bestaat
   reading?: boolean; // herverbonden terwijl je nog in de boekjes bladerde
 }
 

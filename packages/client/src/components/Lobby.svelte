@@ -1,12 +1,14 @@
 <script lang="ts">
   import { game } from "../stores";
   import { actions } from "../connection";
+  import { loadProfile } from "../identity";
   import { randomRoomCode } from "../roomCode";
   import { AVATARS, avatarUrl, randomAvatar } from "../avatars";
 
-  let name = "";
+  const profile = loadProfile();
+  let name = profile?.name ?? "";
   let room = randomRoomCode();
-  let avatar = randomAvatar();
+  let avatar = profile && AVATARS.includes(profile.avatar) ? profile.avatar : randomAvatar();
 
   // Focus meteen het naamveld: dat is het eerste dat je invult.
   function autofocus(node: HTMLElement) {
@@ -52,7 +54,7 @@
   <button class="cta" on:click={() => actions.join(name, room, avatar)}>Meedoen</button>
 
   {#if $game.info}
-    <p class="error">{$game.info}</p>
+    <p class="error" role="status">{$game.info}</p>
   {/if}
 </div>
 

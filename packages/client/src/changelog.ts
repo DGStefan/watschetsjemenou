@@ -7,6 +7,9 @@ export interface Release {
   groups: { title: string; items: string[] }[]; // Nieuw / Gewijzigd / Opgelost …
 }
 
+// Wat alleen de server of de code raakt, staat wel in het bestand maar niet in de app.
+const HIDDEN_GROUP = "Techniek";
+
 /**
  * Leest de vaste opmaak van changelog.txt: een kop (versie/datum) onderstreept met streepjes,
  * daaronder tussenkopjes met "- "-regels (afgebroken regels springen in). Alles
@@ -29,7 +32,9 @@ function parse(source: string): Release[] {
     else if (/^\s/.test(line) && items?.length) items[items.length - 1] += ` ${line.trim()}`;
     else groups.push({ title: line.trim(), items: [] });
   });
-  return releases;
+  return releases
+    .map((r) => ({ ...r, groups: r.groups.filter((g) => g.title !== HIDDEN_GROUP) }))
+    .filter((r) => r.groups.length > 0);
 }
 
 export const releases = parse(text);

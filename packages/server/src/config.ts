@@ -15,9 +15,10 @@ export const config = {
   // Start de leider zo lang niet, dan mag een ander de leiding overnemen.
   takeoverMs: Number(process.env.TAKEOVER_MS) || 60 * 1000,
 
-  // Room-opruiming: sluit een room na deze tijd zonder activiteit, en hoe vaak
-  // we daarop controleren.
+  // Room-opruiming: sluit een room na deze tijd zonder activiteit, of eerder als
+  // iedereen weg is; en hoe vaak we daarop controleren.
   roomTimeoutMs: Number(process.env.ROOM_TIMEOUT_MS) || 30 * 60 * 1000,
+  emptyRoomMs: Number(process.env.EMPTY_ROOM_MS) || 5 * 60 * 1000,
   sweepIntervalMs: Number(process.env.SWEEP_INTERVAL_MS) || 60 * 1000,
 
   // Puntentelling (een kleine tikfout "bijna" telt mee als goed geraden).

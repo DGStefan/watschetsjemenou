@@ -58,6 +58,14 @@ export class Room {
     this.lastActivity = now;
   }
 
+  /** Klaar om op te ruimen: te lang stil, of al even helemaal verlaten. */
+  isExpired(now: number): boolean {
+    return (
+      now - this.lastActivity > config.roomTimeoutMs ||
+      this.players.every((p) => p.isGoneFor(config.emptyRoomMs, now))
+    );
+  }
+
   setDifficulty(difficulty: Difficulty, now = Date.now()): void {
     if (this.status !== "waiting") return;
     this.difficulty = difficulty;

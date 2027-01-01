@@ -142,6 +142,10 @@ instances "sticky sessions" nodig, en dat wil je nu niet.
 > Let op: de spelstaat zit in het geheugen. Bij een nieuwe deploy of herstart
 > zijn lopende potjes weg — voor een hobby-spel prima.
 
+Rooms ruimen zichzelf op: 5 minuten nadat iedereen weg is (`EMPTY_ROOM_MS`), of na
+30 minuten zonder activiteit (`ROOM_TIMEOUT_MS`). Wie langer dan 5 minuten weg was
+en terugkomt, keert alleen terug als de room nog bestaat.
+
 ## Installeren als app
 
 Het spel is vanuit de browser te installeren (`public/manifest.webmanifest`):
@@ -225,6 +229,9 @@ Wat er per versie is veranderd staat in [`changelog.txt`](./changelog.txt). Zet
 nieuwe wijzigingen bovenaan, in gewone taal voor de spelers: de app toont dit
 bestand als je onderaan op het versienummer tikt. Houd daarom de opmaak aan
 (versie en datum met streepjes eronder, tussenkopje, regels met `- `).
+
+Alles komt in dat bestand. Wat alleen de server of de code raakt, zet je onder het
+kopje "Techniek": dat laat de app weg.
 
 ## Licentie
 

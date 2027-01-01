@@ -4,6 +4,11 @@
 
 const CLIENT_ID_KEY = "krabbelketen:clientId";
 const SESSION_KEY = "krabbelketen:lastSession";
+const SEEN_KEY = "krabbelketen:lastSeen";
+const PROFILE_KEY = "krabbelketen:profile";
+
+// Langer weg dan dit, dan keer je alleen terug als de room nog bestaat.
+const AWAY_MS = 5 * 60 * 1000;
 
 export interface LastSession {
   room: string;
@@ -63,6 +68,48 @@ export function loadSession(): LastSession | null {
     /* corrupte of onleesbare opslag: gewoon geen sessie */
   }
   return null;
+}
+
+/** Hoe je de vorige keer speelde, als voorzet op het beginscherm. */
+export function saveProfile(name: string, avatar: string): void {
+  try {
+    localStorage.setItem(PROFILE_KEY, JSON.stringify({ name, avatar }));
+  } catch {
+    /* negeren: dan vul je het gewoon opnieuw in */
+  }
+}
+
+export function loadProfile(): { name: string; avatar: string } | null {
+  try {
+    const p = JSON.parse(localStorage.getItem(PROFILE_KEY) ?? "null");
+    return typeof p?.name === "string" && typeof p?.avatar === "string" ? p : null;
+  } catch {
+    return null;
+  }
+}
+
+// Ook in het geheugen, voor als localStorage geblokkeerd is.
+let lastSeen = readLastSeen();
+
+function readLastSeen(): number {
+  try {
+    return Number(localStorage.getItem(SEEN_KEY)) || Date.now();
+  } catch {
+    return Date.now();
+  }
+}
+
+/** Was je zo lang weg dat je potje waarschijnlijk voorbij is? */
+export const wasAway = (): boolean => Date.now() - lastSeen > AWAY_MS;
+
+/** Onthoud dat je er nu bent. */
+export function markSeen(): void {
+  lastSeen = Date.now();
+  try {
+    localStorage.setItem(SEEN_KEY, String(lastSeen));
+  } catch {
+    /* negeren */
+  }
 }
 
 export function clearSession(): void {
