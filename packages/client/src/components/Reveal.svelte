@@ -238,7 +238,7 @@
     .book {
       display: flex;
       flex-direction: column;
-      height: calc(100dvh - 16px);
+      height: calc(100dvh - 16px - var(--logo, 0px));
     }
     .books button { flex-basis: 36px; }
     .pace { flex-direction: column; gap: 4px; min-height: 42px; margin: 14px 0 4px; }

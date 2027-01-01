@@ -227,9 +227,15 @@ canvas {
   color: var(--muted);
 }
 
-/* Laag computerscherm: zonder titel past een bladzijde van een boekje in beeld. */
+/* Telefoon en laag computerscherm: tijdens het spelen een klein logo.
+   --logo is de hoogte met marge. Met #app, om te winnen van Logo.svelte. */
+@media (max-width: 600px), (max-height: 850px) {
+  :is(body.playing, body.reading) { --logo: 36px; }
+  :is(body.playing, body.reading) #app h1 { height: 30px; margin: 0 0 6px; font-size: 1.05rem; }
+}
+
+/* Laag computerscherm: zo past een bladzijde van een boekje in beeld. */
 @media (min-width: 601px) and (max-height: 850px) {
-  :is(body.playing, body.reading) h1 { display: none; }
   body.reading .card.play { padding-block: 14px; }
 }
 
@@ -243,7 +249,7 @@ canvas {
 /* Telefoon: tijdens het spelen en in de boekjes gaat de ruimte naar de tekening. */
 @media (max-width: 600px) {
   :is(body.playing, body.reading) #app { padding: 8px; }
-  :is(body.playing, body.reading) :is(h1, #app > footer) { display: none; }
+  :is(body.playing, body.reading) #app > footer { display: none; }
 
   .card.play {
     margin: 0;
@@ -256,4 +262,10 @@ canvas {
   .card.play .phase-head { margin-bottom: 8px; }
   .card.play .prompt-img { width: 100%; margin-bottom: 10px; }
   .card.play .main-action { width: 100%; margin-top: 10px; }
+}
+
+/* Heel lage telefoon: daar is de ruimte te krap voor een logo. */
+@media (max-width: 600px) and (max-height: 599px) {
+  :is(body.playing, body.reading) { --logo: 0px; }
+  :is(body.playing, body.reading) #app h1 { display: none; }
 }
