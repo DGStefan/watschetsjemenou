@@ -9,11 +9,13 @@ Versie 0.3.0 - 1 januari 2027
 -----------------------------
 Nieuw
 - Tik onderaan op het versienummer om te zien wat er nieuw is.
+- Redo: haal terug wat je met undo ongedaan maakte (ook met Ctrl/Cmd+Shift+Z).
 
 Gewijzigd
 - Op een telefoon is het tekenvlak ongeveer twee keer zo groot en past alles op
   één scherm.
 - Het tekenvlak is nu vierkant, voor iedereen gelijk.
+- Nieuwe, eigen iconen in één stijl, en de tekenknoppen staan op twee rijen.
 - Op een telefoon speel je rechtop; houd je hem op zijn kant, dan vraagt de app
   je om te draaien.
 

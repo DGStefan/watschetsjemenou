@@ -9,6 +9,7 @@
   import RelayPhase from "./components/RelayPhase.svelte";
   import Passing from "./components/Passing.svelte";
   import Reveal from "./components/Reveal.svelte";
+  import Icon from "./components/Icon.svelte";
   import RotateHint from "./components/RotateHint.svelte";
   import VersionFooter from "./components/VersionFooter.svelte";
 
@@ -19,7 +20,7 @@
   );
 </script>
 
-<h1>Krabbel<span class="hi">keten</span> ✏️</h1>
+<h1>Krabbel<span class="hi">keten</span> <Icon name="pencil" /></h1>
 
 {#if $game.screen === "lobby"}
   <Lobby />

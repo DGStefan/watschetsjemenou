@@ -2,21 +2,21 @@
   import { game } from "../stores";
   import { actions } from "../connection";
   import { avatarUrl } from "../avatars";
+  import Icon from "./Icon.svelte";
   import type { MatchResult } from "@krabbelketen/shared";
 
   $: chains = $game.reveal?.chains ?? [];
   $: scores = $game.reveal?.scores ?? [];
 
-  function badge(match: MatchResult | undefined): string {
-    if (match === "exact") return "✓ goed";
-    if (match === "close") return "≈ bijna";
-    if (match === "wrong") return "✗ mis";
-    return "";
-  }
+  const BADGES: Record<MatchResult, string> = {
+    exact: "goed",
+    close: "bijna",
+    wrong: "mis",
+  };
 </script>
 
 <div class="card">
-  <h2>Onthulling 🎉</h2>
+  <h2>Onthulling <Icon name="party" /></h2>
 
   {#if scores.length}
     <div class="scoreboard">
@@ -24,7 +24,7 @@
       {#each scores as row, i}
         <div class="score-row">
           <span class="who">
-            {i === 0 ? "🏆" : `${i + 1}.`}
+            <span class="rank">{#if i === 0}<Icon name="trophy" />{:else}{i + 1}.{/if}</span>
             <img class="savatar" src={avatarUrl(row.avatar)} alt="" />
             {row.name}
           </span>
@@ -53,7 +53,9 @@
             <span>
               “{entry.value}” <span class="by">— {entry.by}</span>
               {#if entry.match}
-                <span class="match match-{entry.match}">{badge(entry.match)}</span>
+                <span class="match match-{entry.match}"
+                  ><Icon name={entry.match} /> {BADGES[entry.match]}</span
+                >
               {/if}
             </span>
           {/if}
@@ -84,6 +86,7 @@
     color: #1f2d4d;
   }
   .who { display: flex; align-items: center; gap: 8px; }
+  .rank { width: 1.4em; text-align: center; }
   .savatar {
     width: 30px;
     height: 30px;

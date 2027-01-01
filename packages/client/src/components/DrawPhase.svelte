@@ -3,6 +3,7 @@
   import { actions, keyOf } from "../connection";
   import { loadDraft, saveDraft } from "../draft";
   import { categoryLabel } from "../categories";
+  import Icon from "./Icon.svelte";
   import Timer from "./Timer.svelte";
   import DrawingBoard from "./DrawingBoard.svelte";
 
@@ -58,7 +59,7 @@
 
   {#if submitted}
     <div class="done">
-      <p class="status">✅ Klaar! Even wachten op de anderen…</p>
+      <p class="status"><Icon name="done" /> Klaar! Even wachten op de anderen…</p>
       {#if !timeUp}
         <button class="secondary" on:click={resume}>Toch verder tekenen</button>
       {/if}

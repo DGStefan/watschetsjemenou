@@ -110,6 +110,8 @@ button.secondary {
   margin-top: 0;
 }
 
+/* De iconen hebben altijd een donkere lijn, ook bij gedempte tekst. */
+.status .icon { color: var(--ink); }
 .status { font-size: 0.92rem; color: var(--muted); margin: 8px 0; line-height: 1.5; }
 .error {
   font-size: 0.9rem;

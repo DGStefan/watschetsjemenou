@@ -2,6 +2,7 @@
   import { game } from "../stores";
   import { actions } from "../connection";
   import { avatarUrl } from "../avatars";
+  import Icon from "./Icon.svelte";
 
   $: waiting = $game.waiting;
   // De moeilijkheid is gedeeld: iedereen in de lobby ziet dezelfde keuze.
@@ -16,7 +17,7 @@
   <div class="scores">
     {#each scores as row, i}
       <div class="score-row">
-        <span class="rank">{anyPoints && i === 0 ? "🏆" : `${i + 1}.`}</span>
+        <span class="rank">{#if anyPoints && i === 0}<Icon name="trophy" />{:else}{i + 1}.{/if}</span>
         <img class="pavatar" src={avatarUrl(row.avatar)} alt="" />
         <span class="pname">{row.name}</span>
         <span class="pscore">{row.points}<span class="pt">pt</span></span>

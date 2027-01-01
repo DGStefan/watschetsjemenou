@@ -1,6 +1,7 @@
 <script lang="ts">
   import { game } from "../stores";
   import { actions } from "../connection";
+  import Icon from "./Icon.svelte";
   import Timer from "./Timer.svelte";
 
   let submitted = $game.phase!.submission !== undefined;
@@ -32,6 +33,6 @@
   <button on:click={pass} disabled={submitted}>Geef door</button>
 
   {#if submitted}
-    <p class="status">✅ Doorgegeven! Even wachten op de anderen…</p>
+    <p class="status"><Icon name="done" /> Doorgegeven! Even wachten op de anderen…</p>
   {/if}
 </div>

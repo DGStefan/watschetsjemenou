@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onDestroy, createEventDispatcher } from "svelte";
+  import Icon from "./Icon.svelte";
 
   export let endsAt: number;
 
@@ -34,4 +35,4 @@
   });
 </script>
 
-<span class="timer" class:low={remaining <= 10}>⏱ {remaining} sec</span>
+<span class="timer" class:low={remaining <= 10}><Icon name="timer" /> {remaining} sec</span>

@@ -1,7 +1,11 @@
+<script lang="ts">
+  import Icon from "./Icon.svelte";
+</script>
+
 <!-- Ligt over het spel heen in plaats van het te vervangen, zodat je tekening en
      antwoord gewoon blijven staan. Alleen zichtbaar tijdens het spelen. -->
 <div class="rotate" role="alert">
-  <div class="icon" aria-hidden="true">📱</div>
+  <div class="picture"><Icon name="phone" /></div>
   <strong>Draai je telefoon rechtop</strong>
   <span>Dan heb je de meeste ruimte. De tijd loopt door!</span>
 </div>
@@ -26,7 +30,7 @@
       background: var(--bg);
     }
   }
-  .icon { font-size: 3rem; }
+  .picture { font-size: 3rem; }
   strong { font-size: 1.4rem; }
   span { color: var(--muted); }
 </style>

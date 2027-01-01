@@ -1,6 +1,7 @@
 <script lang="ts">
   import { game } from "../stores";
   import { actions } from "../connection";
+  import Icon from "./Icon.svelte";
   import Timer from "./Timer.svelte";
 
   // Na een refresh: was je al klaar, dan krijg je je eigen antwoord terug.
@@ -50,7 +51,7 @@
   <button class="main-action" on:click={submit} disabled={submitted}>Antwoord versturen</button>
 
   {#if submitted}
-    <p class="status">✅ Verstuurd! Even wachten op de anderen…</p>
+    <p class="status"><Icon name="done" /> Verstuurd! Even wachten op de anderen…</p>
     {#if !timeUp}
       <button class="secondary" on:click={resume}>Antwoord aanpassen</button>
     {/if}
