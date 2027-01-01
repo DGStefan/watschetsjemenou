@@ -1,5 +1,6 @@
 <script lang="ts">
   import { onDestroy } from "svelte";
+  import type { Reaction } from "@krabbelketen/shared";
   import { game } from "../stores";
   import { actions } from "../connection";
   import { avatarUrl } from "../avatars";
@@ -12,6 +13,9 @@
   const SETTLE_MS = 400;
   // Even naar de tekening kijken; daarna verschijnt de gok vanzelf.
   const GUESS_AFTER_MS = 3000;
+  // De server laat één reactie per 3 seconden door (zie Room.ts). Iets langer
+  // wachten, zodat een tik door wisselende vertraging nooit stilletjes wegvalt.
+  const REACTION_PAUSE_MS = 3200;
 
   $: chains = $game.reveal?.chains ?? [];
   $: groupPage = $game.reveal?.page ?? 0;
@@ -54,7 +58,21 @@
     clearTimeout(timer);
     if (current && !isGuess(page)) timer = setTimeout(() => turn(page + 1), GUESS_AFTER_MS);
   }
-  onDestroy(() => clearTimeout(timer));
+
+  // Staat hier en niet in BookPage, zodat omslaan de wachttijd niet wist.
+  let reacted = false;
+  let reactionTimer: ReturnType<typeof setTimeout> | undefined;
+  function react(reaction: Reaction) {
+    if (reacted) return;
+    actions.react(reaction, page);
+    reacted = true;
+    reactionTimer = setTimeout(() => (reacted = false), REACTION_PAUSE_MS);
+  }
+
+  onDestroy(() => {
+    clearTimeout(timer);
+    clearTimeout(reactionTimer);
+  });
 
   function openBook(book: number) {
     own = pages.findIndex((p) => p.book === book);
@@ -98,7 +116,8 @@
       step={current.step}
       tint={current.book % 4}
       wait={GUESS_AFTER_MS}
-      on:react={(e) => actions.react(e.detail, page)}
+      canReact={!reacted}
+      on:react={(e) => react(e.detail)}
     />
 
     <div class="turn">

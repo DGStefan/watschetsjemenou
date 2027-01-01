@@ -16,7 +16,7 @@ export type RoomStatus = "waiting" | "playing" | "reveal";
 
 const REACTIONS: readonly Reaction[] = ["wow", "sick", "puzzled"];
 /** Zo lang moet je wachten tussen twee reacties; tegen overspoelen. */
-const REACTION_INTERVAL_MS = 250;
+const REACTION_INTERVAL_MS = 3000;
 
 /** Eén room: de spelers en (als er gespeeld wordt) het lopende potje. */
 export class Room {

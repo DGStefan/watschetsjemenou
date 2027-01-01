@@ -8,6 +8,7 @@
   export let step: number; // de stap in chain.entries: een tekening of een gok
   export let tint: number;
   export let wait: number; // zo lang duurt het (ms) tot de gok verschijnt
+  export let canReact: boolean; // even niet, vlak na een reactie
 
   const dispatch = createEventDispatcher<{ react: Reaction }>();
 
@@ -64,7 +65,12 @@
       </p>
       <div class="reactions" role="group" aria-label="Reageer op de tekening">
         {#each REACTIONS as [reaction, label]}
-          <button aria-label={label} title={label} on:click={() => dispatch("react", reaction)}>
+          <button
+            aria-label={label}
+            title={label}
+            disabled={!canReact}
+            on:click={() => dispatch("react", reaction)}
+          >
             <Icon name={reaction} />
           </button>
         {/each}
@@ -174,9 +180,10 @@
     border: none;
     border-radius: 12px;
     box-shadow: none;
-    transition: transform 0.12s ease;
+    transition: transform 0.12s ease, opacity 0.2s ease;
   }
-  .reactions button:hover { transform: scale(1.12); }
+  .reactions button:disabled { opacity: 0.35; filter: grayscale(1); }
+  .reactions button:hover:not(:disabled) { transform: scale(1.12); }
   .reactions button:active:not(:disabled) { transform: scale(0.85); box-shadow: none; }
 
   /* Vaste hoogte, zodat de tekening niet verspringt als de gok verschijnt. */

@@ -121,10 +121,10 @@ test("reageren met een gezichtje op een bladzijde", (t) => {
   }
   const sent = { name: "naam-a", avatar: "a01", reaction: "wow", page: 1 };
   assert.deepEqual(room.react("a", "wow", 1, 1000), sent);
-  assert.equal(room.react("a", "wow", 1, 1100), null, "te snel achter elkaar");
+  assert.equal(room.react("a", "wow", 1, 3999), null, "binnen 3 seconden");
   assert.ok(room.react("b", "sick", 1, 1100), "een ander mag wel meteen");
-  assert.ok(room.react("a", "puzzled", 1, 1300));
-  assert.equal(room.react("a", "<b>" as never, 1, 5000), null, "onbekende reactie");
-  assert.equal(room.react("a", "wow", 4, 5000), null, "het scorebord heeft geen tekening");
+  assert.ok(room.react("a", "puzzled", 1, 4000), "na 3 seconden weer wel");
+  assert.equal(room.react("a", "<b>" as never, 1, 9000), null, "onbekende reactie");
+  assert.equal(room.react("a", "wow", 4, 9000), null, "het scorebord heeft geen tekening");
   assert.equal(room.react("x", "wow", 1, 5000), null, "onbekende speler");
 });
