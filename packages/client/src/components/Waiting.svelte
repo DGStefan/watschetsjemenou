@@ -5,6 +5,7 @@
   import { avatarUrl } from "../avatars";
   import { ranksOf } from "../ranks";
   import Icon from "./Icon.svelte";
+  import Invite from "./Invite.svelte";
 
   $: waiting = $game.waiting;
   // De moeilijkheid is gedeeld: iedereen in de lobby ziet dezelfde keuze.
@@ -176,7 +177,7 @@
   </div>
 </div>
 
-<p class="room-hint">spelcode <strong>{$game.room}</strong></p>
+<p class="room-hint">spelcode <strong>{$game.room}</strong> · <Invite room={$game.room} /></p>
 
 <style>
   .scores {

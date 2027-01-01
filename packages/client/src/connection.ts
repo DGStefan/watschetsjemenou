@@ -2,6 +2,7 @@ import type { Difficulty, PhasePayload, Reaction } from "@krabbelketen/shared";
 import { get } from "svelte/store";
 import { socket } from "./socket";
 import { game } from "./stores";
+import { invitedRoom } from "./invite";
 import {
   clientId,
   saveSession,
@@ -17,6 +18,12 @@ import {
 // joinen. Bij een verse paginalading (na een refresh) komt dit uit localStorage,
 // zodat de speler meteen terugkeert in zijn potje in plaats van in de lobby.
 let lastJoin: LastSession | null = loadSession();
+
+// Geopend met een uitnodiging voor een andere room: die gaat voor.
+if (invitedRoom && lastJoin?.room.trim().toUpperCase() !== invitedRoom) {
+  lastJoin = null;
+  clearSession();
+}
 
 // Pas na "joined" weet de server bij welke room deze verbinding hoort; wat je
 // eerder stuurt gaat verloren.

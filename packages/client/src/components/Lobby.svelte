@@ -2,12 +2,13 @@
   import { game } from "../stores";
   import { actions } from "../connection";
   import { loadProfile } from "../identity";
+  import { takeInvite } from "../invite";
   import { randomRoomCode } from "../roomCode";
   import { AVATARS, avatarUrl, randomAvatar } from "../avatars";
 
   const profile = loadProfile();
   let name = profile?.name ?? "";
-  let room = randomRoomCode();
+  let room = takeInvite() ?? randomRoomCode();
   let avatar = profile && AVATARS.includes(profile.avatar) ? profile.avatar : randomAvatar();
 
   // Focus meteen het naamveld: dat is het eerste dat je invult.
