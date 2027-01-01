@@ -14,7 +14,7 @@ Nieuw
 - Eén speler is de leider en start het spel.
 - Nodig anderen uit met een link.
 - Een nieuw beginscherm.
-- Nieuwe avatars: mensen.
+- Nieuwe avatars: mensen en mislukte dieren.
 - Je krijgt een melding als een spelcode niet bestaat.
 
 Gewijzigd

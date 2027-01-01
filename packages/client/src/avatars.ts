@@ -1,10 +1,12 @@
 // De beschikbare avatars per set (bestanden in /public/avatars/).
+// Mensen en dieren worden getekend door de scripts in packages/client/scripts.
 const ids = (prefix: string, count: number) =>
   Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
 
 export const AVATAR_SETS = [
   { title: "Monstertjes", avatars: ids("a", 12) },
-  { title: "Mensen", avatars: ids("m", 24) }, // zie scripts/avatars-mensen.mjs
+  { title: "Mensen", avatars: ids("m", 24) },
+  { title: "Mislukte dieren", avatars: ids("d", 16) },
 ];
 
 export const AVATARS = AVATAR_SETS.flatMap((set) => set.avatars);
