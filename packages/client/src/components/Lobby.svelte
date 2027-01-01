@@ -2,7 +2,7 @@
   import { tick } from "svelte";
   import { game } from "../stores";
   import { actions } from "../connection";
-  import { loadProfile } from "../identity";
+  import { loadProfile, saveProfile } from "../identity";
   import { takeInvite } from "../invite";
   import { AVATARS, avatarUrl, randomAvatar } from "../avatars";
   import AvatarPicker from "./AvatarPicker.svelte";
@@ -13,6 +13,9 @@
   const profile = loadProfile();
   let name = profile?.name ?? "";
   let avatar = profile && AVATARS.includes(profile.avatar) ? profile.avatar : randomAvatar();
+
+  // Meteen bewaren, ook de willekeurige avatar: die blijft dan van jou.
+  $: saveProfile(name.trim(), avatar);
 
   let invite = takeInvite();
   let withCode = false; // het veld voor een spelcode is open

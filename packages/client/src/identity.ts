@@ -70,7 +70,7 @@ export function loadSession(): LastSession | null {
   return null;
 }
 
-/** Hoe je de vorige keer speelde, als voorzet op het beginscherm. */
+/** Je naam en avatar, voor de volgende keer op dit apparaat. */
 export function saveProfile(name: string, avatar: string): void {
   try {
     localStorage.setItem(PROFILE_KEY, JSON.stringify({ name, avatar }));

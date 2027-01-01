@@ -9,7 +9,6 @@ import {
   loadSession,
   clearSession,
   markSeen,
-  saveProfile,
   wasAway,
   type LastSession,
 } from "./identity";
@@ -91,7 +90,6 @@ socket.on("joined", ({ room, nr }) => {
     // Bewaar de sessie, zodat een refresh automatisch terugkeert in dit potje.
     lastJoin = { ...pending, room };
     saveSession(lastJoin);
-    saveProfile(pending.name, pending.avatar);
     pending = null;
   }
   game.update((s) => ({

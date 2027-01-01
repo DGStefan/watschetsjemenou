@@ -7,8 +7,6 @@
 
   export function open(): void {
     dialog.showModal();
-    // Je huidige avatar in beeld, ook als die in een lagere set zit.
-    dialog.querySelector(".selected")?.scrollIntoView({ block: "center" });
   }
 
   function pick(id: string) {
