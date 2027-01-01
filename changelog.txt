@@ -7,6 +7,12 @@ Alles staat in dit bestand. Het spel zelf toont alleen wat spelers merken; het
 kopje "Techniek" (server, code) laat het weg.
 
 
+Volgende versie
+---------------
+Nieuw
+- Meer dieren als avatar, zoals een vos en een rode panda.
+
+
 Versie 0.5.0 - 1 jan 2027
 -------------------------
 Nieuw

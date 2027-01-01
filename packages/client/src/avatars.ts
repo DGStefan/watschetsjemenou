@@ -4,7 +4,7 @@ const ids = (prefix: string, count: number) =>
   Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
 
 export const AVATAR_SETS = [
-  { title: "Dieren", avatars: ids("d", 16) },
+  { title: "Dieren", avatars: ids("d", 24) },
   { title: "Mensen", avatars: ids("m", 24) },
   { title: "Monstertjes", avatars: ids("a", 12) },
 ];
