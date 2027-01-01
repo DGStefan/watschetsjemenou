@@ -1,5 +1,6 @@
 <script lang="ts">
   import { game } from "./stores";
+  import { keyOf } from "./connection";
   import Lobby from "./components/Lobby.svelte";
   import InstallApp from "./components/InstallApp.svelte";
   import Waiting from "./components/Waiting.svelte";
@@ -8,10 +9,18 @@
   import RelayPhase from "./components/RelayPhase.svelte";
   import Passing from "./components/Passing.svelte";
   import Reveal from "./components/Reveal.svelte";
+  import Icon from "./components/Icon.svelte";
+  import RotateHint from "./components/RotateHint.svelte";
   import VersionFooter from "./components/VersionFooter.svelte";
+
+  // Tijdens het spelen laten we op een telefoon de titel en footer weg (app.css).
+  $: document.body.classList.toggle(
+    "playing",
+    $game.screen === "phase" || $game.screen === "passing",
+  );
 </script>
 
-<h1>Krabbel<span class="hi">keten</span> ✏️</h1>
+<h1>Krabbel<span class="hi">keten</span> <Icon name="pencil" /></h1>
 
 {#if $game.screen === "lobby"}
   <Lobby />
@@ -19,7 +28,7 @@
 {:else if $game.screen === "waiting"}
   <Waiting />
 {:else if $game.screen === "phase"}
-  {#key $game.phase?.index}
+  {#key $game.phase && keyOf($game.phase)}
     {#if $game.phase?.type === "draw"}
       <DrawPhase />
     {:else if $game.phase?.type === "guess"}
@@ -34,4 +43,5 @@
   <Reveal />
 {/if}
 
+<RotateHint />
 <VersionFooter />

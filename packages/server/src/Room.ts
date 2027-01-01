@@ -115,7 +115,9 @@ export class Room {
   }
 
   startGame(emitter: GameEmitter): void {
-    if (this.status === "playing" || !this.canStart) return;
+    if (this.status === "playing") return;
+    this.removeGonePlayers();
+    if (!this.canStart) return;
     this.status = "playing";
     this.lastReveal = null;
     // Snapshot van de huidige spelers; de Game houdt deze referenties vast. De
@@ -162,5 +164,14 @@ export class Room {
     this.game = null;
     this.status = "waiting";
     this.lastReveal = null;
+    this.removeGonePlayers();
+  }
+
+  /**
+   * Wie tijdens het vorige potje wegviel en niet terugkwam, speelt niet mee in
+   * het volgende. Komt hij later terug, dan houdt hij zijn punten (`totals`).
+   */
+  private removeGonePlayers(): void {
+    this.players = this.players.filter((p) => !p.isGone);
   }
 }

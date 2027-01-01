@@ -23,14 +23,20 @@ export type Prompt =
   | { kind: "image"; dataUrl: string }; // raad deze tekening
 
 export interface PhasePayload {
+  gameId: number; // onderscheidt fases van verschillende potjes
   index: number; // 0-based fasenummer
   total: number; // totaal aantal fases (= aantal spelers)
   type: PhaseType;
-  endsAt: number; // epoch ms waarop de timer afloopt
+  // Resterende tijd in plaats van een eindtijdstip: de klok van een apparaat kan
+  // afwijken van die van de server.
+  remainingMs: number;
   prompt: Prompt;
   // Categorie (ruwe sleutel, bijv. "food-drink") van het startwoord. Alleen
   // gezet in de eerste tekenfase, als hint voor wie het woord niet kent.
   category?: string;
+  // Wat deze speler in deze fase al heeft ingestuurd; alleen gezet als hij
+  // (opnieuw) verbindt nadat hij al klaar was.
+  submission?: string;
 }
 
 export interface PlayerScore {

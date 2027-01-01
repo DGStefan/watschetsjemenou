@@ -1,10 +1,13 @@
 <script lang="ts">
   import { game } from "../stores";
   import { actions } from "../connection";
+  import Icon from "./Icon.svelte";
   import Timer from "./Timer.svelte";
 
-  let guess = "";
-  let submitted = false;
+  // Na een refresh: was je al klaar, dan krijg je je eigen antwoord terug.
+  const restored = $game.phase!.submission;
+  let guess = restored ?? "";
+  let submitted = restored !== undefined;
   let timeUp = false; // na de tijd kun je je antwoord niet meer aanpassen
 
   $: phase = $game.phase!;
@@ -26,7 +29,7 @@
   }
 </script>
 
-<div class="card">
+<div class="card play">
   <div class="phase-head">
     <span class="tag">Fase {phase.index + 1}/{phase.total} · Raden</span>
     <Timer endsAt={phase.endsAt} on:timeup={onTimeUp} />
@@ -45,10 +48,10 @@
     on:keydown={(e) => e.key === "Enter" && submit()}
   />
 
-  <button on:click={submit} disabled={submitted}>Antwoord versturen</button>
+  <button class="main-action" on:click={submit} disabled={submitted}>Antwoord versturen</button>
 
   {#if submitted}
-    <p class="status">✅ Verstuurd! Even wachten op de anderen…</p>
+    <p class="status"><Icon name="done" /> Verstuurd! Even wachten op de anderen…</p>
     {#if !timeUp}
       <button class="secondary" on:click={resume}>Antwoord aanpassen</button>
     {/if}

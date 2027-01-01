@@ -141,3 +141,63 @@ test("lollie/lolly na afdwalen: rader en tekenaar krijgen punten", (t) => {
   assert.deepEqual(matches, ["wrong", "exact"]);
   assert.deepEqual(points, [0, 0, 2, 2]);
 });
+
+test("fase stuurt de resterende tijd mee, ook bij opnieuw sturen", (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout", "Date"] });
+  const drawMs = config.drawSeconds * 1000;
+  const emitter = new CapturingEmitter();
+  const game = new Game(makePlayers(2), emitter, () => {});
+  game.start(["aap", "beer"]);
+  assert.equal(emitter.phases.get("sock0")?.remainingMs, drawMs);
+
+  t.mock.timers.tick(5000);
+  game.resendStateTo("sock0");
+  assert.equal(emitter.phases.get("sock0")?.remainingMs, drawMs - 5000);
+
+  // In de marge na afloop wordt de resterende tijd niet negatief.
+  t.mock.timers.tick(drawMs - 5000 + 500);
+  game.resendStateTo("sock0");
+  assert.equal(emitter.phases.get("sock0")?.remainingMs, 0);
+  game.stop();
+});
+
+test("terugkerende speler krijgt zijn eigen inzending terug", () => {
+  const emitter = new CapturingEmitter();
+  const game = new Game(makePlayers(2), emitter, () => {});
+  game.start(["aap", "beer"]);
+  game.submit("id0", "tekening");
+  game.resendStateTo("sock0");
+  game.resendStateTo("sock1");
+  assert.equal(emitter.phases.get("sock0")?.submission, "tekening");
+  assert.equal(emitter.phases.get("sock1")?.submission, undefined);
+  game.stop();
+});
+
+test("opnieuw insturen vervangt de vorige inzending", (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const emitter = new CapturingEmitter();
+  const game = new Game(makePlayers(2), emitter, () => {});
+  game.start(["aap", "beer"]);
+  game.submit("id0", "oud");
+  game.submit("id0", "nieuw");
+  game.submit("id1", "x");
+  t.mock.timers.tick(config.passMs);
+  // In fase 1 raadt speler 1 de tekening van speler 0.
+  assert.deepEqual(emitter.phases.get("sock1")?.prompt, {
+    kind: "image",
+    dataUrl: "nieuw",
+  });
+  game.stop();
+});
+
+test("elk potje heeft een eigen gameId", () => {
+  const emitter = new CapturingEmitter();
+  const ids = [1, 2].map(() => {
+    const game = new Game(makePlayers(2), emitter, () => {});
+    game.start(["aap", "beer"]);
+    game.stop();
+    return emitter.phases.get("sock0")?.gameId;
+  });
+  assert.notEqual(ids[0], undefined);
+  assert.notEqual(ids[0], ids[1]);
+});
