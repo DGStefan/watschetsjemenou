@@ -2,8 +2,10 @@
 // Door deze interfaces aan Socket.IO mee te geven worden emit/on volledig getypt.
 
 import type {
+  ClosedPayload,
   JoinPayload,
   JoinedPayload,
+  MakeLeaderPayload,
   WaitingPayload,
   PhasePayload,
   ReactPayload,
@@ -29,15 +31,21 @@ export interface ServerToClientEvents {
   page: (payload: PagePayload) => void;
   // Iemand reageerde op een tekening; vluchtig, wordt niet bewaard.
   reaction: (payload: ReactionPayload) => void;
+  // De room bestaat niet (meer); terug naar het beginscherm.
+  closed: (payload: ClosedPayload) => void;
   info: (message: string) => void;
 }
 
 /** Events die de client naar de server stuurt. */
 export interface ClientToServerEvents {
   join: (payload: JoinPayload) => void;
-  // Kies de (gedeelde) moeilijkheid voor de hele lobby.
+  // Kies de (gedeelde) moeilijkheid voor de hele lobby; alleen de leider.
   setDifficulty: (payload: StartPayload) => void;
-  start: () => void;
+  start: () => void; // alleen de leider
+  // Geef de leiding door; alleen de leider.
+  makeLeader: (payload: MakeLeaderPayload) => void;
+  // Neem de leiding over als de leider te lang niets doet.
+  takeLead: () => void;
   submit: (payload: SubmitPayload) => void;
   // Trek je inzending in zolang de fase nog loopt (toch verder tekenen/raden).
   unsubmit: () => void;

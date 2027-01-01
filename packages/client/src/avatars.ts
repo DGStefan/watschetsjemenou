@@ -1,12 +1,19 @@
-// De beschikbare avatars (bestanden in /public/avatars/).
-export const AVATARS = [
-  "a01", "a02", "a03", "a04", "a05", "a06",
-  "a07", "a08", "a09", "a10", "a11", "a12",
+// De beschikbare avatars per set (bestanden in /public/avatars/).
+// Mensen en dieren worden getekend door de scripts in packages/client/scripts.
+const ids = (prefix: string, count: number) =>
+  Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+
+export const AVATAR_SETS = [
+  { title: "Dieren", avatars: ids("d", 16) },
+  { title: "Mensen", avatars: ids("m", 24) },
+  { title: "Monstertjes", avatars: ids("a", 12) },
 ];
 
-/** URL van een avatar-id; valt terug op de eerste bij een onbekende waarde. */
+export const AVATARS = AVATAR_SETS.flatMap((set) => set.avatars);
+
+/** URL van een avatar-id; een onbekende waarde wordt a01, net als op de server. */
 export function avatarUrl(id: string): string {
-  const safe = AVATARS.includes(id) ? id : AVATARS[0];
+  const safe = AVATARS.includes(id) ? id : "a01";
   return `/avatars/${safe}.svg`;
 }
 

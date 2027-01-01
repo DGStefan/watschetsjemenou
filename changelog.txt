@@ -3,6 +3,35 @@ KRABBELKETEN - CHANGELOG
 Wat er per versie is veranderd, nieuwste bovenaan. Elke nieuwe versie krijgt
 hier een eigen blok. De datum is de dag waarop de versie is afgerond.
 
+Alles staat in dit bestand. Het spel zelf toont alleen wat spelers merken; het
+kopje "Techniek" (server, code) laat het weg.
+
+
+Versie 0.5.0 - 1 jan 2027
+-------------------------
+Nieuw
+- Deel een boekje als plaatje.
+- Eén speler is de leider en start het spel.
+- Nodig anderen uit met een link, met een plaatje erbij.
+- Een nieuw beginscherm en een nieuw logo: Krabbel.
+- Een nieuwe wachtkamer, waarin je iedereen bij elkaar ziet.
+- Nieuwe avatars: dieren en mensen.
+- Je krijgt een melding als een spelcode niet bestaat.
+
+Gewijzigd
+- Iedereen tekent met dezelfde kleuren.
+- Dikkere lijnen, en je ziet waar je gumt.
+- Sneller door de boekjes bladeren.
+- Kom je na lange tijd terug, dan begin je op een schoon beginscherm.
+- Je naam en avatar blijven bewaard.
+
+Techniek
+- Verlaten rooms worden na 5 minuten opgeruimd, stille rooms na 30 minuten.
+- Een gesloten room stuurt achtergebleven spelers naar het beginscherm.
+- Wie in de wachtkamer kort wegvalt, houdt zijn plek.
+- De server kiest de spelcode van een nieuw spel, altijd een die nog vrij is.
+- Beveiligingsupdates voor de server.
+
 
 Versie 0.4.0 - 1 jan 2027
 -------------------------
@@ -16,6 +45,9 @@ Gewijzigd
 
 Opgelost
 - De wachtkamer past nu ook op smalle telefoons.
+
+Techniek
+- De server houdt bij op welke bladzijde de groep is.
 
 
 Versie 0.3.0 - 1 jan 2027
@@ -34,6 +66,10 @@ Opgelost
 - Je tekening blijft bewaard als je verbinding wegvalt of de pagina ververst.
 - De timer loopt voor iedereen gelijk.
 - Wie tijdens een potje wegvalt, houdt het volgende potje niet meer op.
+
+Techniek
+- De timer werkt los van de klok van het toestel.
+- Een inzending wordt na een verbroken verbinding opnieuw verstuurd.
 
 
 Versie 0.2.0 - 26 dec 2026
@@ -54,13 +90,13 @@ Gewijzigd
 - Gokken worden soepeler nagekeken.
 - Minder vaak dezelfde woorden.
 - Rustigere vormgeving.
-- Rooms sluiten vanzelf als niemand meer speelt.
 
 Opgelost
 - Het spel herlaadt niet meer per ongeluk op een telefoon.
 
 Techniek
 - Voorbereid op meer talen.
+- Rooms sluiten vanzelf na 30 minuten stilte.
 - Het project heeft een MIT-licentie.
 
 Eerste versie (juni 2026)

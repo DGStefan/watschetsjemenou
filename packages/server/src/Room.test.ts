@@ -57,12 +57,12 @@ test("een weggevallen speler doet niet mee aan het volgende potje", () => {
   const room = new Room("TEST");
   for (const id of ["a", "b", "c"]) room.addPlayer(id, `sock-${id}`, id, "a01");
   room.startGame(emitter);
-  room.getPlayer("b")!.markGone();
-  room.getPlayer("c")!.markGone();
-  room.getPlayer("c")!.reconnect("sock-c2"); // op tijd terug: blijft
+  room.playerGone("b", 0);
+  room.playerGone("c", 0);
+  room.reconnect("c", "sock-c2", "c", "a01"); // op tijd terug: blijft
   assert.ok(room.getPlayer("b"), "tijdens het potje blijft de plek bestaan");
 
-  room.resetToWaiting();
+  room.resetToWaiting(config.lobbyGraceMs);
   assert.deepEqual(room.waitingPayload().players, ["a", "c"]);
 });
 
@@ -127,4 +127,146 @@ test("reageren met een gezichtje op een bladzijde", (t) => {
   assert.equal(room.react("a", "<b>" as never, 1, 9000), null, "onbekende reactie");
   assert.equal(room.react("a", "wow", 4, 9000), null, "het scorebord heeft geen tekening");
   assert.equal(room.react("x", "wow", 1, 5000), null, "onbekende speler");
+});
+
+const SILENT: GameEmitter = { sendPhase: () => {}, sendPassing: () => {}, sendReveal: () => {} };
+const GRACE = config.lobbyGraceMs;
+
+/** Een room met spelers die op tijdstip 0 binnenkwamen; `leader` geeft de naam terug. */
+function lobby(...ids: string[]) {
+  const room = new Room("TEST");
+  for (const id of ids) room.addPlayer(id, `sock-${id}`, id, "a01", false, 0);
+  const leader = () => {
+    const { leader, scores } = room.waitingPayload(0);
+    return scores.find((s) => s.nr === leader)?.name;
+  };
+  const nr = (id: string) => room.getPlayer(id)!.nr;
+  return { room, leader, nr };
+}
+
+test("de eerste speler is de leider", () => {
+  const { room, leader } = lobby("a", "b");
+  assert.equal(leader(), "a");
+  assert.ok(room.isLeader("a"));
+  assert.ok(!room.isLeader("b"));
+});
+
+test("een leider die even wegvalt houdt zijn plek", () => {
+  const { room, leader } = lobby("a", "b", "c");
+  room.playerGone("a", 1000);
+  room.dropGone(1000 + GRACE - 1);
+  assert.equal(leader(), "a");
+  room.reconnect("a", "nieuw", "a", "a01", false, 1000 + GRACE - 1);
+  room.dropGone(1000 + GRACE);
+  assert.equal(leader(), "a");
+  assert.deepEqual(room.waitingPayload(0).players, ["a", "b", "c"]);
+});
+
+test("blijft de leider weg, dan neemt de langst aanwezige het over", () => {
+  const { room, leader } = lobby("a", "b", "c");
+  room.playerGone("b", 900); // ook weg, dus niet aan de beurt
+  room.playerGone("a", 1000);
+  room.dropGone(1000 + GRACE);
+  assert.equal(leader(), "c");
+  room.addPlayer("a", "nieuw", "a", "a01", false, 20000);
+  assert.equal(leader(), "c", "terugkomen verandert niets");
+});
+
+test("verlaat de leider de room, dan is er meteen een nieuwe", () => {
+  const { room, leader } = lobby("a", "b");
+  room.removePlayer("a", 1000);
+  assert.equal(leader(), "b");
+});
+
+test("valt de leider tijdens een potje weg, dan blijft zijn plek in het potje", (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const { room, leader } = lobby("a", "b");
+  room.startGame(SILENT, 0);
+  room.playerGone("a", 1000);
+  room.dropGone(1000 + GRACE);
+  assert.ok(room.getPlayer("a"), "de ketens moeten blijven kloppen");
+  assert.equal(leader(), "b");
+  room.dispose();
+});
+
+test("alleen de leider geeft de leiding door, aan iemand die er is", () => {
+  const { room, leader, nr } = lobby("a", "b", "c");
+  assert.ok(!room.makeLeader("b", nr("c"), 0));
+  assert.ok(!room.makeLeader("a", 999, 0));
+  room.playerGone("c", 0);
+  assert.ok(!room.makeLeader("a", nr("c"), 0));
+  assert.ok(room.makeLeader("a", nr("b"), 0));
+  assert.equal(leader(), "b");
+});
+
+test("wie weg is telt niet mee om te kunnen starten", () => {
+  const { room } = lobby("a", "b");
+  assert.ok(room.canStart);
+  room.playerGone("b", 0);
+  assert.ok(!room.canStart);
+});
+
+test("na een minuut wachten mag een ander de leiding overnemen", (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const wait = config.takeoverMs;
+  const { room, leader } = lobby("a", "b", "c");
+  assert.ok(!room.takeLead("b", wait - 1000));
+  room.setDifficulty("geavanceerd", 5000); // de leider is er dus nog
+  assert.ok(!room.takeLead("b", wait));
+  assert.ok(room.takeLead("b", 5000 + wait));
+  assert.equal(leader(), "b");
+
+  // Na een potje telt de minuut pas als iedereen behalve de leider terug is:
+  // anders trekt iemand de rest weg bij de boekjes, of zit alles vast op de leider.
+  room.startGame(SILENT, 100_000);
+  for (let phase = 0; phase < 3; phase++) {
+    for (const id of ["a", "b", "c"]) room.submit(id, "x");
+    t.mock.timers.tick(config.passMs);
+  }
+  assert.equal(room.status, "reveal");
+  room.backToLobby("a", 200_000);
+  assert.deepEqual(
+    room.waitingPayload(200_000).scores.filter((s) => s.reading).map((s) => s.name),
+    ["b", "c"],
+  );
+  assert.equal(room.waitingPayload(200_000).takeoverInMs, null);
+  assert.ok(!room.takeLead("a", 200_000 + 2 * wait));
+  room.backToLobby("c", 300_000);
+  assert.equal(room.waitingPayload(310_000).takeoverInMs, wait - 10_000);
+  assert.ok(room.takeLead("a", 300_000 + wait));
+});
+
+test("een room verloopt na lange stilte, of als iedereen weg is", () => {
+  const { room } = lobby("a", "b");
+  room.touch(0);
+  assert.ok(!room.isExpired(config.roomTimeoutMs));
+  assert.ok(room.isExpired(config.roomTimeoutMs + 1), "niemand deed iets");
+
+  room.playerGone("a", 1000);
+  assert.ok(!room.isExpired(1000 + config.emptyRoomMs), "b is er nog");
+  room.playerGone("b", 2000);
+  assert.ok(!room.isExpired(1999 + config.emptyRoomMs));
+  assert.ok(room.isExpired(2000 + config.emptyRoomMs), "iedereen is weg");
+  room.reconnect("b", "nieuw", "b", "a01", false, 3000);
+  assert.ok(!room.isExpired(3000 + config.emptyRoomMs), "b is terug");
+});
+
+test("een room is stil als er een tijd niets gebeurt", () => {
+  const { room } = lobby("a", "b");
+  room.touch(1000);
+  assert.ok(!room.isQuiet(1000 + config.emptyRoomMs));
+  assert.ok(room.isQuiet(1001 + config.emptyRoomMs));
+});
+
+test("een lege wachtkamer blijft nog even bestaan, bijv. terwijl je de code deelt", () => {
+  const { room } = lobby("a");
+  room.touch(0);
+  room.playerGone("a", 1000);
+  room.dropGone(1000 + GRACE);
+  assert.ok(room.isEmpty);
+  assert.ok(!room.isExpired(999 + config.emptyRoomMs));
+  assert.ok(room.isExpired(1000 + config.emptyRoomMs));
+  room.addPlayer("b", "sock-b", "b", "a01", false, 50_000);
+  assert.ok(room.isLeader("b"));
+  assert.ok(!room.isExpired(1000 + config.emptyRoomMs));
 });

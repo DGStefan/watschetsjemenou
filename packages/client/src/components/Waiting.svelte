@@ -1,215 +1,399 @@
 <script lang="ts">
+  import { onDestroy, tick } from "svelte";
   import { game } from "../stores";
   import { actions } from "../connection";
   import { avatarUrl } from "../avatars";
+  import { MASCOT } from "../brand";
   import { ranksOf } from "../ranks";
   import Icon from "./Icon.svelte";
+  import Invite from "./Invite.svelte";
 
   $: waiting = $game.waiting;
   // De moeilijkheid is gedeeld: iedereen in de lobby ziet dezelfde keuze.
   $: difficulty = waiting?.difficulty ?? "eenvoudig";
   $: scores = waiting?.scores ?? [];
   $: anyPoints = scores.some((s) => s.points > 0);
-  // Voor het eerste potje zijn er nog geen plaatsen; dan is het gewoon een telling.
-  $: ranks = anyPoints ? ranksOf(scores) : scores.map((_, i) => i + 1);
+  $: ranks = ranksOf(scores);
+
+  $: leader = scores.find((s) => s.nr === waiting?.leader);
+  $: leading = leader !== undefined && leader.nr === $game.me;
+  $: present = scores.filter((s) => !s.away);
+  $: missing = Math.max(0, (waiting?.minPlayers ?? 2) - present.length);
+  $: readers = present.filter((s) => s.reading && s.nr !== $game.me).map((s) => s.name);
+
+  const list = (names: string[]) =>
+    names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} en ${names[names.length - 1]}`;
+
+  const GROUP = ["", "", "tweeën", "drieën", "vieren", "vijven", "zessen", "zevenen", "achten"];
+  const together = (n: number) => (GROUP[n] ? `Met z'n ${GROUP[n]}` : `Met ${n} spelers`);
+
+  // Starten haalt iedereen bij de boekjes weg; vraag dat dus eerst na.
+  let confirming = false;
+  $: if (readers.length === 0) confirming = false;
+  function start() {
+    if (readers.length > 0 && !confirming) confirming = true;
+    else actions.start();
+  }
+
+  // De speler aan wie je de leiding wilt geven.
+  let chosen: number | null = null;
+  $: candidate = scores.find((s) => s.nr === chosen);
+  $: if (!leading || !present.some((s) => s.nr === chosen)) chosen = null;
+  let host: HTMLElement;
+  async function choose(nr: number) {
+    chosen = chosen === nr ? null : nr;
+    await tick();
+    if (chosen !== null) host.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  }
+  function handOver(nr: number) {
+    actions.makeLeader(nr);
+    chosen = null;
+  }
+
+  // Meld het even als de leiding wisselt.
+  let news = "";
+  let newsTimer: ReturnType<typeof setTimeout> | undefined;
+  let previous: number | undefined;
+  $: announce(leader?.nr, leading, leader?.name);
+  function announce(nr: number | undefined, you: boolean, name: string | undefined) {
+    if (nr === previous) return;
+    if (previous !== undefined && nr !== undefined) {
+      news = you ? "Jij bent nu de leider" : `${name} is nu de leider`;
+      clearTimeout(newsTimer);
+      newsTimer = setTimeout(() => (news = ""), 5000);
+    }
+    previous = nr;
+  }
+
+  // Wacht iedereen te lang op de leider, dan mag je het overnemen.
+  let canTakeLead = false;
+  let takeTimer: ReturnType<typeof setTimeout> | undefined;
+  $: watchTakeover(leading ? null : (waiting?.takeoverAt ?? null));
+  function watchTakeover(at: number | null) {
+    clearTimeout(takeTimer);
+    canTakeLead = at !== null && at <= Date.now();
+    if (at !== null && !canTakeLead) {
+      takeTimer = setTimeout(() => (canTakeLead = true), at - Date.now());
+    }
+  }
+
+  onDestroy(() => {
+    clearTimeout(newsTimer);
+    clearTimeout(takeTimer);
+  });
 </script>
 
 <div class="card">
-  <h2>Wachtkamer</h2>
+  <header>
+    <h2>Wachtkamer</h2>
+    <button class="secondary leave" on:click={actions.leave}>Verlaten</button>
+  </header>
 
-  <div class="scores">
-    {#each scores as row, i}
-      <div class="score-row">
-        <span class="rank">{#if anyPoints && ranks[i] === 1}<Icon name="trophy" />{:else}{ranks[i]}.{/if}</span>
-        <img class="pavatar" src={avatarUrl(row.avatar)} alt="" />
-        <span class="pname">{row.name}</span>
-        <span class="pscore">{row.points}<span class="pt">pt</span></span>
-      </div>
-    {/each}
+  <div class="host" bind:this={host}>
+    <img src={MASCOT} alt="" class:happy={waiting?.canStart && !leader?.away} />
+    <div class="bubble" aria-live="polite">
+      {#if candidate}
+        {candidate.name} de leider maken?
+        <div class="answer">
+          <button on:click={() => candidate && handOver(candidate.nr)}>Ja</button>
+          <button class="no" on:click={() => (chosen = null)}>Nee</button>
+        </div>
+      {:else if leader?.away}
+        {leader.name} is even weg. Duurt dat te lang, dan krijgt iemand anders de leiding.
+      {:else if news}
+        <strong>{news}</strong>
+      {:else if missing > 0}
+        Nog {missing} {missing === 1 ? "speler" : "spelers"} nodig. Wie nodig je uit?
+      {:else if readers.length > 0}
+        {list(readers)} {readers.length === 1 ? "bladert" : "bladeren"} nog door de boekjes.
+      {:else if leading}
+        {together(present.length)}! Is iedereen er? Start maar.
+      {:else}
+        {together(present.length)}! Nog even wachten tot {leader?.name} start…
+      {/if}
+    </div>
   </div>
 
-  <p class="status" class:ready={waiting?.canStart}>
-    {#if waiting?.canStart}
-      {scores.length} spelers in de lobby — klaar om te starten!
-    {:else}
-      Wachten op spelers… (minimaal {waiting?.minPlayers ?? 2})
+  <ul class="players">
+    {#each scores as row, i (row.nr)}
+      <li class="player" class:away={row.away}>
+        <span class="face">
+          <img class="pavatar" src={avatarUrl(row.avatar)} alt="" />
+          {#if row.nr === leader?.nr}
+            <span class="crown" role="img" aria-label="Leider" title="Leider"><Icon name="crown" /></span>
+          {:else if leading && !row.away}
+            <button
+              class="give"
+              aria-label="Maak {row.name} leider"
+              title="Maak {row.name} leider"
+              aria-expanded={chosen === row.nr}
+              on:click={() => choose(row.nr)}
+            >
+              <Icon name="crown" />
+            </button>
+          {/if}
+        </span>
+        <span class="pname">{row.name}</span>
+        {#if row.away}
+          <span class="where">even weg</span>
+        {:else if row.reading}
+          <span class="where">bij de boekjes</span>
+        {:else if row.nr === $game.me && !anyPoints}
+          <span class="where">dat ben jij</span>
+        {/if}
+        {#if anyPoints}
+          <span class="pscore" class:first={ranks[i] === 1}>
+            {#if ranks[i] === 1}<Icon name="trophy" />{:else}{ranks[i]}e ·{/if}
+            {row.points} pt
+          </span>
+        {/if}
+      </li>
+    {/each}
+    {#if missing === 0}
+      <li class="player"><Invite room={$game.room} seat /></li>
     {/if}
-  </p>
+  </ul>
+
+  {#if missing > 0}
+    <div class="ticket">
+      <span>Spelcode</span>
+      <strong>{$game.room}</strong>
+      <Invite room={$game.room} />
+    </div>
+  {/if}
 
   <div class="settings">
-    <span class="settings-title">Instellingen</span>
-    <span class="settings-note">Geldt voor iedereen in de lobby.</span>
-
-    <span class="field-label diff-label">Moeilijkheid</span>
-    <div class="diff-toggle">
-      <button
-        class:active={difficulty === "eenvoudig"}
-        on:click={() => actions.setDifficulty("eenvoudig")}
-      >
-        Eenvoudig
-      </button>
-      <button
-        class:active={difficulty === "geavanceerd"}
-        on:click={() => actions.setDifficulty("geavanceerd")}
-      >
-        Geavanceerd
-      </button>
-    </div>
-    <p class="diff-hint">
-      {#if difficulty === "eenvoudig"}
-        Gewone, goed tekenbare woorden.
-      {:else}
-        Samenstellingen en abstracte woorden — meer kans op hilarische
-        misverstanden!
-      {/if}
+    <span class="label" id="words">Woorden</span>
+    {#if leading}
+      <div class="toggle" role="group" aria-labelledby="words">
+        <button
+          class:active={difficulty === "eenvoudig"}
+          aria-pressed={difficulty === "eenvoudig"}
+          on:click={() => actions.setDifficulty("eenvoudig")}
+        >
+          Eenvoudig
+        </button>
+        <button
+          class:active={difficulty === "geavanceerd"}
+          aria-pressed={difficulty === "geavanceerd"}
+          on:click={() => actions.setDifficulty("geavanceerd")}
+        >
+          Geavanceerd
+        </button>
+      </div>
+    {:else}
+      <strong class="choice">{difficulty === "eenvoudig" ? "Eenvoudig" : "Geavanceerd"}</strong>
+    {/if}
+    <p>
+      {difficulty === "eenvoudig"
+        ? "Gewone woorden, goed te tekenen."
+        : "Lastig, dus meer kans op misverstanden!"}
     </p>
   </div>
 
-  <div class="actions">
-    <button class="cta" on:click={actions.start} disabled={!waiting?.canStart}>
-      Start het potje
-    </button>
-    <button class="leave" on:click={actions.leave}>Verlaten</button>
-  </div>
+  {#if leading && waiting?.canStart}
+    <div class="actions">
+      <button class="cta" on:click={start}>{confirming ? "Toch starten" : "Start het potje"}</button>
+    </div>
+  {:else if canTakeLead}
+    <div class="actions"><button class="cta" on:click={actions.takeLead}>Leiding overnemen</button></div>
+  {/if}
 </div>
 
-<p class="room-hint">spelcode <strong>{$game.room}</strong></p>
+{#if missing === 0}
+  <p class="room-hint">spelcode <strong>{$game.room}</strong></p>
+{/if}
 
 <style>
-  .scores {
-    margin: 14px 0 4px;
-  }
-  .score-row {
-    display: flex;
-    align-items: center;
-    gap: 12px;
-    padding: 12px 4px;
-    border-top: 2px dashed #edece4;
-  }
-  .score-row:first-child {
-    border-top: none;
-    padding-top: 4px;
-  }
-  .rank {
-    width: 22px;
-    text-align: center;
-    font-weight: 800;
-    color: #888780;
-  }
-  .pavatar {
-    flex: none;
-    width: 44px;
-    height: 44px;
-    border-radius: 12px;
-    border: 2.5px solid #1f2d4d;
-    display: block;
-  }
-  .pname {
-    flex: 1;
-    min-width: 0;
+  header { display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+  h2 { margin: 0; font-family: Fredoka, system-ui, sans-serif; font-size: 1.6rem; font-weight: 600; }
+  .leave { color: #b23b3b; }
+
+  /* Krabbel vertelt hoe het ervoor staat. */
+  .host { display: flex; align-items: center; gap: 16px; margin: 14px 0 22px; }
+  .host img { flex: none; width: 62px; }
+  .host img.happy { animation: hop 2.6s ease-in-out infinite; }
+  .bubble {
+    position: relative;
+    margin: 0;
+    padding: 10px 14px;
+    font-weight: 700;
+    line-height: 1.4;
     overflow-wrap: anywhere;
-    font-size: 1.3rem;
-    font-weight: 800;
-    color: #1f2d4d;
+    background: #eef6ff;
+    border: 2.5px solid var(--ink);
+    border-radius: 16px;
   }
-  .pscore {
-    font-size: 1.5rem;
-    font-weight: 800;
-    color: #6c5ce7;
-  }
-  .pscore .pt {
-    font-size: 0.8rem;
-    font-weight: 700;
-    margin-left: 3px;
-    color: #8a8fb0;
-  }
-  .status.ready {
-    color: #0f6e56;
-    font-weight: 700;
-  }
-  .settings {
-    margin-top: 20px;
-    padding: 18px 18px 20px;
-    background: #f6faff;
-    border: 2px solid #e5edfa;
-    border-radius: 18px;
-  }
-  .settings-title {
-    display: block;
-    font-size: 1rem;
-    font-weight: 800;
-    color: var(--ink);
-  }
-  .settings-note {
-    display: block;
-    font-size: 0.9rem;
-    color: #8a8fb0;
-    margin-top: 3px;
-  }
-  .diff-label {
-    /* alleen de spacing wijkt af; look komt van .field-label in app.css */
-    margin: 18px 0 14px;
-  }
-  .diff-toggle {
-    display: flex;
-    flex-wrap: wrap; /* past het niet naast elkaar, dan onder elkaar */
-    gap: 10px;
-  }
-  .diff-toggle button {
-    flex: 1 0 auto;
-    margin-top: 0;
-    padding-inline: 12px;
-    background: #fff;
-    color: #1f2d4d;
-    box-shadow: 3px 3px 0 #1f2d4d;
-  }
-  .diff-toggle button.active {
-    background: #6c5ce7;
-    color: #fff;
-  }
-  .diff-hint {
-    font-size: 0.95rem;
-    color: #51607d;
-    margin: 16px 0 0;
-    min-height: 1.2em;
-    line-height: 1.45;
-  }
-  .actions {
-    display: flex;
-    flex-wrap: wrap;
-    align-items: stretch;
-    gap: 10px;
-    margin-top: 22px;
-  }
-  .actions button {
-    margin-top: 0;
-    white-space: nowrap;
-  }
-  .leave {
-    background: #fff;
-    color: #b23b3b;
-    box-shadow: 3px 3px 0 #b23b3b;
-    white-space: nowrap;
-  }
-  .room-hint {
-    text-align: center;
-    font-size: 0.85rem;
-    color: #7c89a3;
-    margin: 4px 0 0;
-  }
-  .room-hint strong {
-    letter-spacing: 1px;
+  .bubble::before {
+    content: "";
+    position: absolute;
+    left: -9px;
+    top: 50%;
+    width: 13px;
+    height: 13px;
+    margin-top: -8px;
+    background: inherit;
+    border: solid var(--ink);
+    border-width: 0 0 2.5px 2.5px;
+    transform: rotate(45deg);
   }
 
+  .players {
+    --seat: 84px;
+    --across: 4;
+    display: flex;
+    flex-wrap: wrap;
+    justify-content: center;
+    gap: 20px 10px;
+    margin: 0;
+    padding: 0;
+    list-style: none;
+  }
+  .player {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    width: calc((100% - (var(--across) - 1) * 10px) / var(--across));
+    text-align: center;
+    animation: plop 0.4s cubic-bezier(0.3, 1.6, 0.6, 1) backwards;
+  }
+  .face { position: relative; width: var(--seat); height: var(--seat); margin-bottom: 6px; }
+  .pavatar { display: block; width: 100%; height: 100%; }
+  .away .pavatar { opacity: 0.45; filter: grayscale(1); }
+  .pname { max-width: 100%; font-weight: 800; line-height: 1.2; overflow-wrap: anywhere; }
+  .where { font-size: 0.8rem; font-weight: 600; color: var(--muted); }
+
+  .crown {
+    position: absolute;
+    top: -19px;
+    left: 50%;
+    font-size: 1.9rem;
+    line-height: 1;
+    transform: translateX(-50%) rotate(-7deg);
+  }
+  /* Een grijze kroon: deze speler kan de leider worden. */
+  .give {
+    position: absolute;
+    top: -10px;
+    right: -10px;
+    display: grid;
+    place-items: center;
+    width: 34px;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    font-size: 1rem;
+    color: var(--ink);
+    background: #fff;
+    border: 2px solid #b9c4da;
+    border-radius: 50%;
+    box-shadow: none;
+  }
+  .give:active:not(:disabled) { transform: scale(0.9); box-shadow: none; }
+  .give :global(.icon) { opacity: 0.45; filter: grayscale(1); }
+  .give:hover, .give[aria-expanded="true"] { border-color: var(--ink); }
+  .give:hover :global(.icon),
+  .give[aria-expanded="true"] :global(.icon) { opacity: 1; filter: none; }
+
+  .pscore {
+    margin-top: 4px;
+    padding: 1px 10px;
+    font-size: 0.9rem;
+    font-weight: 800;
+    color: #4b3fb0;
+    white-space: nowrap;
+    background: #ece8fd;
+    border-radius: 99px;
+  }
+  .pscore.first { color: var(--ink); background: #ffd84d; }
+
+  .answer { display: flex; gap: 10px; margin: 8px 0 2px; }
+  .answer button { margin: 0; padding: 6px 18px; font-size: 0.95rem; box-shadow: none; }
+  .answer .no { color: var(--ink); background: #fff; }
+
+  /* Nog te weinig spelers: de code groot op een papiertje. */
+  .ticket {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    margin-top: 24px;
+    padding: 12px 18px 18px;
+    background: #ffd84d;
+    border: 3px solid var(--ink);
+    border-radius: 18px;
+    box-shadow: 4px 4px 0 var(--ink);
+    transform: rotate(-1deg);
+  }
+  .ticket span { font-size: 0.9rem; font-weight: 700; }
+  .ticket strong {
+    margin-bottom: 10px;
+    font-family: Fredoka, system-ui, sans-serif;
+    font-size: 2.6rem;
+    font-weight: 600;
+    line-height: 1.15;
+    letter-spacing: 0.12em;
+    text-indent: 0.12em;
+  }
+
+  .settings {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 8px 12px;
+    margin-top: 24px;
+    padding-top: 16px;
+    border-top: 3px dotted rgba(31, 45, 77, 0.2);
+  }
+  .label { font-weight: 800; }
+  .settings p { flex-basis: 100%; margin: 0; font-size: 0.9rem; color: var(--muted); }
+  .toggle { display: flex; flex: 1 0 auto; max-width: 300px; padding: 3px; background: #eef2fa; border: 2.5px solid var(--ink); border-radius: 14px; }
+  .toggle button {
+    flex: 1 0 auto;
+    margin: 0;
+    padding: 7px 8px;
+    font-size: 0.9rem;
+    color: var(--ink);
+    background: none;
+    border: none;
+    border-radius: 9px;
+    box-shadow: none;
+  }
+  .toggle button:active:not(:disabled) { transform: none; box-shadow: none; }
+  .toggle .active { color: #fff; background: var(--purple); }
+
+  /* Ook met veel spelers blijft de startknop in beeld. */
+  .actions {
+    position: sticky;
+    bottom: 0;
+    z-index: 1;
+    margin: 6px 0 -12px;
+    padding: 14px 4px 14px 0;
+    background: linear-gradient(transparent, #fff 12px);
+  }
+  .actions .cta { width: 100%; margin: 0; padding-block: 15px; font-size: 1.1rem; }
+
+  .room-hint { margin: 4px 0 0; font-size: 0.9rem; text-align: center; color: var(--muted); }
+  .room-hint strong { letter-spacing: 1px; }
+
   @media (max-width: 600px) {
-    .score-row { padding: 8px 0; }
-    .settings {
-      margin-top: 14px;
-      padding: 14px 12px;
-    }
-    .diff-label { margin: 12px 0 8px; }
-    .diff-hint { margin-top: 12px; }
-    .actions { margin-top: 16px; }
-    .actions .cta { flex: 1 0 auto; }
+    .host { margin: 10px 0 20px; gap: 14px; }
+    .host img { width: 54px; }
+    .players { --seat: 76px; --across: 3; }
+  }
+  @media (max-width: 340px) {
+    .players { --seat: 66px; }
+  }
+  @keyframes hop {
+    0%, 70%, 100% { transform: none; }
+    78% { transform: translateY(-7px) rotate(-5deg); }
+    86% { transform: none; }
+    93% { transform: translateY(-4px) rotate(4deg); }
+  }
+  @keyframes plop {
+    from { opacity: 0; transform: scale(0.4) rotate(-12deg); }
+  }
+  @media (prefers-reduced-motion: reduce) {
+    .player, .host img.happy { animation: none; }
   }
 </style>

@@ -107,13 +107,14 @@
     }
   }
 
-  /* Telefoon: precies één scherm, zodat je niet hoeft te scrollen. Het tekenvlak
-     (.sheet in DrawingBoard) krimpt mee als er minder hoogte is. */
+  /* Telefoon: nooit hoger dan één scherm; het tekenvlak (.sheet in DrawingBoard)
+     krimpt mee als er minder hoogte is. Het logo telt niet mee: liever dat even
+     wegscrollen dan kleiner tekenen. */
   @media (max-width: 600px) {
     .draw {
       display: flex;
       flex-direction: column;
-      height: calc(100dvh - 16px);
+      max-height: calc(100dvh - 16px);
     }
     .prompt-row { margin: 0 0 8px; }
     .done { margin-top: 10px; }

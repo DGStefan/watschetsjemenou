@@ -6,13 +6,14 @@
   import { avatarUrl } from "../avatars";
   import Reactions from "./Reactions.svelte";
   import BookPage from "./BookPage.svelte";
+  import ShareBook from "./ShareBook.svelte";
   import Scoreboard from "./Scoreboard.svelte";
 
   // Zo kort na het omslaan telt een tik niet: waarschijnlijk was iemand anders
   // je net voor en had je de nieuwe bladzijde nog niet gezien.
   const SETTLE_MS = 400;
   // Even naar de tekening kijken; daarna verschijnt de gok vanzelf.
-  const GUESS_AFTER_MS = 3000;
+  const GUESS_AFTER_MS = 1500;
   // De server laat één reactie per 3 seconden door (zie Room.ts). Iets langer
   // wachten, zodat een tik door wisselende vertraging nooit stilletjes wegvalt.
   const REACTION_PAUSE_MS = 3200;
@@ -41,6 +42,10 @@
     if (own !== null || finished) own = to;
     else actions.turnPage(page, to);
   }
+
+  // Samen bladerend pas delen als het boekje uit is; bij het teruglezen altijd.
+  $: bookDone = current !== undefined && current.step === chains[current.book].entries.length - 1;
+  $: canShare = bookDone || own !== null || finished;
 
   const isGuess = (p: number) => {
     const at = pages[p];
@@ -137,12 +142,12 @@
       </button>
     </div>
 
-    <div class="pace">
+    <div class="pace" class:sharing={canShare}>
+      {#if canShare}<ShareBook chain={chains[current.book]} />{/if}
       {#if own === null && !finished}
-        <span>Tikt iemand, dan bladert iedereen mee.</span>
+        {#if !canShare}<span>Tikt iemand, dan bladert iedereen mee.</span>{/if}
         <button class="link" on:click={() => (own = last)}>Ik wil alleen de punten zien</button>
       {:else}
-        <span>Je bladert in je eigen tempo.</span>
         {#if finished}
           <button class="link" on:click={() => (own = last)}>Naar de punten</button>
         {:else}
@@ -233,12 +238,14 @@
     .book {
       display: flex;
       flex-direction: column;
-      height: calc(100dvh - 16px);
+      height: calc(100dvh - 16px - var(--logo, 0px));
     }
     .books button { flex-basis: 36px; }
-    .pace { flex-direction: column; gap: 4px; margin: 14px 0 4px; }
+    .pace { flex-direction: column; gap: 4px; min-height: 42px; margin: 14px 0 4px; }
+    /* Even hoog als de twee regels hierboven, zodat de tekening niet verspringt. */
+    .pace.sharing { flex-flow: row wrap; gap: 4px 10px; }
   }
   @media (max-width: 600px) and (min-height: 760px) {
-    .pace { gap: 8px; margin: 20px 0 10px; }
+    .pace { gap: 8px; min-height: 46px; margin: 20px 0 10px; }
   }
 </style>

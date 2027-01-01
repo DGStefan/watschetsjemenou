@@ -2,11 +2,27 @@
   import { createEventDispatcher, onMount } from "svelte";
   import Icon from "./Icon.svelte";
 
-  // Diktes in canvas-pixels; de gum is iets dikker dan de pen. `dot` is de grootte van het bolletje op de knop.
+  // Voor iedereen dezelfde kleuren, in plaats van de kleurkiezer van het toestel.
+  const COLORS = [
+    { label: "Zwart", value: "#222222" },
+    { label: "Grijs", value: "#9aa1ab" },
+    { label: "Bruin", value: "#8b5a2b" },
+    { label: "Beige", value: "#f6c49b" },
+    { label: "Rood", value: "#e5342b" },
+    { label: "Oranje", value: "#ff8c1a" },
+    { label: "Geel", value: "#ffd21f" },
+    { label: "Groen", value: "#3aa83f" },
+    { label: "Lichtblauw", value: "#5bc0f5" },
+    { label: "Blauw", value: "#2456d6" },
+    { label: "Paars", value: "#8a3fd1" },
+    { label: "Roze", value: "#ff7ab8" },
+  ];
+
+  // Diktes in canvas-pixels; de gum is ruim twee keer zo dik als de pen. `dot` is de grootte van het bolletje op de knop.
   const SIZES = [
-    { label: "Dun", width: 4, eraser: 8, dot: 5 },
-    { label: "Normaal", width: 10, eraser: 16, dot: 11 },
-    { label: "Dik", width: 24, eraser: 36, dot: 20 },
+    { label: "Dun", width: 8, eraser: 20, dot: 6 },
+    { label: "Normaal", width: 18, eraser: 44, dot: 12 },
+    { label: "Dik", width: 44, eraser: 90, dot: 24 },
   ];
 
   // Zoveel stappen kun je terug (elke stap is ~2,5 MB beeldgeheugen).
@@ -22,11 +38,12 @@
 
   let canvas: HTMLCanvasElement;
   let ctx: CanvasRenderingContext2D;
-  let color = "#222222";
+  let color = COLORS[0].value;
   let size = SIZES[1];
   let erasing = false;
   let drawing = false;
   let last: { x: number; y: number } | null = null;
+  let ring: { x: number; y: number; size: number } | null = null; // waar de gum nu is
   let history: ImageData[] = []; // het beeld van vóór elke streek of wisactie
   let undone: ImageData[] = []; // wat je met redo kunt terughalen
 
@@ -92,6 +109,11 @@
     dispatch("change");
   }
 
+  function pickColor(value: string): void {
+    color = value;
+    erasing = false; // een kleur kiezen betekent: weer tekenen
+  }
+
   function pos(e: MouseEvent | TouchEvent) {
     const rect = canvas.getBoundingClientRect();
     const point = "touches" in e ? e.touches[0] : e;
@@ -101,8 +123,25 @@
     };
   }
 
+  /** Laat de ring van de gum je vinger of muis volgen, zolang die op het vel is. */
+  function moveRing(e: MouseEvent | TouchEvent) {
+    const point = "touches" in e ? e.touches[0] : e;
+    const sheet = canvas.parentElement!.getBoundingClientRect();
+    const rect = canvas.getBoundingClientRect();
+    const { x, y } = pos(e);
+    const inside = x >= 0 && y >= 0 && x <= canvas.width && y <= canvas.height;
+    ring = inside
+      ? {
+          x: point.clientX - sheet.left,
+          y: point.clientY - sheet.top,
+          size: (size.eraser * rect.width) / canvas.width,
+        }
+      : null;
+  }
+
   function start(e: MouseEvent | TouchEvent) {
     if (locked) return;
+    moveRing(e);
     remember();
     drawing = true;
     last = pos(e);
@@ -135,10 +174,18 @@
   }
 
   function move(e: MouseEvent | TouchEvent) {
-    if (locked || !drawing || !last) return;
+    if (locked) return;
+    moveRing(e);
+    if (!drawing || !last) return;
     const p = pos(e);
     stroke(last, p);
     last = p;
+  }
+
+  // Je vinger of muis is van het vel af.
+  function leave() {
+    ring = null;
+    end();
   }
 
   function end() {
@@ -160,23 +207,36 @@
     on:mousedown={start}
     on:mousemove={move}
     on:mouseup={end}
-    on:mouseleave={end}
+    on:mouseleave={leave}
     on:touchstart|preventDefault={start}
     on:touchmove|preventDefault={move}
-    on:touchend={end}
-    on:touchcancel={end}
+    on:touchend={leave}
+    on:touchcancel={leave}
   ></canvas>
+  {#if ring && erasing && !locked}
+    <div
+      class="ring"
+      style="left: {ring.x}px; top: {ring.y}px; width: {ring.size}px; height: {ring.size}px"
+    ></div>
+  {/if}
 </div>
+
+<fieldset class="palette" disabled={locked} aria-label="Kleur">
+  {#each COLORS as { label, value }}
+    <button
+      class:active={color === value && !erasing}
+      aria-label={label}
+      aria-pressed={color === value && !erasing}
+      title={label}
+      on:click={() => pickColor(value)}
+    >
+      <span style="background: {value}"></span>
+    </button>
+  {/each}
+</fieldset>
 
 <fieldset class="toolbar" disabled={locked}>
   <div class="row">
-    <!-- Een kleur kiezen betekent: weer tekenen. -->
-    <input
-      type="color"
-      bind:value={color}
-      on:click={() => (erasing = false)}
-      aria-label="Kleur"
-    />
     <div class="sizes" role="group" aria-label="Lijndikte">
       {#each SIZES as option}
         <button
@@ -231,10 +291,53 @@
   /* Computer: past zich aan de schermhoogte aan, maar wordt niet te klein; en
      nooit hoger dan het scherm zelf (liggende telefoon). */
   canvas {
-    width: min(100%, 100dvh - 24px, max(440px, 100dvh - 500px));
+    width: min(100%, 100dvh - 24px, max(300px, min(440px, 100dvh - 310px), 100dvh - 540px));
     margin-inline: auto;
   }
   .locked { cursor: default; }
+  .sheet { position: relative; }
+  .ring {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.45);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
+
+  /* De knoppen sluiten op elkaar aan, zodat je niet tussen twee kleuren tikt. */
+  .palette {
+    display: grid;
+    grid-template-columns: repeat(12, 1fr);
+    min-width: 0;
+    margin: 10px 0 0;
+    padding: 0;
+    border: none;
+  }
+  .palette button {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 0;
+    height: 34px;
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 12px;
+    box-shadow: none;
+  }
+  .palette button:active:not(:disabled) { transform: none; box-shadow: none; }
+  .palette span {
+    width: 24px;
+    height: 24px;
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+  }
+  .palette .active span {
+    border-color: #fff;
+    box-shadow: 0 0 0 3px var(--purple);
+  }
 
   /* Twee regels: waarmee je tekent, en daaronder wat je ermee doet. */
   .toolbar {
@@ -242,15 +345,15 @@
     align-items: stretch;
     gap: 8px;
     min-width: 0;
-    margin: 12px 0 0;
+    margin: 8px 0 0;
     padding: 0;
     border: none;
   }
+  .palette:disabled,
   .toolbar:disabled { opacity: 0.45; }
   .row,
   .sizes { display: flex; gap: 6px; }
   .sizes { flex: 3; }
-  .row input[type="color"] { flex: none; height: 42px; }
   .tool {
     display: flex;
     flex: 1;
@@ -279,7 +382,7 @@
     (min-width: 601px) and (max-height: 900px) {
     .toolbar { flex-direction: row; gap: 6px; }
     .row { flex: 3; }
-    .row:first-child { flex: 5; }
+    .row:first-child { flex: 4; }
     .label { display: none; }
     .tool { font-size: 1.1rem; }
   }
@@ -296,10 +399,17 @@
       width: 100%;
       width: min(100cqw, 100cqh);
     }
-    .toolbar { flex-shrink: 0; gap: 6px; margin-top: 8px; }
+    .palette { flex-shrink: 0; margin-top: 6px; }
+    .toolbar { flex-shrink: 0; gap: 6px; margin-top: 6px; }
+  }
+  /* Genoeg hoogte: twee rijen, dus bredere knoppen voor je vinger. */
+  @media (max-width: 600px) and (min-height: 660px) {
+    .palette { grid-template-columns: repeat(6, 1fr); }
+    .palette span { width: 42px; border-radius: 13px; }
   }
 
   @media (max-width: 350px) {
+    .palette span { width: 21px; height: 21px; }
     .sizes { flex: 2.3; } /* ruimte voor het woord "Gum" */
   }
 </style>

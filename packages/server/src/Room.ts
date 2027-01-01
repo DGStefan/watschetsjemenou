@@ -21,7 +21,12 @@ const REACTION_INTERVAL_MS = 3000;
 /** Eén room: de spelers en (als er gespeeld wordt) het lopende potje. */
 export class Room {
   status: RoomStatus = "waiting";
-  private players: Player[] = [];
+  private players: Player[] = []; // op volgorde van binnenkomst
+  private nextNr = 1;
+  // De leider start het potje en kiest de moeilijkheid.
+  private leader: Player | null = null;
+  // Sinds wanneer de rest op de leider wacht (zie settle); null = nu niet.
+  private waitingSince: number | null = null;
   private game: Game | null = null;
   // Lopend toernooi-totaal per speler-id, blijft staan zolang de lobby bestaat.
   private totals = new Map<string, number>();
@@ -39,6 +44,7 @@ export class Room {
   private page = 0;
   private readonly lastReactionAt = new Map<string, number>();
   private lastPage = 0; // het scorebord; 0 = er valt niets te bladeren
+  private emptySince: number | null = null; // sinds wanneer er niemand verbonden is
   // Tijdstip (epoch ms) van de laatste betekenisvolle actie; de opruimer sluit
   // rooms die te lang stil zijn.
   lastActivity = Date.now();
@@ -53,9 +59,24 @@ export class Room {
     this.lastActivity = now;
   }
 
-  setDifficulty(difficulty: Difficulty): void {
+  /** Al een tijdje niets gebeurd; wie nu pas terugkomt, is beter af met een nieuw spel. */
+  isQuiet(now: number): boolean {
+    return now - this.lastActivity > config.emptyRoomMs;
+  }
+
+  /** Klaar om op te ruimen: te lang stil, of al even helemaal verlaten. */
+  isExpired(now: number): boolean {
+    return (
+      now - this.lastActivity > config.roomTimeoutMs ||
+      (this.emptySince !== null && now - this.emptySince >= config.emptyRoomMs)
+    );
+  }
+
+  setDifficulty(difficulty: Difficulty, now = Date.now()): void {
     if (this.status !== "waiting") return;
     this.difficulty = difficulty;
+    this.waitingSince = null; // de leider is er duidelijk nog
+    this.settle(now);
   }
 
   /** De stapel van een niveau; lui aangemaakt en daarna hergebruikt. */
@@ -68,14 +89,116 @@ export class Room {
     return deck;
   }
 
-  addPlayer(id: string, socketId: string, name: string, avatar: string): Player {
-    const player = new Player(id, socketId, name, avatar);
+  addPlayer(
+    id: string,
+    socketId: string,
+    name: string,
+    avatar: string,
+    reading = false,
+    now = Date.now(),
+  ): Player {
+    const player = new Player(id, this.nextNr++, socketId, name, avatar);
+    player.reading = reading;
     this.players.push(player);
+    this.settle(now);
     return player;
   }
 
-  removePlayer(id: string): void {
+  /** Een bekende speler is terug op een nieuwe verbinding. */
+  reconnect(
+    id: string,
+    socketId: string,
+    name: string,
+    avatar: string,
+    reading = false,
+    now = Date.now(),
+  ): void {
+    const player = this.getPlayer(id);
+    if (!player) return;
+    player.reconnect(socketId);
+    player.name = name;
+    player.avatar = avatar;
+    player.reading = reading || this.status === "reveal";
+    this.settle(now);
+  }
+
+  removePlayer(id: string, now = Date.now()): void {
     this.players = this.players.filter((p) => p.id !== id);
+    this.settle(now);
+  }
+
+  /** De verbinding is weg; de plek blijft nog even vrij (zie dropGone). */
+  playerGone(id: string, now = Date.now()): void {
+    this.getPlayer(id)?.markGone(now);
+    this.settle(now);
+  }
+
+  /**
+   * Haal uit de wachtkamer wie te lang weg is. Tijdens een potje en de onthulling
+   * blijft de plek bestaan, want de ketens moeten kloppen. Komt iemand later
+   * terug, dan houdt hij zijn punten (`totals`).
+   */
+  dropGone(now = Date.now()): void {
+    if (this.status === "waiting") {
+      this.players = this.players.filter((p) => !p.isGoneFor(config.lobbyGraceMs, now));
+    }
+    this.settle(now);
+  }
+
+  isLeader(id: string): boolean {
+    return this.leader?.id === id;
+  }
+
+  /** De leider geeft de leiding door aan een speler die er is. */
+  makeLeader(id: string, nr: number, now = Date.now()): boolean {
+    const next = this.players.find((p) => p.nr === nr);
+    if (!this.isLeader(id) || !next || next.isGone) return false;
+    this.setLeader(next, now);
+    return true;
+  }
+
+  /** Neem de leiding over van een leider die te lang niet start. */
+  takeLead(id: string, now = Date.now()): boolean {
+    const player = this.getPlayer(id);
+    const left = this.takeoverIn(now);
+    // Kleine marge: de klok van de speler loopt niet precies gelijk op.
+    if (!player || this.isLeader(id) || player.reading || left === null || left > 500) return false;
+    this.setLeader(player, now);
+    return true;
+  }
+
+  private setLeader(player: Player | null, now: number): void {
+    this.leader = player;
+    this.waitingSince = null;
+    this.settle(now);
+  }
+
+  private takeoverIn(now: number): number | null {
+    if (this.waitingSince === null) return null;
+    return Math.max(0, this.waitingSince + config.takeoverMs - now);
+  }
+
+  /**
+   * Houd de leiding bij na elke verandering in de room. Is de leider vertrokken
+   * of te lang weg, dan neemt de langst aanwezige het over. En de klok voor
+   * overnemen loopt zodra iedereen behalve de leider klaar is om te spelen.
+   */
+  private settle(now: number): void {
+    const empty = this.players.every((p) => p.isGone);
+    this.emptySince = empty ? (this.emptySince ?? now) : null;
+
+    const { leader } = this;
+    const lost =
+      !leader || !this.players.includes(leader) || leader.isGoneFor(config.lobbyGraceMs, now);
+    if (lost) {
+      const next = this.players.find((p) => !p.isGone) ?? this.players[0] ?? null;
+      if (next !== leader) return this.setLeader(next, now);
+    }
+    const ready =
+      this.status === "waiting" &&
+      this.canStart &&
+      this.players.every((p) => p === leader || p.isGone || !p.reading);
+    this.waitingSince = ready ? (this.waitingSince ?? now) : null;
   }
 
   getPlayer(id: string): Player | undefined {
@@ -136,18 +259,23 @@ export class Room {
   }
 
   get canStart(): boolean {
-    return this.players.length >= config.minPlayers;
+    return this.players.filter((p) => !p.isGone).length >= config.minPlayers;
   }
 
-  waitingPayload(): WaitingPayload {
+  waitingPayload(now = Date.now()): WaitingPayload {
     return {
       players: this.players.map((p) => p.displayName),
       minPlayers: config.minPlayers,
       canStart: this.canStart,
       difficulty: this.difficulty,
+      leader: this.leader?.nr ?? null,
+      takeoverInMs: this.takeoverIn(now),
       scores: this.players
         .map((p) => ({
-          name: p.displayName,
+          nr: p.nr,
+          name: p.name,
+          away: p.isGone,
+          reading: p.reading,
           avatar: p.avatar,
           points: this.totals.get(p.id) ?? 0,
         }))
@@ -155,11 +283,12 @@ export class Room {
     };
   }
 
-  startGame(emitter: GameEmitter): void {
-    if (this.status === "playing") return;
-    this.removeGonePlayers();
-    if (!this.canStart) return;
+  startGame(emitter: GameEmitter, now = Date.now()): void {
+    if (this.status === "playing" || !this.canStart) return;
+    this.players = this.players.filter((p) => !p.isGone);
+    for (const player of this.players) player.reading = false;
     this.status = "playing";
+    this.settle(now);
     this.lastReveal = null;
     this.page = this.lastPage = 0;
     // Snapshot van de huidige spelers; de Game houdt deze referenties vast. De
@@ -180,6 +309,7 @@ export class Room {
         }))
         .sort((a, b) => b.points - a.points);
       this.status = "reveal";
+      for (const player of this.players) player.reading = true;
       this.lastPage = chains.reduce((sum, c) => sum + c.entries.length - 1, 0);
       this.lastReveal = { gameId: game.id, page: 0, chains, scores };
       emitter.sendReveal(this.lastReveal);
@@ -204,19 +334,18 @@ export class Room {
     this.game?.unsubmit(id);
   }
 
-  resetToWaiting(): void {
+  /** Deze speler is klaar met de boekjes; wie nog leest, blijft daar. */
+  backToLobby(id: string, now = Date.now()): void {
+    const player = this.getPlayer(id);
+    if (player) player.reading = false;
+    this.resetToWaiting(now);
+  }
+
+  resetToWaiting(now = Date.now()): void {
     this.game?.stop();
     this.game = null;
     this.status = "waiting";
     this.lastReveal = null;
-    this.removeGonePlayers();
-  }
-
-  /**
-   * Wie tijdens het vorige potje wegviel en niet terugkwam, speelt niet mee in
-   * het volgende. Komt hij later terug, dan houdt hij zijn punten (`totals`).
-   */
-  private removeGonePlayers(): void {
-    this.players = this.players.filter((p) => !p.isGone);
+    this.dropGone(now);
   }
 }

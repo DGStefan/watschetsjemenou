@@ -17,7 +17,8 @@ speler. De doorgeefvolgorde wordt elk potje opnieuw willekeurig bepaald.
    zodat elk boekje bij iedereen langskomt.
 5. **Onthulling** — jullie bladeren samen door de boekjes: eerst de tekening, na
    een paar seconden de gok. Tikt iemand op volgende, dan gaat iedereen mee. Op
-   het eind volgt het scorebord; daarna leest ieder in eigen tempo terug.
+   het eind volgt het scorebord; daarna leest ieder in eigen tempo terug. Elk
+   boekje kun je als plaatje delen of opslaan.
 
 Al klaar, maar toch nog iets aanpassen? Zolang de tijd loopt en nog niet iedereen
 klaar is, kun je verder tekenen of je antwoord wijzigen.
@@ -31,8 +32,9 @@ door"-ronde (relay): je ziet je eigen woord, geeft het door zonder te tekenen,
 en tekent vervolgens het woord van je voorganger. Bij een even aantal is dat
 niet nodig.
 
-De spelcode wordt automatisch gegenereerd (5 tekens, hoofdletters + cijfers) maar
-is aan te passen. Hoofdletterongevoelig: kleine letters werken ook.
+Bij een nieuw spel kiest de server een vrije spelcode (5 tekens, hoofdletters +
+cijfers). Anderen doen mee via de uitnodigingslink of met "Ik heb een code"; kleine
+letters werken ook.
 
 ## Projectstructuur
 
@@ -94,8 +96,8 @@ naar de server op 3100. Wijzigingen in Svelte-componenten zie je meteen.
 
 ### Testen met twee spelers
 
-Open <http://localhost:5180> in een gewoon tabblad én in een incognito-venster,
-vul dezelfde spelcode in (`TEST`), en start vanuit de wachtkamer. Met 2 spelers
+Open <http://localhost:5180> in een gewoon tabblad en begin een nieuw spel. Doe in
+een incognito-venster mee met de spelcode en start vanuit de wachtkamer. Met 2 spelers
 is een potje kort (teken → raad → onthulling); met 4+ krijg je de lange
 afdwalingen.
 
@@ -141,6 +143,10 @@ instances "sticky sessions" nodig, en dat wil je nu niet.
 > Let op: de spelstaat zit in het geheugen. Bij een nieuwe deploy of herstart
 > zijn lopende potjes weg — voor een hobby-spel prima.
 
+Rooms ruimen zichzelf op: 5 minuten nadat iedereen weg is (`EMPTY_ROOM_MS`), of na
+30 minuten zonder activiteit (`ROOM_TIMEOUT_MS`). Wie langer dan 5 minuten weg was
+en terugkomt, keert alleen terug als er in de room nog gespeeld wordt.
+
 ## Installeren als app
 
 Het spel is vanuit de browser te installeren (`public/manifest.webmanifest`):
@@ -156,13 +162,21 @@ server valt er niets te spelen, en zo heeft iedereen altijd de nieuwste versie.
 ## Moeilijkheidsgraden
 
 Er zijn twee woordenlijsten, te kiezen in de wachtkamer. De keuze is **gedeeld**:
-iedereen in de lobby ziet dezelfde instelling, iedereen mag 'm wisselen, en hij
-blijft tussen potjes door onthouden.
+iedereen in de lobby ziet dezelfde instelling, de leider kiest, en hij blijft
+tussen potjes door onthouden.
 
 - `data/eenvoudig.json` — gewone, goed tekenbare woorden.
 - `data/geavanceerd.json` — samenstellingen en abstracte woorden. Lastiger te
   tekenen, dus meer kans dat de boodschap onderweg hilarisch ontspoort (juist de
   lol van het spel).
+
+## De leider
+
+De eerste speler in een room is de leider (het kroontje): die start het potje en
+kiest de moeilijkheid. De leider kan de leiding doorgeven in de wachtkamer. Valt
+de leider langer dan 15 seconden weg of verlaat die de room, dan neemt de langst
+aanwezige speler het over. Start de leider een minuut lang niet terwijl de rest
+klaarzit, dan krijgen de anderen een knop om de leiding over te nemen.
 
 ## Woorden toevoegen
 
@@ -202,13 +216,9 @@ De punten tellen door zolang de lobby bestaat: na elk potje wordt de winst
 opgeteld bij het lopende totaal. Het scorebord toont het totaal met de winst van
 de laatste ronde erbij (in het groen, bijv. `16 pt +8`).
 
-## Volgende bouwstappen (ideeën)
+## Volgende bouwstappen
 
-- Spelers hun eigen woorden laten invullen.
-- Live tonen op wie er tijdens een fase nog gewacht wordt.
-- Netter omgaan met spelers die midden in een potje wegvallen (nu blijft hun
-  plek leeg en worden ontbrekende inzendingen automatisch opgevuld).
-- Een "leukste afdwaling"-stemming op het onthullingsscherm.
+Plannen en ideeën staan in [`TODO.md`](./TODO.md).
 
 ## Changelog
 
@@ -216,6 +226,9 @@ Wat er per versie is veranderd staat in [`changelog.txt`](./changelog.txt). Zet
 nieuwe wijzigingen bovenaan, in gewone taal voor de spelers: de app toont dit
 bestand als je onderaan op het versienummer tikt. Houd daarom de opmaak aan
 (versie en datum met streepjes eronder, tussenkopje, regels met `- `).
+
+Alles komt in dat bestand. Wat alleen de server of de code raakt, zet je onder het
+kopje "Techniek": dat laat de app weg.
 
 ## Licentie
 

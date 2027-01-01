@@ -1,0 +1,32 @@
+# Todo
+
+Ideeën en plannen voor Krabbelketen, belangrijkste bovenaan. Wat klaar is gaat
+hier weg en komt in `changelog.txt`.
+
+## Nu
+
+- [ ] Testen op echte telefoons: deelmenu, gum, leider met scherm op slot
+
+## Daarna
+
+- [ ] Prijsuitreiking met de emoticons: mooiste, lelijkste en grootste raadsel
+- [ ] Tekentijd instellen door de leider: kort, normaal of lang
+- [ ] Samen krabbelen in de wachtkamer, op één gedeeld vel
+- [ ] Trillen als er een nieuwe ronde begint (alleen Android)
+
+## Klein
+
+- [ ] Inzoomen toestaan buiten het tekenen
+
+## Later
+
+- [ ] Engels: teksten in de app en woordenlijsten
+- [ ] Alle boekjes in één keer delen
+- [ ] Zelf woorden invullen
+- [ ] Zien op wie er in een ronde nog gewacht wordt
+
+## Techniek
+
+- [ ] Automatische controles op GitHub (typecheck, servertests, build)
+- [ ] Browsertests in het project zetten
+- [ ] Bestanden gecomprimeerd versturen
