@@ -2,6 +2,7 @@
 export class Player {
   private goneAt: number | null = null; // tijdstip waarop de verbinding wegviel
   reading = false; // bladert nog door de boekjes van het vorige potje
+  extended = false; // vroeg al eens om extra kijktijd
 
   constructor(
     public readonly id: string, // stabiele client-id (overleeft een refresh); geheim

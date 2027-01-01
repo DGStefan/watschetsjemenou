@@ -15,9 +15,9 @@ speler. De doorgeefvolgorde wordt elk potje opnieuw willekeurig bepaald.
 3. **Raadfase** — je ziet de tekening van je voorganger en typt wat het is.
 4. Tekenen en raden wisselen elkaar af. Het aantal fases = het aantal spelers,
    zodat elk boekje bij iedereen langskomt.
-5. **Onthulling** — jullie bladeren samen door de boekjes: eerst de tekening, na
-   een paar seconden de gok. Tikt iemand op volgende, dan gaat iedereen mee. Op
-   het eind volgt het scorebord; daarna leest ieder in eigen tempo terug. Elk
+5. **Onthulling** — jullie kijken samen naar de boekjes: eerst de tekening, na een
+   paar seconden de gok. Het bladert vanzelf en voor iedereen gelijk, zodat reacties
+   bij de goede tekening horen. De leider kan versnellen of pauzeren. Op het eind volgt het scorebord; daarna leest ieder in eigen tempo terug. Elk
    boekje kun je als plaatje delen of opslaan.
 
 Al klaar, maar toch nog iets aanpassen? Zolang de tijd loopt en nog niet iedereen
@@ -123,6 +123,8 @@ environment variables (handig in Coolify):
 | `DRAW_SECONDS`  | 60        | Tekentijd (zet later op 30)        |
 | `GUESS_SECONDS` | 45        | Raadtijd                           |
 | `RELAY_SECONDS` | 12        | "Kijk & geef door" (oneven spelers)|
+| `GUESS_AFTER_MS` | 3000     | Onthulling: tijd tot de gok        |
+| `NEXT_DRAWING_MS` | 5000    | En daarna tot de volgende tekening |
 
 ## Deployen op de Pi via Coolify
 
@@ -177,6 +179,10 @@ kiest de moeilijkheid. De leider kan de leiding doorgeven in de wachtkamer. Valt
 de leider langer dan 15 seconden weg of verlaat die de room, dan neemt de langst
 aanwezige speler het over. Start de leider een minuut lang niet terwijl de rest
 klaarzit, dan krijgen de anderen een knop om de leiding over te nemen.
+
+Zit er nog iemand in de boekjes als de leider start, dan begint er een afteller van
+20 seconden. Wie nog kijkt, kan één keer 30 seconden extra vragen. Is iedereen eerder
+klaar, dan begint het potje meteen.
 
 ## Woorden toevoegen
 

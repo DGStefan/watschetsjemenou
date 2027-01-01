@@ -7,6 +7,7 @@
   import { ranksOf } from "../ranks";
   import Icon from "./Icon.svelte";
   import Invite from "./Invite.svelte";
+  import Seconds from "./Seconds.svelte";
 
   $: waiting = $game.waiting;
   // De moeilijkheid is gedeeld: iedereen in de lobby ziet dezelfde keuze.
@@ -26,14 +27,6 @@
 
   const GROUP = ["", "", "tweeën", "drieën", "vieren", "vijven", "zessen", "zevenen", "achten"];
   const together = (n: number) => (GROUP[n] ? `Met z'n ${GROUP[n]}` : `Met ${n} spelers`);
-
-  // Starten haalt iedereen bij de boekjes weg; vraag dat dus eerst na.
-  let confirming = false;
-  $: if (readers.length === 0) confirming = false;
-  function start() {
-    if (readers.length > 0 && !confirming) confirming = true;
-    else actions.start();
-  }
 
   // De speler aan wie je de leiding wilt geven.
   let chosen: number | null = null;
@@ -98,6 +91,9 @@
           <button on:click={() => candidate && handOver(candidate.nr)}>Ja</button>
           <button class="no" on:click={() => (chosen = null)}>Nee</button>
         </div>
+      {:else if waiting?.startAt}
+        We beginnen over <span aria-hidden="true"><Seconds until={waiting.startAt} /></span>.
+        {#if readers.length > 0}{list(readers)} {readers.length === 1 ? "kijkt" : "kijken"} nog even.{/if}
       {:else if leader?.away}
         {leader.name} is even weg. Duurt dat te lang, dan krijgt iemand anders de leiding.
       {:else if news}
@@ -193,7 +189,11 @@
 
   {#if leading && waiting?.canStart}
     <div class="actions">
-      <button class="cta" on:click={start}>{confirming ? "Toch starten" : "Start het potje"}</button>
+      {#if waiting.startAt}
+        <button class="cta" on:click={actions.cancelStart}>Toch nog wachten</button>
+      {:else}
+        <button class="cta" on:click={actions.start}>Start het potje</button>
+      {/if}
     </div>
   {:else if canTakeLead}
     <div class="actions"><button class="cta" on:click={actions.takeLead}>Leiding overnemen</button></div>

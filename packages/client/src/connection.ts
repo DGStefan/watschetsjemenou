@@ -59,10 +59,8 @@ function setAnswer(value: string | null): void {
   sendAnswer();
 }
 
-/** De bladzijde waar de groep is in de onthulling. */
-function setPage(page: number): void {
-  game.update((s) => (s.reveal ? { ...s, reveal: { ...s.reveal, page } } : s));
-}
+/** Een resterende tijd van de server als tijdstip op de klok van dit apparaat. */
+const localTime = (ms: number | null) => (ms === null ? null : Date.now() + ms);
 
 /** Uniek per fase, ook over potjes heen. */
 export const keyOf = (phase: PhasePayload) => `${phase.gameId}:${phase.index}`;
@@ -110,7 +108,8 @@ socket.on("waiting", (waiting) =>
     ...s,
     waiting: {
       ...waiting,
-      takeoverAt: waiting.takeoverInMs === null ? null : Date.now() + waiting.takeoverInMs,
+      takeoverAt: localTime(waiting.takeoverInMs),
+      startAt: localTime(waiting.startInMs),
     },
     // Blijf rustig op het onthullingsscherm tot je zélf naar de lobby gaat —
     // ook als iemand anders al terug is of de moeilijkheid wijzigt.
@@ -131,9 +130,20 @@ socket.on("passing", (passing) =>
   game.update((s) => ({ ...s, screen: "passing", passing })),
 );
 socket.on("reveal", (reveal) =>
-  game.update((s) => ({ ...s, screen: "reveal", reveal })),
+  // De afteller van het vorige potje is voorbij.
+  game.update((s) => ({
+    ...s,
+    screen: "reveal",
+    reveal,
+    waiting: s.waiting && { ...s.waiting, startAt: null },
+  })),
 );
-socket.on("page", ({ page }) => setPage(page));
+socket.on("page", (page) =>
+  game.update((s) => (s.reveal ? { ...s, reveal: { ...s.reveal, ...page } } : s)),
+);
+socket.on("turner", (turner) =>
+  game.update((s) => (s.reveal ? { ...s, reveal: { ...s.reveal, turner } } : s)),
+);
 socket.on("closed", ({ reason, room }) => {
   pending = null;
   if (reason === "unknown") {
@@ -175,16 +185,16 @@ export const actions = {
   setDifficulty: (difficulty: Difficulty) =>
     socket.emit("setDifficulty", { difficulty }),
   start: () => socket.emit("start"),
+  cancelStart: () => socket.emit("cancelStart"),
+  extendStart: () => socket.emit("extendStart"),
   makeLeader: (nr: number) => socket.emit("makeLeader", { nr }),
   takeLead: () => socket.emit("takeLead"),
   submit: (value: string) => setAnswer(value),
   // Toch nog verder tekenen of raden: trek je inzending weer in.
   unsubmit: () => setAnswer(null),
-  // Sla de bladzijde om voor de hele groep; zelf zie je hem meteen.
-  turnPage: (from: number, to: number) => {
-    setPage(to);
-    socket.emit("turnPage", { from, to });
-  },
+  // Versnel of pauzeer de onthulling voor de hele groep.
+  nextPage: (from: number) => socket.emit("nextPage", { from }),
+  pause: (paused: boolean) => socket.emit("pause", { paused }),
   react: (reaction: Reaction, page: number) => socket.emit("react", { reaction, page }),
   // Alleen jíj gaat terug naar de lobby; de anderen blijven op de onthulling.
   backToLobby: () => {

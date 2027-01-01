@@ -5,8 +5,8 @@
   import { avatarUrl } from "../avatars";
   import Icon from "./Icon.svelte";
 
-  // De tekening die je nu ziet (zie drawingOf in Reveal.svelte). Wie in zijn eigen
-  // tempo bladert, krijgt geen reacties op een andere tekening.
+  // De tekening die je nu ziet (zie drawingOf in Reveal.svelte). Wie na afloop
+  // terugleest, krijgt geen reacties op een andere tekening.
   export let drawing: number;
   export let drawingOf: (page: number) => number;
 

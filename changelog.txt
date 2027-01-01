@@ -12,6 +12,11 @@ Volgende versie
 Nieuw
 - Meer dieren als avatar, zoals een vos en een rode panda.
 
+Gewijzigd
+- De boekjes bladeren vanzelf, voor iedereen gelijk. De leider kan versnellen of
+  pauzeren.
+- Zit je nog in de boekjes als de leider start, dan krijg je eerst nog even tijd.
+
 
 Versie 0.5.0 - 1 jan 2027
 -------------------------

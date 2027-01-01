@@ -10,12 +10,14 @@ import type {
   PhasePayload,
   ReactPayload,
   ReactionPayload,
+  NextPagePayload,
   PagePayload,
   PassingPayload,
+  PausePayload,
   RevealPayload,
   StartPayload,
   SubmitPayload,
-  TurnPagePayload,
+  Turner,
 } from "./types";
 
 // StartPayload wordt nu gebruikt om de (gedeelde) moeilijkheid te zetten.
@@ -27,8 +29,10 @@ export interface ServerToClientEvents {
   phase: (payload: PhasePayload) => void;
   passing: (payload: PassingPayload) => void;
   reveal: (payload: RevealPayload) => void;
-  // Iemand sloeg een bladzijde om in de onthulling.
+  // Andere bladzijde in de onthulling, of gepauzeerd.
   page: (payload: PagePayload) => void;
+  // Wie de onthulling mag versnellen of pauzeren.
+  turner: (payload: Turner | null) => void;
   // Iemand reageerde op een tekening; vluchtig, wordt niet bewaard.
   reaction: (payload: ReactionPayload) => void;
   // De room bestaat niet (meer); terug naar het beginscherm.
@@ -41,7 +45,12 @@ export interface ClientToServerEvents {
   join: (payload: JoinPayload) => void;
   // Kies de (gedeelde) moeilijkheid voor de hele lobby; alleen de leider.
   setDifficulty: (payload: StartPayload) => void;
-  start: () => void; // alleen de leider
+  // Start het potje; zit er nog iemand in de boekjes, dan begint een afteller.
+  // Alleen de leider, net als het stoppen daarvan.
+  start: () => void;
+  cancelStart: () => void;
+  // Eén keer wat extra tijd voor wie nog in de boekjes zit.
+  extendStart: () => void;
   // Geef de leiding door; alleen de leider.
   makeLeader: (payload: MakeLeaderPayload) => void;
   // Neem de leiding over als de leider te lang niets doet.
@@ -49,8 +58,9 @@ export interface ClientToServerEvents {
   submit: (payload: SubmitPayload) => void;
   // Trek je inzending in zolang de fase nog loopt (toch verder tekenen/raden).
   unsubmit: () => void;
-  // Sla voor iedereen de bladzijde om in de onthulling.
-  turnPage: (payload: TurnPagePayload) => void;
+  // Versnel of pauzeer de onthulling voor de hele groep; alleen de `turner`.
+  nextPage: (payload: NextPagePayload) => void;
+  pause: (payload: PausePayload) => void;
   react: (payload: ReactPayload) => void;
   newgame: () => void;
   // Verlaat de huidige room bewust (terug naar het beginscherm).

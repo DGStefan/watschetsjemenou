@@ -1,9 +1,11 @@
 import type {
   Difficulty,
+  PagePayload,
   Reaction,
   ReactionPayload,
   RevealPayload,
   ScoreRow,
+  Turner,
   WaitingPayload,
 } from "@krabbelketen/shared";
 import { Player } from "./Player";
@@ -11,6 +13,11 @@ import { Game, type GameEmitter } from "./Game";
 import { Deck, fisherYates, type Shuffle } from "./Deck";
 import { dictionary } from "./Dictionary";
 import { config } from "./config";
+
+/** Wat een room naar buiten stuurt. */
+export interface RoomEmitter extends GameEmitter {
+  sendPage(payload: PagePayload): void;
+}
 
 export type RoomStatus = "waiting" | "playing" | "reveal";
 
@@ -38,10 +45,17 @@ export class Room {
   private readonly decks = new Map<Difficulty, Deck>();
   // Laatste onthulling, bewaard zolang status "reveal" is, zodat een speler die
   // op dat scherm refresht het terugkrijgt.
-  private lastReveal: RevealPayload | null = null;
+  private lastReveal: Omit<RevealPayload, keyof PagePayload | "turner"> | null = null;
   // Waar de groep is in de onthulling. Staat los van lastReveal: gaat iemand
-  // alvast naar de lobby, dan bladeren de anderen gewoon samen verder.
+  // alvast naar de lobby, dan kijken de anderen gewoon samen verder.
   private page = 0;
+  private paused = false;
+  private pageTimer: ReturnType<typeof setTimeout> | undefined;
+  private nextPageAt: number | null = null;
+  // Afteller tot het potje begint, als er nog iemand in de boekjes zit.
+  private startTimer: ReturnType<typeof setTimeout> | undefined;
+  private startAt: number | null = null;
+  private emitter: RoomEmitter | null = null;
   private readonly lastReactionAt = new Map<string, number>();
   private lastPage = 0; // het scorebord; 0 = er valt niets te bladeren
   private emptySince: number | null = null; // sinds wanneer er niemand verbonden is
@@ -199,6 +213,8 @@ export class Room {
       this.canStart &&
       this.players.every((p) => p === leader || p.isGone || !p.reading);
     this.waitingSince = ready ? (this.waitingSince ?? now) : null;
+    // Is iedereen uit de boekjes, dan hoeft niemand meer op de afteller te wachten.
+    if (this.startAt !== null && !this.players.some((p) => p.reading)) this.finishCountdown(now);
   }
 
   getPlayer(id: string): Player | undefined {
@@ -211,20 +227,66 @@ export class Room {
 
   /** De bewaarde onthulling (alleen zinvol zolang status "reveal" is). */
   currentReveal(): RevealPayload | null {
-    return this.lastReveal && { ...this.lastReveal, page: this.page };
+    return this.lastReveal && { ...this.lastReveal, ...this.pagePayload(), turner: this.turner };
   }
 
   /**
-   * Sla voor iedereen de bladzijde om. Geeft false als dat niet kan, ook als de
-   * groep niet meer op `from` is: zo slaan twee spelers die tegelijk tikken niets
-   * over en trekt een trage verbinding niemand terug. Is het scorebord eenmaal
-   * bereikt, dan bladert ieder verder voor zichzelf.
+   * Wie de onthulling mag versnellen of pauzeren: de leider, of als die er niet
+   * (meer) bij is de langst aanwezige die nog kijkt.
    */
-  turnPage(from: number, to: number): boolean {
-    if (from !== this.page || this.page === this.lastPage) return false;
-    if (!Number.isInteger(to) || to < 0 || to > this.lastPage) return false;
-    this.page = to;
+  get turner(): Turner | null {
+    if (this.lastPage === 0) return null;
+    const watching = this.players.filter((p) => p.reading && !p.isGone);
+    const player = watching.find((p) => p === this.leader) ?? watching[0];
+    return player ? { nr: player.nr, name: player.name } : null;
+  }
+
+  private isTurner(id: string): boolean {
+    const nr = this.getPlayer(id)?.nr;
+    return nr !== undefined && nr === this.turner?.nr;
+  }
+
+  /**
+   * Nu al naar de volgende bladzijde, voor iedereen. Geeft false als dat niet kan,
+   * ook als de groep niet meer op `from` is: zo slaat een dubbele tik niets over.
+   * Na het scorebord bladert ieder voor zichzelf.
+   */
+  nextPage(id: string, from: number): boolean {
+    if (from !== this.page || this.page === this.lastPage || !this.isTurner(id)) return false;
+    this.showPage(this.page + 1);
     return true;
+  }
+
+  pause(id: string, paused: boolean): boolean {
+    if (this.page === this.lastPage || !this.isTurner(id)) return false;
+    this.paused = paused;
+    this.showPage(this.page);
+    return true;
+  }
+
+  /** Toon een bladzijde en zet de klok voor de volgende. */
+  private showPage(page: number): void {
+    this.setPage(page);
+    this.emitter?.sendPage(this.pagePayload());
+  }
+
+  private setPage(page: number): void {
+    clearTimeout(this.pageTimer);
+    this.page = page;
+    this.nextPageAt = null;
+    if (page === this.lastPage || this.paused) return;
+    // Tekening en gok wisselen elkaar af, te beginnen met een tekening.
+    const ms = page % 2 === 0 ? config.guessAfterMs : config.nextDrawingMs;
+    this.nextPageAt = Date.now() + ms;
+    this.pageTimer = setTimeout(() => this.showPage(page + 1), ms);
+  }
+
+  pagePayload(): PagePayload {
+    return {
+      page: this.page,
+      paused: this.paused,
+      nextInMs: this.nextPageAt === null ? null : Math.max(0, this.nextPageAt - Date.now()),
+    };
   }
 
   /**
@@ -240,10 +302,6 @@ export class Room {
     return { name: player.displayName, avatar: player.avatar, reaction, page };
   }
 
-  get currentPage(): number {
-    return this.page;
-  }
-
   /** Stuur een terugkerende speler het scherm dat bij een lopend potje hoort. */
   resendStateTo(socketId: string): void {
     this.game?.resendStateTo(socketId);
@@ -252,6 +310,8 @@ export class Room {
   /** Stop lopende timers (bij opruimen van de room). */
   dispose(): void {
     this.game?.stop();
+    clearTimeout(this.pageTimer);
+    this.stopCountdown();
   }
 
   get isEmpty(): boolean {
@@ -270,12 +330,14 @@ export class Room {
       difficulty: this.difficulty,
       leader: this.leader?.nr ?? null,
       takeoverInMs: this.takeoverIn(now),
+      startInMs: this.startAt === null ? null : Math.max(0, this.startAt - now),
       scores: this.players
         .map((p) => ({
           nr: p.nr,
           name: p.name,
           away: p.isGone,
           reading: p.reading,
+          extended: p.extended,
           avatar: p.avatar,
           points: this.totals.get(p.id) ?? 0,
         }))
@@ -283,8 +345,54 @@ export class Room {
     };
   }
 
-  startGame(emitter: GameEmitter, now = Date.now()): void {
+  /**
+   * De leider wil beginnen. Zit er nog iemand in de boekjes, dan begint er een
+   * afteller, zodat die nog even kan kijken of iets kan opslaan.
+   */
+  requestStart(id: string, emitter: RoomEmitter, now = Date.now()): void {
+    if (!this.isLeader(id) || !this.canStart || this.startAt !== null) return;
+    this.emitter = emitter;
+    if (this.players.some((p) => p.reading && p.id !== id)) this.countDown(config.startDelayMs, now);
+    else this.startGame(emitter, now);
+  }
+
+  /** Nog even kijken: één keer per speler komt er tijd bij. */
+  extendStart(id: string, now = Date.now()): boolean {
+    const player = this.getPlayer(id);
+    if (this.startAt === null || !player?.reading || player.extended) return false;
+    player.extended = true;
+    this.countDown(this.startAt - now + config.startExtraMs, now);
+    return true;
+  }
+
+  cancelStart(id: string): boolean {
+    if (this.startAt === null || !this.isLeader(id)) return false;
+    this.stopCountdown();
+    return true;
+  }
+
+  private countDown(ms: number, now: number): void {
+    clearTimeout(this.startTimer);
+    this.startAt = now + ms;
+    this.startTimer = setTimeout(() => this.finishCountdown(), ms);
+  }
+
+  private stopCountdown(): void {
+    clearTimeout(this.startTimer);
+    this.startAt = null;
+  }
+
+  private finishCountdown(now = Date.now()): void {
+    this.stopCountdown();
+    if (this.emitter) this.startGame(this.emitter, now);
+  }
+
+  startGame(emitter: RoomEmitter, now = Date.now()): void {
     if (this.status === "playing" || !this.canStart) return;
+    this.emitter = emitter;
+    this.stopCountdown();
+    clearTimeout(this.pageTimer);
+    this.nextPageAt = null;
     this.players = this.players.filter((p) => !p.isGone);
     for (const player of this.players) player.reading = false;
     this.status = "playing";
@@ -309,10 +417,15 @@ export class Room {
         }))
         .sort((a, b) => b.points - a.points);
       this.status = "reveal";
-      for (const player of this.players) player.reading = true;
+      for (const player of this.players) {
+        player.reading = true;
+        player.extended = false;
+      }
       this.lastPage = chains.reduce((sum, c) => sum + c.entries.length - 1, 0);
-      this.lastReveal = { gameId: game.id, page: 0, chains, scores };
-      emitter.sendReveal(this.lastReveal);
+      this.lastReveal = { gameId: game.id, chains, scores };
+      this.paused = false;
+      this.setPage(0);
+      emitter.sendReveal({ ...this.lastReveal, ...this.pagePayload(), turner: this.turner });
     });
     this.game = game;
     // Trek per speler een woord uit de stapel van het gekozen niveau.

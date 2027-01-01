@@ -10,6 +10,15 @@ export const config = {
   passMs: 3500, // duur van het doorgeef-tussenscherm
   graceMs: 2000, // extra marge voordat de server een fase forceert
 
+  // De onthulling bladert vanzelf: zo lang kijk je naar een tekening tot de gok
+  // verschijnt, en daarna tot de volgende tekening.
+  guessAfterMs: Number(process.env.GUESS_AFTER_MS) || 3000,
+  nextDrawingMs: Number(process.env.NEXT_DRAWING_MS) || 5000,
+  // Start de leider terwijl er nog iemand in de boekjes zit: de afteller, en wat
+  // "nog even" daar per speler bij doet.
+  startDelayMs: Number(process.env.START_DELAY_MS) || 20 * 1000,
+  startExtraMs: Number(process.env.START_EXTRA_MS) || 30 * 1000,
+
   // Wie in de wachtkamer wegvalt (refresh, scherm op slot) houdt zo lang zijn plek.
   lobbyGraceMs: Number(process.env.LOBBY_GRACE_MS) || 15 * 1000,
   // Start de leider zo lang niet, dan mag een ander de leiding overnemen.

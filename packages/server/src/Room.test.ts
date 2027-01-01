@@ -1,10 +1,9 @@
 import assert from "node:assert/strict";
-import { test } from "node:test";
-import type { PhasePayload, RevealChain } from "@krabbelketen/shared";
+import { test, type TestContext } from "node:test";
+import type { PagePayload, PhasePayload, RevealChain } from "@krabbelketen/shared";
 import { config } from "./config";
 import type { Shuffle } from "./Deck";
-import type { GameEmitter } from "./Game";
-import { Room } from "./Room";
+import { Room, type RoomEmitter } from "./Room";
 
 test("elk potje krijgt een nieuw geschudde doorgeefvolgorde", (t) => {
   t.mock.timers.enable({ apis: ["setTimeout"] });
@@ -18,9 +17,10 @@ test("elk potje krijgt een nieuw geschudde doorgeefvolgorde", (t) => {
     orders[round++].map((id) => items.find((p) => p.id === id)!)) as Shuffle;
 
   let chains: RevealChain[] = [];
-  const emitter: GameEmitter = {
+  const emitter: RoomEmitter = {
     sendPhase: (_socketId: string, _payload: PhasePayload) => {},
     sendPassing: () => {},
+    sendPage: () => {},
     sendReveal: (reveal) => {
       chains = reveal.chains;
     },
@@ -49,9 +49,10 @@ test("elk potje krijgt een nieuw geschudde doorgeefvolgorde", (t) => {
 });
 
 test("een weggevallen speler doet niet mee aan het volgende potje", () => {
-  const emitter: GameEmitter = {
+  const emitter: RoomEmitter = {
     sendPhase: () => {},
     sendPassing: () => {},
+    sendPage: () => {},
     sendReveal: () => {},
   };
   const room = new Room("TEST");
@@ -66,48 +67,160 @@ test("een weggevallen speler doet niet mee aan het volgende potje", () => {
   assert.deepEqual(room.waitingPayload().players, ["a", "c"]);
 });
 
-test("samen door de boekjes bladeren", (t) => {
-  t.mock.timers.enable({ apis: ["setTimeout"] });
-  const emitter: GameEmitter = {
-    sendPhase: () => {},
-    sendPassing: () => {},
-    sendReveal: () => {},
+/** Een room waarin een potje net is afgelopen; iedereen ziet de eerste tekening. */
+function revealing(t: TestContext, ids: string[]) {
+  t.mock.timers.enable({ apis: ["setTimeout", "Date"] });
+  const pages: PagePayload[] = [];
+  const phases: PhasePayload[] = [];
+  const emitter: RoomEmitter = {
+    ...SILENT,
+    sendPhase: (_socketId, phase) => phases.push(phase),
+    sendPage: (page) => pages.push(page),
   };
   const room = new Room("TEST");
-  for (const id of ["a", "b"]) room.addPlayer(id, `sock-${id}`, id, "a01");
-  assert.equal(room.turnPage(0, 1), false, "zonder onthulling valt er niets te bladeren");
-
+  for (const id of ids) room.addPlayer(id, `sock-${id}`, `naam-${id}`, "a01");
   room.startGame(emitter);
-  for (let phase = 0; phase < 2; phase++) {
-    for (const id of ["a", "b"]) room.submit(id, "x");
+  for (let phase = 0; phase < ids.length; phase++) {
+    for (const id of ids) room.submit(id, "x");
     t.mock.timers.tick(config.passMs);
   }
+  assert.equal(room.status, "reveal");
+  const page = () => room.currentReveal()?.page;
+  return { room, emitter, pages, phases, page, tick: (ms: number) => t.mock.timers.tick(ms) };
+}
+
+test("de boekjes bladeren vanzelf, voor iedereen gelijk", (t) => {
+  const { room, pages, page, tick } = revealing(t, ["a", "b"]);
   // 2 boekjes x (tekening + gok) = bladzijde 0 t/m 3, en 4 is het scorebord.
-  assert.equal(room.currentReveal()?.page, 0);
-  assert.equal(room.turnPage(0, 1), true);
-  assert.equal(room.turnPage(0, 1), false, "een ander was net voor");
-  assert.equal(room.turnPage(0, 2), false, "liep achter op de groep");
-  assert.equal(room.currentReveal()?.page, 1, "wie terugkomt ziet dezelfde bladzijde");
-  for (const wrong of [-1, 5, 1.5, NaN, "2" as unknown as number]) {
-    assert.equal(room.turnPage(1, wrong), false);
-  }
-  assert.equal(room.turnPage(1, 0), true, "terugbladeren mag");
+  assert.equal(page(), 0);
+  assert.equal(room.currentReveal()?.nextInMs, config.guessAfterMs);
+  tick(config.guessAfterMs - 1);
+  assert.equal(page(), 0);
+  tick(1);
+  assert.equal(page(), 1, "de gok");
+  tick(1000);
+  assert.equal(room.currentReveal()?.nextInMs, config.nextDrawingMs - 1000, "wie terugkomt loopt gelijk");
+  tick(config.nextDrawingMs - 1000);
+  assert.equal(page(), 2, "de volgende tekening");
+  tick(config.guessAfterMs);
+  tick(config.nextDrawingMs);
+  tick(60_000);
+  assert.deepEqual(pages.map((p) => p.page), [1, 2, 3, 4], "het scorebord blijft staan");
+  assert.equal(pages.at(-1)?.nextInMs, null);
+});
 
-  // Gaat iemand alvast naar de lobby, dan bladeren de anderen gewoon door.
-  room.resetToWaiting();
-  assert.equal(room.turnPage(0, 4), true);
-  assert.equal(room.turnPage(4, 0), false, "na het scorebord bladert ieder voor zich");
+test("de leider versnelt en pauzeert de boekjes", (t) => {
+  const { room, page, tick } = revealing(t, ["a", "b", "c", "d"]);
+  assert.equal(room.turner?.name, "naam-a");
+  assert.equal(room.nextPage("b", 0), false, "alleen de leider");
+  assert.equal(room.pause("b", true), false);
 
-  room.startGame(emitter);
-  assert.equal(room.turnPage(0, 1), false, "niet tijdens een potje");
+  tick(1000);
+  assert.equal(room.nextPage("a", 0), true);
+  assert.equal(room.nextPage("a", 0), false, "dubbele tik");
+  assert.equal(page(), 1);
+  tick(config.nextDrawingMs - 1);
+  assert.equal(page(), 1, "de tijd begint opnieuw");
+
+  assert.equal(room.pause("a", true), true);
+  tick(600_000);
+  assert.equal(page(), 1);
+  assert.equal(room.currentReveal()?.nextInMs, null);
+  assert.equal(room.nextPage("a", 1), true, "zelf doorgaan kan ook op pauze");
+  tick(600_000);
+  assert.equal(page(), 2);
+  room.pause("a", false);
+  tick(config.guessAfterMs);
+  assert.equal(page(), 3);
+
+  room.pause("a", true);
+  room.playerGone("a");
+  assert.equal(room.turner?.name, "naam-b", "leider weg: een ander neemt het over");
+  assert.equal(room.pause("b", false), true);
+  room.reconnect("a", "sock-a2", "naam-a", "a01", true);
+  assert.equal(room.turner?.name, "naam-a");
   room.dispose();
+  tick(60_000);
+  assert.equal(page(), 3, "na opruimen loopt er niets meer");
+});
+
+/** Iedereen is klaar met bladeren, en de leider staat al in de lobby. */
+function waitingForReaders(t: TestContext) {
+  const all = revealing(t, ["a", "b", "c"]);
+  all.tick(config.relaySeconds * 1000 + 600_000);
+  for (let i = 0; i < 20; i++) all.tick(config.nextDrawingMs);
+  all.room.backToLobby("a");
+  return { ...all, left: () => all.room.waitingPayload().startInMs };
+}
+
+test("wie nog kijkt, krijgt tijd voordat het potje begint", (t) => {
+  const { room, emitter, tick, left } = waitingForReaders(t);
+  assert.equal(left(), null);
+  room.requestStart("b", emitter);
+  assert.equal(left(), null, "alleen de leider");
+  room.requestStart("a", emitter);
+  assert.equal(left(), config.startDelayMs);
+  tick(5000);
+  room.requestStart("a", emitter);
+  assert.equal(left(), config.startDelayMs - 5000, "nog eens tikken begint niet opnieuw");
+
+  assert.equal(room.extendStart("a"), false, "wie klaar is, rekt niet");
+  assert.equal(room.extendStart("b"), true);
+  assert.equal(room.extendStart("b"), false, "één keer per speler");
+  assert.equal(left(), config.startDelayMs - 5000 + config.startExtraMs);
+  tick(config.startDelayMs - 5000 + config.startExtraMs - 1);
+  assert.equal(room.status, "waiting");
+  tick(1);
+  assert.equal(room.status, "playing");
+  assert.equal(left(), null);
+  room.dispose();
+});
+
+test("is iedereen klaar, dan begint het potje meteen", (t) => {
+  const { room, emitter, phases } = waitingForReaders(t);
+  room.requestStart("a", emitter);
+  room.backToLobby("b");
+  assert.equal(room.status, "waiting");
+  phases.length = 0;
+  room.backToLobby("c");
+  assert.equal(room.status, "playing");
+  assert.equal(phases.length, 3);
+  room.dispose();
+});
+
+test("de leider kan de afteller stoppen", (t) => {
+  const { room, emitter, tick, left } = waitingForReaders(t);
+  room.requestStart("a", emitter);
+  assert.equal(room.cancelStart("b"), false);
+  assert.equal(room.cancelStart("a"), true);
+  assert.equal(left(), null);
+  tick(600_000);
+  assert.equal(room.status, "waiting");
+  room.backToLobby("b");
+  room.backToLobby("c");
+  assert.equal(room.status, "waiting", "begint niet vanzelf");
+  room.requestStart("a", emitter);
+  assert.equal(room.status, "playing", "niemand kijkt meer: meteen");
+  room.dispose();
+});
+
+test("valt iedereen weg tijdens het aftellen, dan begint er niets", (t) => {
+  const { room, emitter, tick, left } = waitingForReaders(t);
+  room.requestStart("a", emitter);
+  room.removePlayer("b");
+  room.removePlayer("c");
+  assert.equal(room.status, "waiting");
+  assert.equal(left(), null);
+  tick(600_000);
+  assert.equal(room.status, "waiting");
 });
 
 test("reageren met een gezichtje op een bladzijde", (t) => {
   t.mock.timers.enable({ apis: ["setTimeout"] });
-  const emitter: GameEmitter = {
+  const emitter: RoomEmitter = {
     sendPhase: () => {},
     sendPassing: () => {},
+    sendPage: () => {},
     sendReveal: () => {},
   };
   const room = new Room("TEST");
@@ -129,7 +242,12 @@ test("reageren met een gezichtje op een bladzijde", (t) => {
   assert.equal(room.react("x", "wow", 1, 5000), null, "onbekende speler");
 });
 
-const SILENT: GameEmitter = { sendPhase: () => {}, sendPassing: () => {}, sendReveal: () => {} };
+const SILENT: RoomEmitter = {
+  sendPhase: () => {},
+  sendPassing: () => {},
+  sendPage: () => {},
+  sendReveal: () => {},
+};
 const GRACE = config.lobbyGraceMs;
 
 /** Een room met spelers die op tijdstip 0 binnenkwamen; `leader` geeft de naam terug. */

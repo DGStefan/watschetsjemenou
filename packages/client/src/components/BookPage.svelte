@@ -7,7 +7,6 @@
   export let chain: RevealChain;
   export let step: number; // de stap in chain.entries: een tekening of een gok
   export let tint: number;
-  export let wait: number; // zo lang duurt het (ms) tot de gok verschijnt
   export let canReact: boolean; // even niet, vlak na een reactie
 
   const dispatch = createEventDispatcher<{ react: Reaction }>();
@@ -103,7 +102,6 @@
         {/if}
       {:else}
         <p class="tease">Wat zou {chain.entries[step + 1]?.by ?? "de volgende"} hierin zien?</p>
-        <div class="wait"><i style="animation-duration: {wait}ms"></i></div>
       {/if}
     </div>
   </div>
@@ -233,24 +231,6 @@
   }
   .awards b { color: #14713f; }
   .tease { margin: 0; padding-top: 14px; text-align: center; color: var(--muted); }
-
-  .wait {
-    width: 120px;
-    height: 8px;
-    margin: 12px auto 0;
-    overflow: hidden;
-    background: #fff;
-    border: 2px solid var(--ink);
-    border-radius: 6px;
-  }
-  .wait i {
-    display: block;
-    height: 100%;
-    background: var(--purple);
-    transform-origin: left;
-    animation: fill linear both;
-  }
-  @keyframes fill { from { transform: scaleX(0); } }
 
   .trail { display: none; }
 

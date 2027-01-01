@@ -11,8 +11,8 @@ export type Screen = "lobby" | "waiting" | "phase" | "passing" | "reveal";
 /** Een fase met de eindtijd omgerekend naar de klok van dit apparaat. */
 export type ActivePhase = PhasePayload & { endsAt: number };
 
-/** De wachtkamer, met het moment van overnemen op de klok van dit apparaat. */
-export type Lobby = WaitingPayload & { takeoverAt: number | null };
+/** De wachtkamer, met de momenten omgerekend naar de klok van dit apparaat. */
+export type Lobby = WaitingPayload & { takeoverAt: number | null; startAt: number | null };
 
 export interface GameState {
   screen: Screen;

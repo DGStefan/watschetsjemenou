@@ -63,6 +63,7 @@ export interface LobbyPlayer extends PlayerScore {
   nr: number;
   away: boolean; // verbinding weg; komt misschien zo terug
   reading: boolean; // bladert nog door de boekjes van het vorige potje
+  extended: boolean; // vroeg al eens om extra kijktijd
 }
 
 export interface WaitingPayload {
@@ -74,6 +75,8 @@ export interface WaitingPayload {
   leader: number | null; // `nr` van wie het spel start en instelt
   // Zo lang nog tot een ander de leiding mag overnemen; null = nu niet aan de orde.
   takeoverInMs: number | null;
+  // Afteller tot het potje begint, als er nog iemand in de boekjes zit; null = uit.
+  startInMs: number | null;
 }
 
 export interface PassingPayload {
@@ -121,23 +124,35 @@ export interface ScoreRow {
   reasons: Partial<Record<PointReason, number>>; // waar roundPoints uit bestaat
 }
 
-export interface RevealPayload {
+export interface RevealPayload extends PagePayload {
   gameId: number;
-  // De bladzijde waar de groep is. Elk boekje telt één bladzijde per tekening en
-  // per gok (het startwoord staat bij de eerste tekening); de laatste bladzijde,
-  // na alle boekjes, is het scorebord.
-  page: number;
+  turner: Turner | null;
   chains: RevealChain[];
   scores: ScoreRow[];
 }
 
+/** Waar de groep is in de onthulling; de server bladert vanzelf verder. */
 export interface PagePayload {
+  // De bladzijde waar de groep is. Elk boekje telt één bladzijde per tekening en
+  // per gok (het startwoord staat bij de eerste tekening); de laatste bladzijde,
+  // na alle boekjes, is het scorebord.
   page: number;
+  paused: boolean;
+  nextInMs: number | null; // zo lang nog tot de volgende; null = op pauze of klaar
 }
 
-export interface TurnPagePayload {
+/** Wie de onthulling mag versnellen of pauzeren. */
+export interface Turner {
+  nr: number;
+  name: string;
+}
+
+export interface NextPagePayload {
   from: number; // de bladzijde die je zag; klopt die niet meer, dan telt het niet
-  to: number;
+}
+
+export interface PausePayload {
+  paused: boolean;
 }
 
 /** Een gezichtje waarmee je in de onthulling op een tekening reageert. */

@@ -7,45 +7,39 @@
   import Reactions from "./Reactions.svelte";
   import BookPage from "./BookPage.svelte";
   import ShareBook from "./ShareBook.svelte";
+  import StartNotice from "./StartNotice.svelte";
   import Scoreboard from "./Scoreboard.svelte";
 
-  // Zo kort na het omslaan telt een tik niet: waarschijnlijk was iemand anders
-  // je net voor en had je de nieuwe bladzijde nog niet gezien.
-  const SETTLE_MS = 400;
-  // Even naar de tekening kijken; daarna verschijnt de gok vanzelf.
-  const GUESS_AFTER_MS = 1500;
+  // Zo kort na het omslaan telt een tik niet: dat is een dubbele tik, of de
+  // bladzijde sloeg net vanzelf om.
+  const SETTLE_MS = 700;
   // De server laat één reactie per 3 seconden door (zie Room.ts). Iets langer
   // wachten, zodat een tik door wisselende vertraging nooit stilletjes wegvalt.
   const REACTION_PAUSE_MS = 3200;
 
-  $: chains = $game.reveal?.chains ?? [];
-  $: groupPage = $game.reveal?.page ?? 0;
+  $: reveal = $game.reveal;
+  $: chains = reveal?.chains ?? [];
+  $: groupPage = reveal?.page ?? 0;
   // Elke bladzijde is een stap (tekening of gok) in een boekje; daarna volgt het
-  // scorebord. Zie RevealPayload.page.
+  // scorebord. Zie PagePayload.page.
   $: pages = chains.flatMap((chain, book) =>
     chain.entries.slice(1).map((_, i) => ({ book, step: i + 1 })),
   );
   $: last = pages.length;
 
-  // De groep bladert samen. Spring je vooruit naar de punten, of is de groep al
-  // klaar, dan blader je in je eigen tempo (null = met de groep mee).
-  let own: number | null = null;
+  // Iedereen kijkt samen: de server bladert, en de leider kan versnellen of
+  // pauzeren. Na het scorebord leest ieder terug in zijn eigen tempo (`own`).
   $: finished = groupPage === last;
-  $: page = own ?? groupPage;
+  let own: number | null = null;
+  $: page = finished && own !== null ? own : groupPage;
   $: current = pages[page];
+  $: paused = reveal?.paused ?? false;
+  $: turner = reveal?.turner ?? null;
+  $: turning = turner?.nr === $game.me;
 
   let turnedAt = 0;
   $: page, (turnedAt = Date.now());
-
-  function turn(to: number) {
-    if (to < 0 || to > last || Date.now() - turnedAt < SETTLE_MS) return;
-    if (own !== null || finished) own = to;
-    else actions.turnPage(page, to);
-  }
-
-  // Samen bladerend pas delen als het boekje uit is; bij het teruglezen altijd.
-  $: bookDone = current !== undefined && current.step === chains[current.book].entries.length - 1;
-  $: canShare = bookDone || own !== null || finished;
+  const tooSoon = () => Date.now() - turnedAt < SETTLE_MS;
 
   const isGuess = (p: number) => {
     const at = pages[p];
@@ -55,13 +49,15 @@
   // Tekening en gok zijn twee bladzijden, maar reageren doe je op de tekening.
   const drawingOf = (p: number) => (isGuess(p) ? p - 1 : p);
 
-  // De gok hoort bij de tekening, dus terug is meteen naar de vorige tekening.
-  $: previous = isGuess(page) ? page - 2 : page - 1;
-
-  let timer: ReturnType<typeof setTimeout> | undefined;
-  $: {
-    clearTimeout(timer);
-    if (current && !isGuess(page)) timer = setTimeout(() => turn(page + 1), GUESS_AFTER_MS);
+  // Bij het teruglezen staat de gok er meteen bij: van gok naar gok.
+  function next() {
+    if (tooSoon()) return;
+    if (finished) own = Math.min(last, page + 2);
+    else if (turning) actions.nextPage(page);
+  }
+  $: if (own !== null && own > last) own = last;
+  function previous() {
+    if (finished && page >= 2) own = page - 2;
   }
 
   // Staat hier en niet in BookPage, zodat omslaan de wachttijd niet wist.
@@ -74,19 +70,18 @@
     reactionTimer = setTimeout(() => (reacted = false), REACTION_PAUSE_MS);
   }
 
-  onDestroy(() => {
-    clearTimeout(timer);
-    clearTimeout(reactionTimer);
-  });
+  onDestroy(() => clearTimeout(reactionTimer));
 
+  /** Lees een boekje terug, vanaf de eerste tekening met gok. */
   function openBook(book: number) {
-    own = pages.findIndex((p) => p.book === book);
+    own = pages.findIndex((p) => p.book === book) + 1;
   }
 
   function onKeydown(e: KeyboardEvent) {
     if (document.querySelector("dialog[open]")) return;
-    if (e.key === "ArrowRight") turn(page + 1);
-    else if (e.key === "ArrowLeft") turn(previous);
+    if (!current) return;
+    if (e.key === "ArrowRight") next();
+    else if (e.key === "ArrowLeft") previous();
   }
 
   // Op een telefoon krijgt een bladzijde het hele scherm (zie app.css); App.svelte
@@ -96,6 +91,7 @@
 
 <svelte:window on:keydown={onKeydown} />
 
+<StartNotice />
 <Reactions drawing={drawingOf(page)} {drawingOf} />
 
 {#if current}
@@ -105,7 +101,7 @@
         <button
           class:active={i === current.book}
           class:read={i < current.book}
-          disabled={own === null && !finished}
+          disabled={!finished}
           aria-label="Boekje van {chain.owner}"
           aria-current={i === current.book}
           title="Boekje van {chain.owner}"
@@ -120,39 +116,54 @@
       chain={chains[current.book]}
       step={current.step}
       tint={current.book % 4}
-      wait={GUESS_AFTER_MS}
       canReact={!reacted}
       on:react={(e) => react(e.detail)}
     />
 
     <div class="turn">
-      <button class="secondary" disabled={previous < 0} on:click={() => turn(previous)}>
-        Vorige
-      </button>
-      <button class="next" on:click={() => turn(page + 1)}>
-        {#if !isGuess(page)}
-          Laat de gok zien
-        {:else if page + 1 === last}
-          Naar de punten
-        {:else if pages[page + 1].book !== current.book}
-          Volgend boekje
-        {:else}
-          Volgende tekening
-        {/if}
-      </button>
+      {#if finished}
+        <button class="secondary" disabled={page < 2} on:click={previous}>Vorige</button>
+        <button class="next" on:click={next}>
+          {#if page + 1 === last}
+            Naar de punten
+          {:else if pages[page + 1].book !== current.book}
+            Volgend boekje
+          {:else}
+            Volgende tekening
+          {/if}
+        </button>
+      {:else if turning}
+        <button class="secondary" on:click={() => actions.pause(!paused)}>
+          {paused ? "Verder" : "Pauze"}
+        </button>
+        <!-- Het gaat vanzelf; de gok eerder tonen kan, maar is niet de grote knop. -->
+        <button class="next" class:secondary={!isGuess(page)} on:click={next}>
+          {#if !isGuess(page)}
+            Gok nu al tonen
+          {:else if page + 1 === last}
+            Naar de punten
+          {:else if pages[page + 1].book !== current.book}
+            Volgend boekje
+          {:else}
+            Volgende tekening
+          {/if}
+        </button>
+      {:else}
+        <p class="led">{paused ? `${turner?.name ?? "De leider"} heeft op pauze gezet` : "Jullie kijken samen"}</p>
+      {/if}
     </div>
 
-    <div class="pace" class:sharing={canShare}>
-      {#if canShare}<ShareBook chain={chains[current.book]} />{/if}
-      {#if own === null && !finished}
-        {#if !canShare}<span>Tikt iemand, dan bladert iedereen mee.</span>{/if}
-        <button class="link" on:click={() => (own = last)}>Ik wil alleen de punten zien</button>
+    <div class="pace" class:sharing={finished}>
+      {#if finished}
+        <ShareBook chain={chains[current.book]} />
+        <button class="link" on:click={() => (own = last)}>Naar de punten</button>
+      {:else if paused}
+        <span>Op pauze</span>
       {:else}
-        {#if finished}
-          <button class="link" on:click={() => (own = last)}>Naar de punten</button>
-        {:else}
-          <button class="link" on:click={() => (own = null)}>Kijk weer mee</button>
-        {/if}
+        <span>{isGuess(page) ? "Zo gaat het verder" : "Zo komt de gok"}</span>
+        {#key page}
+          <div class="wait" aria-hidden="true"><i style="animation-duration: {reveal?.nextInMs ?? 0}ms"></i></div>
+        {/key}
       {/if}
     </div>
   </div>
@@ -161,11 +172,7 @@
     <Scoreboard scores={$game.reveal?.scores ?? []} />
     <div class="end">
       <button on:click={actions.backToLobby}>Terug naar de lobby</button>
-      {#if finished}
-        <button class="secondary" on:click={() => (own = 0)}>Boekjes teruglezen</button>
-      {:else}
-        <button class="secondary" on:click={() => (own = null)}>Kijk weer mee</button>
-      {/if}
+      <button class="secondary" on:click={() => openBook(0)}>Boekjes teruglezen of delen</button>
     </div>
     <p class="linger">De anderen blijven rustig kijken tot ze zelf teruggaan.</p>
   </div>
@@ -197,6 +204,34 @@
   .turn button { margin: 0; padding: 12px 16px; font-size: 1rem; }
   .turn .secondary:disabled { background: #fff; }
   .next { flex: 1; }
+  .led {
+    flex: 1;
+    align-self: center;
+    min-width: 0;
+    margin: 0;
+    font-weight: 700;
+    text-align: center;
+    overflow-wrap: anywhere;
+  }
+  /* Even hoog voor wie knoppen heeft en wie niet. */
+  .turn { min-height: 46px; }
+
+  .wait {
+    width: 120px;
+    height: 8px;
+    overflow: hidden;
+    background: #fff;
+    border: 2px solid var(--ink);
+    border-radius: 6px;
+  }
+  .wait i {
+    display: block;
+    height: 100%;
+    background: var(--purple);
+    transform-origin: left;
+    animation: fill linear both;
+  }
+  @keyframes fill { from { transform: scaleX(0); } }
 
   .pace {
     display: flex;
