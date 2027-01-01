@@ -8,7 +8,7 @@
     { label: "Dik", width: 24, eraser: 36, dot: 20 },
   ];
 
-  // Zoveel stappen kun je terug (elke stap is ~2 MB beeldgeheugen).
+  // Zoveel stappen kun je terug (elke stap is ~2,5 MB beeldgeheugen).
   const MAX_UNDO = 20;
 
   // Vergrendeld zolang de tekening is ingestuurd.
@@ -130,20 +130,22 @@
 
 <svelte:window on:keydown={onKeydown} />
 
-<canvas
-  class:locked
-  bind:this={canvas}
-  width="800"
-  height="600"
-  on:mousedown={start}
-  on:mousemove={move}
-  on:mouseup={end}
-  on:mouseleave={end}
-  on:touchstart|preventDefault={start}
-  on:touchmove|preventDefault={move}
-  on:touchend={end}
-  on:touchcancel={end}
-></canvas>
+<div class="sheet">
+  <canvas
+    class:locked
+    bind:this={canvas}
+    width="800"
+    height="800"
+    on:mousedown={start}
+    on:mousemove={move}
+    on:mouseup={end}
+    on:mouseleave={end}
+    on:touchstart|preventDefault={start}
+    on:touchmove|preventDefault={move}
+    on:touchend={end}
+    on:touchcancel={end}
+  ></canvas>
+</div>
 
 <fieldset class="toolbar" disabled={locked}>
   <!-- Een kleur kiezen betekent: weer tekenen. -->
@@ -178,9 +180,11 @@
     disabled={history.length === 0}
     aria-label="Ongedaan maken"
     title="Ongedaan maken"
-    on:click={undo}>↶ Undo</button
+    on:click={undo}>↶<span class="wide">&nbsp;Undo</span></button
   >
-  <button class="secondary" on:click={clear}>Alles wissen</button>
+  <button class="secondary" aria-label="Alles wissen" on:click={clear}
+    ><span class="wide">Alles&nbsp;</span><span class="clear-label">wissen</span></button
+  >
 </fieldset>
 
 <style>
@@ -192,6 +196,12 @@
     border: none;
   }
   .toolbar:disabled { opacity: 0.45; }
+  /* Computer: past zich aan de schermhoogte aan, maar wordt niet te klein; en
+     nooit hoger dan het scherm zelf (liggende telefoon). */
+  canvas {
+    width: min(100%, 100dvh - 24px, max(440px, 100dvh - 450px));
+    margin-inline: auto;
+  }
   .locked { cursor: default; }
   .sizes { display: flex; gap: 6px; }
   .tool {
@@ -211,7 +221,47 @@
   .tool:active:not(:disabled) { transform: none; box-shadow: none; }
   .tool.gum { width: auto; padding: 0 12px; }
   .tool.active { background: var(--purple); color: #fff; }
-  .dot { border-radius: 50%; background: currentColor; }
+  .dot { flex: none; border-radius: 50%; background: currentColor; }
   .undo { margin-left: auto; }
   .undo:disabled { background: #fff; color: #8a97b3; box-shadow: 3px 3px 0 #8a97b3; }
+
+  @media (max-width: 600px) {
+    /* Zo hoog als breed, maar krimpt als het scherm daar te laag voor is; het
+       canvas is het grootste vierkant dat erin past. */
+    .sheet {
+      flex: 0 1 calc(100vw - 16px);
+      min-height: 200px;
+      container-type: size;
+    }
+    canvas {
+      width: 100%;
+      width: min(100cqw, 100cqh);
+    }
+
+    /* Alles op één rij; de dikteknoppen vullen wat er overblijft. */
+    .toolbar {
+      flex: none;
+      flex-wrap: nowrap;
+      gap: 6px;
+      margin-top: 8px;
+    }
+    .toolbar > * { flex: none; }
+    .toolbar input[type="color"] { flex: 0 1 44px; min-width: 34px; height: 42px; }
+    .tool,
+    .toolbar .secondary { min-width: 0; height: 42px; padding: 0 8px; }
+    .sizes { flex: 1; }
+    .sizes .tool { flex: 1; width: auto; padding: 0; }
+    .undo { margin-left: 0; }
+    .wide { display: none; }
+    .clear-label { display: inline-block; }
+    .clear-label::first-letter { text-transform: uppercase; }
+  }
+
+  @media (max-width: 350px) {
+    .toolbar { gap: 5px; }
+    .sizes { gap: 4px; }
+    .toolbar input[type="color"] { flex-basis: 34px; }
+    .tool.gum,
+    .toolbar .secondary { padding: 0 5px; font-size: 0.8rem; }
+  }
 </style>

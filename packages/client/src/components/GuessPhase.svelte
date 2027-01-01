@@ -28,7 +28,7 @@
   }
 </script>
 
-<div class="card">
+<div class="card play">
   <div class="phase-head">
     <span class="tag">Fase {phase.index + 1}/{phase.total} · Raden</span>
     <Timer endsAt={phase.endsAt} on:timeup={onTimeUp} />
@@ -47,7 +47,7 @@
     on:keydown={(e) => e.key === "Enter" && submit()}
   />
 
-  <button on:click={submit} disabled={submitted}>Antwoord versturen</button>
+  <button class="main-action" on:click={submit} disabled={submitted}>Antwoord versturen</button>
 
   {#if submitted}
     <p class="status">✅ Verstuurd! Even wachten op de anderen…</p>

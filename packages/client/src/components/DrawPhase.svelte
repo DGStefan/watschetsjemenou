@@ -34,19 +34,20 @@
   }
 </script>
 
-<div class="card">
+<div class="card play draw">
   <div class="phase-head">
     <span class="tag">Fase {phase.index + 1}/{phase.total} · Tekenen</span>
     <Timer endsAt={phase.endsAt} on:timeup={onTimeUp} />
   </div>
 
-  {#if phase.category}
-    <span class="category-chip">{categoryLabel(phase.category)}</span>
-  {/if}
-
-  {#if phase.prompt.kind === "word"}
-    <div class="prompt-word">{phase.prompt.text}</div>
-  {/if}
+  <div class="prompt-row">
+    {#if phase.category}
+      <span class="category-chip">{categoryLabel(phase.category)}</span>
+    {/if}
+    {#if phase.prompt.kind === "word"}
+      <div class="prompt-word">{phase.prompt.text}</div>
+    {/if}
+  </div>
 
   <DrawingBoard
     bind:this={board}
@@ -55,12 +56,65 @@
     on:change={() => saveDraft(phaseKey, board.getDataUrl())}
   />
 
-  <button on:click={submit} disabled={submitted}>Klaar met tekenen</button>
-
   {#if submitted}
-    <p class="status">✅ Klaar! Even wachten op de anderen…</p>
-    {#if !timeUp}
-      <button class="secondary" on:click={resume}>Toch verder tekenen</button>
-    {/if}
+    <div class="done">
+      <p class="status">✅ Klaar! Even wachten op de anderen…</p>
+      {#if !timeUp}
+        <button class="secondary" on:click={resume}>Toch verder tekenen</button>
+      {/if}
+    </div>
+  {:else}
+    <button class="main-action" on:click={submit}>Klaar met tekenen</button>
   {/if}
 </div>
+
+<style>
+  /* Neemt de plek van de knop "Klaar met tekenen" in. */
+  .done {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    min-height: 50px;
+    margin-top: 16px;
+  }
+  .done .status { margin: 0; }
+  .done button { flex: none; }
+
+  /* Weinig ruimte: woord en categorie naast elkaar op één regel. */
+  @media (max-width: 600px), (max-height: 900px) {
+    .prompt-row {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin: 8px 0 10px;
+    }
+    .prompt-word {
+      flex: 1 1 auto;
+      min-width: min-content; /* alleen afbreken tussen woorden */
+      margin: 0;
+      padding: 5px 12px;
+      font-size: 1.25rem;
+      overflow-wrap: break-word;
+    }
+    .category-chip {
+      order: 1;
+      width: auto;
+      min-width: min-content;
+      margin: 0;
+      text-align: center;
+    }
+  }
+
+  /* Telefoon: precies één scherm, zodat je niet hoeft te scrollen. Het tekenvlak
+     (.sheet in DrawingBoard) krimpt mee als er minder hoogte is. */
+  @media (max-width: 600px) {
+    .draw {
+      display: flex;
+      flex-direction: column;
+      height: calc(100dvh - 16px);
+    }
+    .prompt-row { margin: 0 0 8px; }
+    .done { margin-top: 10px; }
+  }
+</style>

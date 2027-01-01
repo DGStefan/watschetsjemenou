@@ -10,6 +10,12 @@
   import Passing from "./components/Passing.svelte";
   import Reveal from "./components/Reveal.svelte";
   import VersionFooter from "./components/VersionFooter.svelte";
+
+  // Tijdens het spelen laten we op een telefoon de titel en footer weg (app.css).
+  $: document.body.classList.toggle(
+    "playing",
+    $game.screen === "phase" || $game.screen === "passing",
+  );
 </script>
 
 <h1>Krabbel<span class="hi">keten</span> ✏️</h1>

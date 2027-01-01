@@ -10,6 +10,11 @@ Versie 0.3.0 - 1 januari 2027
 Nieuw
 - Tik onderaan op het versienummer om te zien wat er nieuw is.
 
+Gewijzigd
+- Op een telefoon is het tekenvlak ongeveer twee keer zo groot en past alles op
+  één scherm.
+- Het tekenvlak is nu vierkant, voor iedereen gelijk.
+
 Opgelost
 - Valt je verbinding tijdens het tekenen even weg, dan blijft je tekening staan
   in plaats van een leeg scherm.

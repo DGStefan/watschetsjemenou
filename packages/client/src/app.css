@@ -187,7 +187,8 @@ button.secondary {
   margin: 14px 0;
 }
 .prompt-img {
-  width: 100%;
+  width: min(100%, max(320px, 100dvh - 380px));
+  margin-inline: auto;
   border: 2.5px solid var(--ink);
   border-radius: 16px;
   background: #fff;
@@ -197,7 +198,7 @@ button.secondary {
 
 canvas {
   width: 100%;
-  aspect-ratio: 4 / 3;
+  aspect-ratio: 1; /* voor iedereen gelijk: tekeningen gaan van scherm naar scherm */
   background: var(--input-bg);
   border: 2.5px solid var(--ink);
   border-radius: 16px;
@@ -254,3 +255,22 @@ canvas {
 }
 .step .by { color: var(--muted); font-size: 0.78rem; }
 .seed { font-weight: 800; color: #4b3fb0; }
+
+/* Telefoon: tijdens het spelen gaat de ruimte naar de tekening. */
+@media (max-width: 600px) {
+  body.playing #app { padding: 8px; }
+  body.playing h1,
+  body.playing #app > footer { display: none; }
+
+  .card.play {
+    margin: 0;
+    padding: 0;
+    background: none;
+    border: none;
+    border-radius: 0;
+    box-shadow: none;
+  }
+  .card.play .phase-head { margin-bottom: 8px; }
+  .card.play .prompt-img { width: 100%; margin-bottom: 10px; }
+  .card.play .main-action { width: 100%; margin-top: 10px; }
+}
