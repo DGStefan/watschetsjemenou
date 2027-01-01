@@ -21,7 +21,7 @@
   $: if ($game.screen !== "reveal") document.body.classList.remove("reading");
 </script>
 
-<h1>Krabbel<span class="hi">keten</span> <Icon name="pencil" /></h1>
+<h1 class:home={$game.screen === "lobby"}>Krabbel<span class="hi">keten</span> <Icon name="pencil" /></h1>
 
 {#if $game.screen === "lobby"}
   <Lobby />

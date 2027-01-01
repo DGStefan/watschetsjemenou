@@ -35,6 +35,7 @@ h1 {
   margin: 6px 0 18px;
   color: var(--ink);
 }
+h1.home { font-size: min(2.7rem, 11vw); margin: 10px 0 8px; }
 h1 .hi {
   background: #ffd84d;
   border-radius: 8px;

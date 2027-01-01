@@ -1,101 +1,169 @@
 <script lang="ts">
+  import { tick } from "svelte";
   import { game } from "../stores";
   import { actions } from "../connection";
   import { loadProfile } from "../identity";
   import { takeInvite } from "../invite";
   import { randomRoomCode } from "../roomCode";
   import { AVATARS, avatarUrl, randomAvatar } from "../avatars";
+  import AvatarPicker from "./AvatarPicker.svelte";
+  import HomeHero from "./HomeHero.svelte";
+  import Icon from "./Icon.svelte";
 
+  // Naam en avatar van de vorige keer staan al klaar.
   const profile = loadProfile();
   let name = profile?.name ?? "";
-  let room = takeInvite() ?? randomRoomCode();
   let avatar = profile && AVATARS.includes(profile.avatar) ? profile.avatar : randomAvatar();
 
-  // Focus meteen het naamveld: dat is het eerste dat je invult.
-  function autofocus(node: HTMLElement) {
-    node.focus();
+  let invite = takeInvite();
+  let withCode = false; // het veld voor een spelcode is open
+  let code = "";
+
+  let picker: AvatarPicker;
+  let nameInput: HTMLInputElement;
+  let codeInput: HTMLInputElement;
+  let missing: "name" | "code" | null = null;
+
+  function play(room: string) {
+    missing = !name.trim() ? "name" : !room.trim() ? "code" : null;
+    if (missing) (missing === "name" ? nameInput : codeInput).focus();
+    else actions.join(name.trim(), room, avatar);
+  }
+
+  async function askCode() {
+    withCode = true;
+    await tick();
+    codeInput.focus();
+  }
+
+  // Enter in een veld doet hetzelfde als de grote knop.
+  function submit() {
+    if (invite) play(invite);
+    else if (withCode) play(code);
+    else play(randomRoomCode());
   }
 </script>
 
-<div class="card">
-  <p class="status">
-    Vul je naam in, kies een avatar en een spelcode.
-  </p>
+<HomeHero />
 
-  <label for="name">Jouw naam</label>
-  <input id="name" type="text" use:autofocus bind:value={name} maxlength="20" placeholder="bijv. Stefan" />
-
-  <span class="field-label">Kies je avatar</span>
-  <div class="avatar-grid">
-    {#each AVATARS as id}
-      <button
-        type="button"
-        class="avatar-btn"
-        class:selected={avatar === id}
-        on:click={() => (avatar = id)}
-        aria-label={"Avatar " + id}
-      >
-        <img src={avatarUrl(id)} alt="" />
-      </button>
-    {/each}
-  </div>
-
-  <label for="room">Spelcode</label>
-  <input
-    id="room"
-    type="text"
-    bind:value={room}
-    on:focus={(e) => e.currentTarget.select()}
-    on:input={(e) => (room = e.currentTarget.value.toUpperCase())}
-    maxlength="8"
-    placeholder="bijv. AB3KP"
-    autocapitalize="characters"
-  />
-
-  <button class="cta" on:click={() => actions.join(name, room, avatar)}>Meedoen</button>
-
+<form class="card" novalidate on:submit|preventDefault={submit}>
   {#if $game.info}
     <p class="error" role="status">{$game.info}</p>
   {/if}
-</div>
+
+  <div class="you">
+    <button
+      type="button"
+      class="avatar"
+      aria-label="Kies een andere avatar"
+      title="Kies een andere avatar"
+      on:click={() => picker.open()}
+    >
+      <img src={avatarUrl(avatar)} alt="" />
+      <span class="edit"><Icon name="pencil" /></span>
+    </button>
+    <div class="name">
+      <label for="name">Jouw naam</label>
+      <input
+        id="name"
+        type="text"
+        bind:this={nameInput}
+        bind:value={name}
+        on:input={() => (missing = null)}
+        maxlength="20"
+        placeholder="Hoe heet je?"
+        autocomplete="nickname"
+        aria-invalid={missing === "name"}
+      />
+    </div>
+  </div>
+  {#if missing === "name"}<p class="missing" role="alert">Vul eerst je naam in.</p>{/if}
+
+  {#if invite}
+    <button class="cta main">Meedoen met {invite}</button>
+    <button type="button" class="link" on:click={() => (invite = null)}>Liever een ander spel</button>
+  {:else if withCode}
+    <label for="room">Spelcode</label>
+    <input
+      id="room"
+      class="code"
+      type="text"
+      bind:this={codeInput}
+      bind:value={code}
+      on:input={() => {
+        code = code.toUpperCase();
+        missing = null;
+      }}
+      maxlength="8"
+      placeholder="bijv. AB3KP"
+      autocapitalize="characters"
+      autocomplete="off"
+      spellcheck="false"
+      aria-invalid={missing === "code"}
+    />
+    {#if missing === "code"}<p class="missing" role="alert">Vul de spelcode in.</p>{/if}
+    <button class="cta main">Meedoen</button>
+    <button type="button" class="link" on:click={() => (withCode = false)}>Terug</button>
+  {:else}
+    <button class="cta main">Nieuw spel</button>
+    <button type="button" class="main other" on:click={askCode}>Ik heb een code</button>
+  {/if}
+</form>
+
+<AvatarPicker bind:this={picker} bind:avatar />
 
 <style>
-  /* Iets meer lucht tussen de secties (naam, avatar, spelcode). */
-  label,
-  .field-label {
-    margin-top: 22px;
-  }
-  .avatar-grid {
-    display: grid;
-    grid-template-columns: repeat(6, 1fr);
-    gap: 8px;
-  }
-  .avatar-btn {
+  .card { max-width: 440px; }
+  .error { margin: 0 0 16px; }
+
+  .you { display: flex; align-items: center; gap: 16px; }
+  .avatar {
+    position: relative;
+    flex: none;
+    width: 84px;
     margin: 0;
-    padding: 3px;
-    background: #fff;
-    border: 2.5px solid #d3d1c7;
-    border-radius: 14px;
+    padding: 0;
+    background: none;
+    border: none;
     box-shadow: none;
-    cursor: pointer;
-    aspect-ratio: 1;
   }
-  .avatar-btn:active:not(:disabled) {
-    transform: none;
+  .avatar:active:not(:disabled) { transform: scale(0.95); box-shadow: none; }
+  .avatar img { display: block; width: 100%; }
+  .edit {
+    position: absolute;
+    right: -7px;
+    bottom: -5px;
+    display: grid;
+    place-items: center;
+    width: 32px;
+    height: 32px;
+    font-size: 0.95rem;
+    color: var(--ink);
+    background: #ffd84d;
+    border: 2.5px solid var(--ink);
+    border-radius: 50%;
   }
-  .avatar-btn.selected {
-    border-color: #6c5ce7;
-    box-shadow: 0 0 0 3px rgba(108, 92, 231, 0.25);
-  }
-  .avatar-btn img {
-    width: 100%;
-    height: 100%;
+  .edit :global(.icon) { vertical-align: 0; }
+  .name { flex: 1; min-width: 0; }
+  .name label { margin-top: 0; }
+  .missing { margin: 10px 0 0; font-size: 0.9rem; font-weight: 700; color: #a32d2d; }
+  input[aria-invalid="true"] { border-color: #a32d2d; }
+
+  .code { font-weight: 800; letter-spacing: 3px; text-transform: uppercase; }
+  .code::placeholder { font-weight: 400; letter-spacing: 0; text-transform: none; }
+
+  .main { width: 100%; margin-top: 20px; padding: 15px 20px; font-size: 1.1rem; }
+  .main.other { margin-top: 14px; color: var(--ink); background: #fff; }
+  .link {
     display: block;
-    border-radius: 10px;
+    margin: 14px auto 0;
+    padding: 6px;
+    font-size: 0.9rem;
+    color: var(--muted);
+    text-decoration: underline;
+    background: none;
+    border: none;
+    box-shadow: none;
   }
-  @media (max-width: 420px) {
-    .avatar-grid {
-      grid-template-columns: repeat(4, 1fr);
-    }
-  }
+  .link:active:not(:disabled) { transform: none; box-shadow: none; }
 </style>

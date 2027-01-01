@@ -215,13 +215,9 @@ De punten tellen door zolang de lobby bestaat: na elk potje wordt de winst
 opgeteld bij het lopende totaal. Het scorebord toont het totaal met de winst van
 de laatste ronde erbij (in het groen, bijv. `16 pt +8`).
 
-## Volgende bouwstappen (ideeën)
+## Volgende bouwstappen
 
-- Spelers hun eigen woorden laten invullen.
-- Live tonen op wie er tijdens een fase nog gewacht wordt.
-- Netter omgaan met spelers die midden in een potje wegvallen (nu blijft hun
-  plek leeg en worden ontbrekende inzendingen automatisch opgevuld).
-- Een "leukste afdwaling"-stemming op het onthullingsscherm.
+Plannen en ideeën staan in [`TODO.md`](./TODO.md).
 
 ## Changelog
 

@@ -13,6 +13,7 @@ Nieuw
 - Deel een boekje als plaatje.
 - Eén speler is de leider en start het spel.
 - Nodig anderen uit met een link.
+- Een nieuw beginscherm.
 
 Gewijzigd
 - Iedereen tekent met dezelfde kleuren.

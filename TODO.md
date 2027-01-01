@@ -5,8 +5,6 @@ hier weg en komt in `changelog.txt`.
 
 ## Nu
 
-- [ ] Beginscherm vernieuwen: laten zien wat voor spel het is, "Nieuw spel" en
-      "Ik heb een code" uit elkaar, avatar groot naast je naam
 - [ ] Voorbeeld (plaatje en zin) bij een uitnodigingslink, bijv. in WhatsApp
 - [ ] Testen op echte telefoons: deelmenu, gum, leider met scherm op slot
 - [ ] Versie 0.5.0 uitbrengen ("Volgende versie" in de changelog een nummer geven)
@@ -27,6 +25,8 @@ hier weg en komt in `changelog.txt`.
 
 - [ ] Engels: teksten in de app en woordenlijsten
 - [ ] Alle boekjes in één keer delen
+- [ ] Zelf woorden invullen
+- [ ] Zien op wie er in een ronde nog gewacht wordt
 
 ## Techniek
 
