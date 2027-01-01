@@ -1,3 +1,11 @@
+/* Het lettertype van het logo; vrij te gebruiken, zie fredoka-LICENSE.txt. */
+@font-face {
+  font-family: Fredoka;
+  src: url("/logo/fredoka.woff2") format("woff2");
+  font-weight: 300 700;
+  font-display: swap;
+}
+
 :root {
   --ink: #1f2d4d;
   --bg: #bfe1ff;
@@ -28,19 +36,7 @@ body {
   padding: 20px 16px 40px;
 }
 
-h1 {
-  font-size: 2rem;
-  font-weight: 800;
-  letter-spacing: -0.5px;
-  margin: 6px 0 18px;
-  color: var(--ink);
-}
-h1.home { font-size: min(2.7rem, 11vw); margin: 10px 0 8px; }
-h1 .hi {
-  background: #ffd84d;
-  border-radius: 8px;
-  padding: 0 8px;
-}
+h1 { margin: 6px 0 18px; color: var(--ink); } /* zie Logo.svelte */
 h2 { font-size: 1.3rem; font-weight: 800; margin: 0 0 10px; color: var(--ink); }
 h3 { font-size: 1rem; font-weight: 800; margin: 0 0 8px; color: var(--ink); }
 
@@ -240,11 +236,7 @@ canvas {
 /* Telefoon: kleinere marges, zodat de inhoud de breedte krijgt. */
 @media (max-width: 600px) {
   #app { padding: 14px 12px 28px; }
-  h1 {
-    margin: 2px 0 12px;
-    font-size: min(2rem, 9vw); /* ook met grote letters op één regel */
-    white-space: nowrap;
-  }
+  h1 { margin: 2px 0 12px; }
   .card { padding: 16px; }
 }
 

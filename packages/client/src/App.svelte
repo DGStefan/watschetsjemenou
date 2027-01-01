@@ -9,7 +9,7 @@
   import RelayPhase from "./components/RelayPhase.svelte";
   import Passing from "./components/Passing.svelte";
   import Reveal from "./components/Reveal.svelte";
-  import Icon from "./components/Icon.svelte";
+  import Logo from "./components/Logo.svelte";
   import RotateHint from "./components/RotateHint.svelte";
   import VersionFooter from "./components/VersionFooter.svelte";
 
@@ -21,7 +21,7 @@
   $: if ($game.screen !== "reveal") document.body.classList.remove("reading");
 </script>
 
-<h1 class:home={$game.screen === "lobby"}>Krabbel<span class="hi">keten</span> <Icon name="pencil" /></h1>
+<Logo big={$game.screen === "lobby"} />
 
 {#if $game.screen === "lobby"}
   <Lobby />

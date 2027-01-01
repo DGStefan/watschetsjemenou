@@ -1,5 +1,6 @@
 import type { MatchResult, RevealChain, RevealEntry } from "@krabbelketen/shared";
 import { avatarUrl } from "./avatars";
+import { LOGO_FONT, MASCOT, NAME } from "./brand";
 import { icons, type IconName } from "./icons";
 
 // Tekent een boekje als één plaatje, als een klein stripverhaal: per tekening een
@@ -226,14 +227,19 @@ function drawEnding(ctx: Ctx, x: number, y: number, start: string, end: string |
 async function drawHeader(ctx: Ctx, chain: RevealChain) {
   const middle = MARGIN + HEADER / 2;
   ctx.textAlign = "left";
-  setFont(ctx, 36);
-  const first = ctx.measureText("Krabbel").width;
-  const second = ctx.measureText("keten").width;
-  const logo = WIDTH - MARGIN - first - second - 20;
-  box(ctx, logo + first + 2, middle - 25, second + 18, 48, 10, YELLOW, 0);
+  // Lukt het lettertype niet, dan tekent het canvas gewoon met een ander.
+  const logoFont = `600 38px ${LOGO_FONT}`;
+  await document.fonts.load(logoFont).catch(() => {});
+  ctx.font = `${logoFont}, sans-serif`;
+  const first = ctx.measureText(NAME[0]).width;
+  const second = ctx.measureText(NAME[1]).width;
+  const name = WIDTH - MARGIN - first - second - 24;
+  box(ctx, name + first + 4, middle - 25, second + 18, 48, 12, YELLOW, 0);
   ctx.fillStyle = INK;
-  ctx.fillText("Krabbel", logo, middle);
-  ctx.fillText("keten", logo + first + 11, middle);
+  ctx.fillText(NAME[0], name, middle);
+  ctx.fillText(NAME[1], name + first + 13, middle);
+  const logo = name - 64;
+  ctx.drawImage(await loadImage(MASCOT), logo, middle - 36, 56, 72);
 
   ctx.drawImage(await loadAvatar(chain.avatar), MARGIN, MARGIN, HEADER, HEADER);
   const left = MARGIN + HEADER + 18;

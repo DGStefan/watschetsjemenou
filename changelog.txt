@@ -13,7 +13,7 @@ Nieuw
 - Deel een boekje als plaatje.
 - Eén speler is de leider en start het spel.
 - Nodig anderen uit met een link, met een plaatje erbij.
-- Een nieuw beginscherm.
+- Een nieuw beginscherm en een nieuw logo: Krabbel.
 - Nieuwe avatars: mensen en mislukte dieren.
 - Je krijgt een melding als een spelcode niet bestaat.
 

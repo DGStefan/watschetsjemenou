@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { FULL_NAME } from "../brand";
   import { onDestroy } from "svelte";
   import { inviteLink } from "../invite";
 
@@ -27,7 +28,7 @@
     // Deelmenu op telefoon en tablet; op een computer is kopiëren handiger.
     if (!matchMedia("(pointer: coarse)").matches || !navigator.share) return copy(url);
     try {
-      await navigator.share({ text: "Doe mee met Krabbelketen!", url });
+      await navigator.share({ text: `Doe mee met ${FULL_NAME}!`, url });
     } catch (error) {
       // AbortError: je sloot het deelmenu zelf.
       if ((error as Error).name !== "AbortError") await copy(url);
