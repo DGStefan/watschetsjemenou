@@ -1,6 +1,7 @@
 <script lang="ts">
   import type { PointReason, ScoreRow } from "@krabbelketen/shared";
   import { avatarUrl } from "../avatars";
+  import { ranksOf } from "../ranks";
   import Icon from "./Icon.svelte";
 
   export let scores: ScoreRow[];
@@ -10,6 +11,8 @@
     ["drawn", "goed getekend"],
     ["survived", "startwoord klopt nog"],
   ];
+
+  $: ranks = ranksOf(scores);
 
   // Waar de punten van deze ronde vandaan komen.
   const explain = (row: ScoreRow): string[] =>
@@ -24,7 +27,7 @@
   {#each scores as row, i}
     <li>
       <span class="rank">
-        {#if i === 0 && row.points > 0}<Icon name="trophy" />{:else}{i + 1}.{/if}
+        {#if ranks[i] === 1 && row.points > 0}<Icon name="trophy" />{:else}{ranks[i]}.{/if}
       </span>
       <img src={avatarUrl(row.avatar)} alt="" />
       <span class="who">

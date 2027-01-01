@@ -2,6 +2,7 @@
   import { game } from "../stores";
   import { actions } from "../connection";
   import { avatarUrl } from "../avatars";
+  import { ranksOf } from "../ranks";
   import Icon from "./Icon.svelte";
 
   $: waiting = $game.waiting;
@@ -9,6 +10,8 @@
   $: difficulty = waiting?.difficulty ?? "eenvoudig";
   $: scores = waiting?.scores ?? [];
   $: anyPoints = scores.some((s) => s.points > 0);
+  // Voor het eerste potje zijn er nog geen plaatsen; dan is het gewoon een telling.
+  $: ranks = anyPoints ? ranksOf(scores) : scores.map((_, i) => i + 1);
 </script>
 
 <div class="card">
@@ -17,7 +20,7 @@
   <div class="scores">
     {#each scores as row, i}
       <div class="score-row">
-        <span class="rank">{#if anyPoints && i === 0}<Icon name="trophy" />{:else}{i + 1}.{/if}</span>
+        <span class="rank">{#if anyPoints && ranks[i] === 1}<Icon name="trophy" />{:else}{ranks[i]}.{/if}</span>
         <img class="pavatar" src={avatarUrl(row.avatar)} alt="" />
         <span class="pname">{row.name}</span>
         <span class="pscore">{row.points}<span class="pt">pt</span></span>
