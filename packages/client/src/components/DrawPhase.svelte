@@ -1,14 +1,18 @@
 <script lang="ts">
   import { game } from "../stores";
-  import { actions } from "../connection";
+  import { actions, keyOf } from "../connection";
+  import { loadDraft, saveDraft } from "../draft";
   import { categoryLabel } from "../categories";
   import Timer from "./Timer.svelte";
   import DrawingBoard from "./DrawingBoard.svelte";
 
   let board: DrawingBoard;
-  // Na een refresh: was je al klaar, dan krijg je je eigen tekening terug.
-  const restored = $game.phase!.submission;
-  let submitted = restored !== undefined;
+  // Na een refresh krijg je je eigen tekening terug: wat je al had ingestuurd,
+  // of anders wat tussentijds op dit apparaat is bewaard.
+  const phaseKey = keyOf($game.phase!);
+  const submission = $game.phase!.submission;
+  const restored = submission ?? loadDraft(phaseKey);
+  let submitted = submission !== undefined;
   let timeUp = false; // na de tijd kun je je tekening niet meer terugpakken
 
   $: phase = $game.phase!;
@@ -44,7 +48,12 @@
     <div class="prompt-word">{phase.prompt.text}</div>
   {/if}
 
-  <DrawingBoard bind:this={board} initial={restored} locked={submitted} />
+  <DrawingBoard
+    bind:this={board}
+    initial={restored}
+    locked={submitted}
+    on:change={() => saveDraft(phaseKey, board.getDataUrl())}
+  />
 
   <button on:click={submit} disabled={submitted}>Klaar met tekenen</button>
 

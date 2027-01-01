@@ -18,8 +18,8 @@ Opgelost
 - De timer klopt nu ook als de klok van je apparaat voor- of achterloopt.
 - Wie tijdens een potje wegvalt en niet terugkomt, doet niet meer mee aan het
   volgende potje. Kom je later terug, dan houd je je punten.
-- Ververs je de pagina nadat je al klaar was, dan krijg je je eigen tekening of
-  antwoord terug.
+- Ververst de pagina terwijl je tekent, dan kun je gewoon verder waar je was.
+  Was je al klaar, dan krijg je je eigen tekening of antwoord terug.
 
 
 26 december 2026

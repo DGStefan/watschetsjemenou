@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { onMount } from "svelte";
+  import { createEventDispatcher, onMount } from "svelte";
 
   // Diktes in canvas-pixels; de gum is iets dikker dan de pen. `dot` is de grootte van het bolletje op de knop.
   const SIZES = [
@@ -13,8 +13,11 @@
 
   // Vergrendeld zolang de tekening is ingestuurd.
   export let locked = false;
-  // Eerder ingestuurde tekening (data-URL) om mee verder te gaan.
+  // Eerder gemaakte tekening (data-URL) om mee verder te gaan.
   export let initial: string | undefined = undefined;
+
+  // Na elke afgeronde streek, undo of wisactie.
+  const dispatch = createEventDispatcher<{ change: void }>();
 
   let canvas: HTMLCanvasElement;
   let ctx: CanvasRenderingContext2D;
@@ -52,6 +55,7 @@
     end();
     ctx.putImageData(image, 0, 0);
     history = history.slice(0, -1);
+    dispatch("change");
   }
 
   function onKeydown(e: KeyboardEvent) {
@@ -64,6 +68,7 @@
     remember();
     ctx.clearRect(0, 0, canvas.width, canvas.height);
     erasing = false; // op een leeg vel wil je weer tekenen
+    dispatch("change");
   }
 
   function pos(e: MouseEvent | TouchEvent) {
@@ -116,8 +121,10 @@
   }
 
   function end() {
+    if (!drawing) return;
     drawing = false;
     last = null;
+    dispatch("change");
   }
 </script>
 
@@ -135,6 +142,7 @@
   on:touchstart|preventDefault={start}
   on:touchmove|preventDefault={move}
   on:touchend={end}
+  on:touchcancel={end}
 ></canvas>
 
 <fieldset class="toolbar" disabled={locked}>

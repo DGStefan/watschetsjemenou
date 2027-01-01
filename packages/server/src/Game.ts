@@ -53,7 +53,9 @@ export interface RoundScore {
  * - draw/guess wisselen af; na N fases (= aantal spelers) volgt de onthulling.
  */
 export class Game {
-  private static lastId = 0;
+  // Begint bij de starttijd, zodat een id na een herstart niet opnieuw voorkomt:
+  // de client bewaart tekeningen per gameId.
+  private static lastId = Date.now();
   private readonly id = ++Game.lastId;
   private chains: Chain[] = [];
   private phase = -1;
