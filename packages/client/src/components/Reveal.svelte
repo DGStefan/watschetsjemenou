@@ -118,19 +118,19 @@
       </button>
     </div>
 
-    <p class="pace">
+    <div class="pace">
       {#if own === null && !finished}
-        Jullie bladeren samen: tikt iemand, dan gaat iedereen mee.
+        <span>Tikt iemand, dan bladert iedereen mee.</span>
         <button class="link" on:click={() => (own = last)}>Ik wil alleen de punten zien</button>
       {:else}
-        Je bladert in je eigen tempo.
+        <span>Je bladert in je eigen tempo.</span>
         {#if finished}
           <button class="link" on:click={() => (own = last)}>Naar de punten</button>
         {:else}
           <button class="link" on:click={() => (own = null)}>Kijk weer mee</button>
         {/if}
       {/if}
-    </p>
+    </div>
   </div>
 {:else}
   <div class="card">
@@ -174,9 +174,15 @@
   .turn .secondary:disabled { background: #fff; }
   .next { flex: 1; }
 
+  .pace {
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    gap: 12px;
+  }
   .pace,
   .linger {
-    margin: 10px 0 0;
+    margin: 18px 0 0;
     font-size: 0.8rem;
     color: var(--muted);
     text-align: center;
@@ -211,6 +217,9 @@
       height: calc(100dvh - 16px);
     }
     .books button { flex-basis: 36px; }
-    .pace { margin-top: 6px; }
+    .pace { flex-direction: column; gap: 4px; margin: 14px 0 4px; }
+  }
+  @media (max-width: 600px) and (min-height: 760px) {
+    .pace { gap: 8px; margin: 20px 0 10px; }
   }
 </style>

@@ -311,4 +311,14 @@
     .answer { flex: none; }
     .guess { padding: 5px 10px; }
   }
+
+  /* Hogere telefoon: de ruimte die over is, gaat naar lucht tussen de regels. */
+  @media (max-width: 600px) and (min-height: 760px) {
+    .page { margin: 12px 0 16px; }
+    .task { margin: 10px 0; padding-block: 5px; }
+    .below { margin: 8px 0 10px; }
+    .awards { gap: 8px; margin-top: 12px; }
+    .awards li { padding-block: 4px; }
+    .answer { min-height: 126px; }
+  }
 </style>
