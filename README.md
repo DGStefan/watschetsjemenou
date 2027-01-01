@@ -32,8 +32,9 @@ door"-ronde (relay): je ziet je eigen woord, geeft het door zonder te tekenen,
 en tekent vervolgens het woord van je voorganger. Bij een even aantal is dat
 niet nodig.
 
-De spelcode wordt automatisch gegenereerd (5 tekens, hoofdletters + cijfers) maar
-is aan te passen. Hoofdletterongevoelig: kleine letters werken ook.
+Bij een nieuw spel kiest de server een vrije spelcode (5 tekens, hoofdletters +
+cijfers). Anderen doen mee via de uitnodigingslink of met "Ik heb een code"; kleine
+letters werken ook.
 
 ## Projectstructuur
 
@@ -95,8 +96,8 @@ naar de server op 3100. Wijzigingen in Svelte-componenten zie je meteen.
 
 ### Testen met twee spelers
 
-Open <http://localhost:5180> in een gewoon tabblad én in een incognito-venster,
-vul dezelfde spelcode in (`TEST`), en start vanuit de wachtkamer. Met 2 spelers
+Open <http://localhost:5180> in een gewoon tabblad en begin een nieuw spel. Doe in
+een incognito-venster mee met de spelcode en start vanuit de wachtkamer. Met 2 spelers
 is een potje kort (teken → raad → onthulling); met 4+ krijg je de lange
 afdwalingen.
 
@@ -164,6 +165,11 @@ Er zijn twee woordenlijsten, te kiezen in de wachtkamer. De keuze is **gedeeld**
 iedereen in de lobby ziet dezelfde instelling, de leider kiest, en hij blijft
 tussen potjes door onthouden.
 
+- `data/eenvoudig.json` — gewone, goed tekenbare woorden.
+- `data/geavanceerd.json` — samenstellingen en abstracte woorden. Lastiger te
+  tekenen, dus meer kans dat de boodschap onderweg hilarisch ontspoort (juist de
+  lol van het spel).
+
 ## De leider
 
 De eerste speler in een room is de leider (het kroontje): die start het potje en
@@ -171,11 +177,6 @@ kiest de moeilijkheid. De leider kan de leiding doorgeven in de wachtkamer. Valt
 de leider langer dan 15 seconden weg of verlaat die de room, dan neemt de langst
 aanwezige speler het over. Start de leider een minuut lang niet terwijl de rest
 klaarzit, dan krijgen de anderen een knop om de leiding over te nemen.
-
-- `data/eenvoudig.json` — gewone, goed tekenbare woorden.
-- `data/geavanceerd.json` — samenstellingen en abstracte woorden. Lastiger te
-  tekenen, dus meer kans dat de boodschap onderweg hilarisch ontspoort (juist de
-  lol van het spel).
 
 ## Woorden toevoegen
 
