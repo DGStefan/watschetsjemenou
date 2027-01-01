@@ -1,12 +1,11 @@
 KRABBELKETEN - CHANGELOG
 
-Wat er per versie is veranderd, nieuwste bovenaan. Vóór 0.3.0 bleef het
-versienummer op 0.2.0 staan; die wijzigingen staan daarom per datum (de dag van
-de commit, niet per se de dag dat het live ging).
+Wat er per versie is veranderd, nieuwste bovenaan. Elke nieuwe versie krijgt
+hier een eigen blok. De datum is de dag waarop de versie is afgerond.
 
 
-Versie 0.3.0 - 1 januari 2027
------------------------------
+Versie 0.3.0 - 1 jan 2027
+-------------------------
 Nieuw
 - Tik onderaan op het versienummer om te zien wat er nieuw is.
 - Redo: haal terug wat je met undo ongedaan maakte (ook met Ctrl/Cmd+Shift+Z).
@@ -31,14 +30,20 @@ Opgelost
   Was je al klaar, dan krijg je je eigen tekening of antwoord terug.
 
 
-26 december 2026
-----------------
+Versie 0.2.0 - 26 dec 2026
+--------------------------
 Nieuw
 - Tekenen met drie lijndiktes, een gum en een undo-knop (ook met Ctrl/Cmd+Z).
 - Een enkele tik zet meteen een stip.
 - Al klaar? Zolang de ronde loopt kun je verder tekenen of je antwoord
   aanpassen.
 - Het spel is te installeren als app op telefoon, tablet en computer.
+- Kies een avatar; er zijn er twaalf.
+- Bij de eerste tekenronde zie je de categorie van je woord als hint.
+- Nieuwe woordcategorie: personages.
+- Na een refresh keer je automatisch terug in je potje.
+- Je kunt een room verlaten met een knop in de wachtkamer.
+- Het versienummer staat onderaan in de app.
 
 Gewijzigd
 - De doorgeefvolgorde wordt elk potje opnieuw geschud.
@@ -46,32 +51,12 @@ Gewijzigd
   dan telt dat ook als goed. De tekenaar krijgt dan alleen punten als ook zijn
   eigen woord geraden is.
 - Woorden op -y en -ie tellen als gelijk (lolly/lollie, mummy/mummie).
-
-Opgelost
-- Niets invullen levert nooit meer punten op.
-
-
-3 juli 2026
------------
-Gewijzigd
-- De boekjes op het onthullingsscherm hebben elk een eigen pasteltint.
-
-
-2 juli 2026
------------
-Nieuw
-- Na een refresh keer je automatisch terug in je potje.
-- Je kunt een room verlaten met een knop in de wachtkamer.
-- Bij de eerste tekenronde zie je de categorie van je woord als hint.
-- Nieuwe woordcategorie: personages.
-- Het versienummer staat onderaan in de app.
-
-Gewijzigd
 - Woorden komen binnen een lobby pas terug als de hele lijst geweest is.
-- Het startscherm en de wachtkamer zijn rustiger en overzichtelijker.
+- Het startscherm, de wachtkamer en de onthulling zijn rustiger vormgegeven.
 - Rooms sluiten na 30 minuten zonder activiteit, zodat spelcodes vrijkomen.
 
 Opgelost
+- Niets invullen levert nooit meer punten op.
 - Naar beneden vegen op een telefoon herlaadt het spel niet meer per ongeluk.
 
 Techniek
@@ -79,16 +64,7 @@ Techniek
   op meer talen.
 - Het project heeft een MIT-licentie.
 
-
-29 juni 2026
-------------
-Nieuw
-- Kies een avatar; er zijn er twaalf.
-
-
-25 juni 2026
-------------
-Eerste versie
+Eerste versie (juni 2026)
 - Doorgeef-tekenspel voor meerdere spelers: tekenen, raden, doorgeven en aan
   het eind de onthulling. Werkt met een even en een oneven aantal spelers.
 - Punten en een scorebord dat doortelt zolang de lobby bestaat.
@@ -97,4 +73,4 @@ Eerste versie
   lobby.
 - Na een potje ga je zelf terug naar de lobby, terwijl anderen nog rustig
   kunnen kijken.
-- Het spel heette eerst Wattekenjemenou en kreeg deze dag de naam Krabbelketen.
+- Het spel heette eerst Wattekenjemenou en kreeg al snel de naam Krabbelketen.
