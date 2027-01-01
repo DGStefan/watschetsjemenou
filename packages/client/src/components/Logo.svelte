@@ -2,6 +2,7 @@
   import { FULL_NAME, MASCOT, NAME } from "../brand";
 
   export let big = false;
+  export let mascot = true;
 
   // Elke letter een tikje scheef; het patroon past op elk woord.
   const TILT = [-4, 3, -2, 4, -3, 2];
@@ -11,7 +12,7 @@
 </script>
 
 <h1 class:big aria-label={FULL_NAME}>
-  <img src={MASCOT} alt="" />
+  {#if mascot}<img src={MASCOT} alt="" />{/if}
   <span aria-hidden="true">{#each NAME[0] as letter, i}<i style={wobble(i)}>{letter}</i>{/each}</span>
   <span class="paper" aria-hidden="true">{#each NAME[1] as letter, i}<i style={wobble(i + 3)}>{letter}</i>{/each}</span>
 </h1>

@@ -14,6 +14,7 @@ Nieuw
 - Eén speler is de leider en start het spel.
 - Nodig anderen uit met een link, met een plaatje erbij.
 - Een nieuw beginscherm en een nieuw logo: Krabbel.
+- Een nieuwe wachtkamer, waarin je iedereen bij elkaar ziet.
 - Nieuwe avatars: dieren en mensen.
 - Je krijgt een melding als een spelcode niet bestaat.
 

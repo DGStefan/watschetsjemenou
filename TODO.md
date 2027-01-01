@@ -12,6 +12,7 @@ hier weg en komt in `changelog.txt`.
 
 - [ ] Prijsuitreiking met de emoticons: mooiste, lelijkste en grootste raadsel
 - [ ] Tekentijd instellen door de leider: kort, normaal of lang
+- [ ] Samen krabbelen in de wachtkamer, op één gedeeld vel
 - [ ] Trillen als er een nieuwe ronde begint (alleen Android)
 
 ## Klein

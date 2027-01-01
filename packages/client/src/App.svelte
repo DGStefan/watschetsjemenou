@@ -21,7 +21,8 @@
   $: if ($game.screen !== "reveal") document.body.classList.remove("reading");
 </script>
 
-<Logo big={$game.screen === "lobby"} />
+<!-- In de wachtkamer staat Krabbel zelf tussen de spelers. -->
+<Logo big={$game.screen === "lobby"} mascot={$game.screen !== "waiting"} />
 
 {#if $game.screen === "lobby"}
   <Lobby />
