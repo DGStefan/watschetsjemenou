@@ -18,11 +18,11 @@
     { label: "Roze", value: "#ff7ab8" },
   ];
 
-  // Diktes in canvas-pixels; de gum is iets dikker dan de pen. `dot` is de grootte van het bolletje op de knop.
+  // Diktes in canvas-pixels; de gum is ruim twee keer zo dik als de pen. `dot` is de grootte van het bolletje op de knop.
   const SIZES = [
-    { label: "Dun", width: 4, eraser: 8, dot: 5 },
-    { label: "Normaal", width: 10, eraser: 16, dot: 11 },
-    { label: "Dik", width: 24, eraser: 36, dot: 20 },
+    { label: "Dun", width: 8, eraser: 20, dot: 6 },
+    { label: "Normaal", width: 18, eraser: 44, dot: 12 },
+    { label: "Dik", width: 44, eraser: 90, dot: 24 },
   ];
 
   // Zoveel stappen kun je terug (elke stap is ~2,5 MB beeldgeheugen).
@@ -43,6 +43,7 @@
   let erasing = false;
   let drawing = false;
   let last: { x: number; y: number } | null = null;
+  let ring: { x: number; y: number; size: number } | null = null; // waar de gum nu is
   let history: ImageData[] = []; // het beeld van vóór elke streek of wisactie
   let undone: ImageData[] = []; // wat je met redo kunt terughalen
 
@@ -122,8 +123,25 @@
     };
   }
 
+  /** Laat de ring van de gum je vinger of muis volgen, zolang die op het vel is. */
+  function moveRing(e: MouseEvent | TouchEvent) {
+    const point = "touches" in e ? e.touches[0] : e;
+    const sheet = canvas.parentElement!.getBoundingClientRect();
+    const rect = canvas.getBoundingClientRect();
+    const { x, y } = pos(e);
+    const inside = x >= 0 && y >= 0 && x <= canvas.width && y <= canvas.height;
+    ring = inside
+      ? {
+          x: point.clientX - sheet.left,
+          y: point.clientY - sheet.top,
+          size: (size.eraser * rect.width) / canvas.width,
+        }
+      : null;
+  }
+
   function start(e: MouseEvent | TouchEvent) {
     if (locked) return;
+    moveRing(e);
     remember();
     drawing = true;
     last = pos(e);
@@ -156,10 +174,18 @@
   }
 
   function move(e: MouseEvent | TouchEvent) {
-    if (locked || !drawing || !last) return;
+    if (locked) return;
+    moveRing(e);
+    if (!drawing || !last) return;
     const p = pos(e);
     stroke(last, p);
     last = p;
+  }
+
+  // Je vinger of muis is van het vel af.
+  function leave() {
+    ring = null;
+    end();
   }
 
   function end() {
@@ -181,12 +207,18 @@
     on:mousedown={start}
     on:mousemove={move}
     on:mouseup={end}
-    on:mouseleave={end}
+    on:mouseleave={leave}
     on:touchstart|preventDefault={start}
     on:touchmove|preventDefault={move}
-    on:touchend={end}
-    on:touchcancel={end}
+    on:touchend={leave}
+    on:touchcancel={leave}
   ></canvas>
+  {#if ring && erasing && !locked}
+    <div
+      class="ring"
+      style="left: {ring.x}px; top: {ring.y}px; width: {ring.size}px; height: {ring.size}px"
+    ></div>
+  {/if}
 </div>
 
 <fieldset class="palette" disabled={locked} aria-label="Kleur">
@@ -263,6 +295,15 @@
     margin-inline: auto;
   }
   .locked { cursor: default; }
+  .sheet { position: relative; }
+  .ring {
+    position: absolute;
+    background: rgba(255, 255, 255, 0.45);
+    border: 2px solid var(--ink);
+    border-radius: 50%;
+    transform: translate(-50%, -50%);
+    pointer-events: none;
+  }
 
   /* De knoppen sluiten op elkaar aan, zodat je niet tussen twee kleuren tikt. */
   .palette {
