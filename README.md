@@ -208,6 +208,11 @@ de laatste ronde erbij (in het groen, bijv. `16 pt +8`).
   plek leeg en worden ontbrekende inzendingen automatisch opgevuld).
 - Een "leukste afdwaling"-stemming op het onthullingsscherm.
 
+## Changelog
+
+Wat er per datum is veranderd staat in [`changelog.txt`](./changelog.txt). Zet
+nieuwe wijzigingen bovenaan, in gewone taal voor de spelers.
+
 ## Licentie
 
 MIT — zie [`LICENSE`](./LICENSE). Vrij te gebruiken, aan te passen en te forken.
