@@ -4,7 +4,6 @@
   import { actions } from "../connection";
   import { loadProfile } from "../identity";
   import { takeInvite } from "../invite";
-  import { randomRoomCode } from "../roomCode";
   import { AVATARS, avatarUrl, randomAvatar } from "../avatars";
   import AvatarPicker from "./AvatarPicker.svelte";
   import HomeHero from "./HomeHero.svelte";
@@ -24,10 +23,14 @@
   let codeInput: HTMLInputElement;
   let missing: "name" | "code" | null = null;
 
-  function play(room: string) {
-    missing = !name.trim() ? "name" : !room.trim() ? "code" : null;
+  $: entered = code.trim();
+  $: unknown = withCode && entered !== "" && $game.unknownRoom === entered;
+
+  /** Alles ingevuld? Zo niet, wijs dan aan wat er nog mist. */
+  function ready(): boolean {
+    missing = !name.trim() ? "name" : withCode && !invite && !entered ? "code" : null;
     if (missing) (missing === "name" ? nameInput : codeInput).focus();
-    else actions.join(name.trim(), room, avatar);
+    return missing === null;
   }
 
   async function askCode() {
@@ -38,9 +41,17 @@
 
   // Enter in een veld doet hetzelfde als de grote knop.
   function submit() {
-    if (invite) play(invite);
-    else if (withCode) play(code);
-    else play(randomRoomCode());
+    if (!ready()) return;
+    // Een uitnodiging werkt ook als iedereen net even weg is; een zelf ingetypte
+    // code controleren we, want die kan een tikfout zijn.
+    if (invite) actions.join(name.trim(), avatar, invite);
+    else if (withCode) actions.join(name.trim(), avatar, entered, true);
+    else actions.create(name.trim(), avatar);
+  }
+
+  /** De code bestaat nog niet en dat is de bedoeling: begin er een spel mee. */
+  function startWithCode() {
+    if (ready()) actions.join(name.trim(), avatar, entered);
   }
 </script>
 
@@ -102,7 +113,15 @@
       aria-invalid={missing === "code"}
     />
     {#if missing === "code"}<p class="missing" role="alert">Vul de spelcode in.</p>{/if}
+    {#if unknown}
+      <p class="missing" role="alert">Er is geen spel met de code {entered}. Klopt de code?</p>
+    {/if}
     <button class="cta main">Meedoen</button>
+    {#if unknown}
+      <button type="button" class="main other" on:click={startWithCode}>
+        Nieuw spel met {entered}
+      </button>
+    {/if}
     <button type="button" class="link" on:click={() => (withCode = false)}>Terug</button>
   {:else}
     <button class="cta main">Nieuw spel</button>

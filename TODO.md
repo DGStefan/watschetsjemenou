@@ -19,7 +19,6 @@ hier weg en komt in `changelog.txt`.
 ## Klein
 
 - [ ] Inzoomen toestaan buiten het tekenen
-- [ ] Waarschuwen bij een spelcode die niet bestaat; nu begin je dan een nieuwe room
 
 ## Later
 

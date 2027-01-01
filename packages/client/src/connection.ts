@@ -29,6 +29,19 @@ if (invitedRoom && lastJoin?.room.trim().toUpperCase() !== invitedRoom) {
 // eerder stuurt gaat verloren.
 let joined = false;
 
+// Waarmee je nu probeert mee te doen; telt pas als de server je toelaat.
+let pending: Omit<LastSession, "room"> | null = null;
+
+function requestJoin(
+  name: string,
+  avatar: string,
+  how: { room: string; mustExist?: boolean } | { room: ""; create: true },
+): void {
+  pending = { name, avatar };
+  game.update((s) => ({ ...s, info: "", unknownRoom: undefined }));
+  socket.emit("join", { name, avatar, clientId: clientId(), ...how });
+}
+
 // Het laatste antwoord in de huidige fase (null = ingetrokken). Na een
 // herverbinding sturen we dit opnieuw, want het kan onderweg verloren zijn.
 let phaseKey = "";
@@ -74,6 +87,13 @@ socket.on("connect", () => {
 socket.on("joined", ({ room, nr }) => {
   joined = true;
   markSeen();
+  if (pending) {
+    // Bewaar de sessie, zodat een refresh automatisch terugkeert in dit potje.
+    lastJoin = { ...pending, room };
+    saveSession(lastJoin);
+    saveProfile(pending.name, pending.avatar);
+    pending = null;
+  }
   game.update((s) => ({
     ...s,
     room,
@@ -113,13 +133,17 @@ socket.on("reveal", (reveal) =>
   game.update((s) => ({ ...s, screen: "reveal", reveal })),
 );
 socket.on("page", ({ page }) => setPage(page));
-socket.on("closed", ({ reason }) =>
+socket.on("closed", ({ reason, room }) => {
+  if (reason === "unknown") {
+    game.update((s) => ({ ...s, unknownRoom: room }));
+    return;
+  }
   toStart(
     reason === "idle"
       ? "De room is gesloten omdat het lang stil was. Begin gerust opnieuw!"
       : "Je vorige spel is afgelopen. Begin gerust opnieuw!",
-  ),
-);
+  );
+});
 socket.on("info", (info) =>
   game.update((s) => ({
     ...s,
@@ -140,13 +164,11 @@ function toStart(info = ""): void {
 
 /** De acties die de client naar de server stuurt. */
 export const actions = {
-  join: (name: string, room: string, avatar: string) => {
-    lastJoin = { name, room, avatar };
-    // Bewaar de sessie zodat een refresh automatisch terugkeert in dit potje.
-    saveSession(lastJoin);
-    saveProfile(name, avatar);
-    socket.emit("join", { ...lastJoin, clientId: clientId() });
-  },
+  /** Nieuw spel; de server kiest een code die nog vrij is. */
+  create: (name: string, avatar: string) => requestJoin(name, avatar, { room: "", create: true }),
+  /** Meedoen met een code; met `mustExist` alleen als die room er al is. */
+  join: (name: string, avatar: string, room: string, mustExist = false) =>
+    requestJoin(name, avatar, { room, mustExist }),
   setDifficulty: (difficulty: Difficulty) =>
     socket.emit("setDifficulty", { difficulty }),
   start: () => socket.emit("start"),

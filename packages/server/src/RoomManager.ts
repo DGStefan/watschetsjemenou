@@ -1,8 +1,16 @@
 import { Room } from "./Room";
+import { randomRoomCode } from "./roomCode";
 
 /** Houdt alle rooms bij, op spelcode. */
 export class RoomManager {
   private readonly rooms = new Map<string, Room>();
+
+  /** Een nieuwe room met een code die nog niet in gebruik is. */
+  create(nextCode: () => string = randomRoomCode): Room {
+    let code = nextCode();
+    while (this.rooms.has(code)) code = nextCode();
+    return this.getOrCreate(code);
+  }
 
   getOrCreate(code: string): Room {
     let room = this.rooms.get(code);

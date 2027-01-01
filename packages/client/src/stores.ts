@@ -18,6 +18,7 @@ export interface GameState {
   screen: Screen;
   room: string;
   info: string;
+  unknownRoom?: string; // ingetypte spelcode die niet bestaat
   me?: number; // wie jij bent in `waiting` (nr)
   waiting?: Lobby;
   phase?: ActivePhase;

@@ -81,14 +81,22 @@ export class SocketServer {
   }
 
   private onConnection(socket: GameSocket): void {
-    socket.on("join", ({ name, room, avatar, clientId, reading, resume }) => {
+    socket.on("join", ({ name, room, avatar, clientId, reading, resume, create, mustExist }) => {
       const cleanName = (name || "Naamloos").trim().slice(0, 20) || "Naamloos";
-      const code = (room || "TEST").trim().toUpperCase().slice(0, 8) || "TEST";
+      const code = create
+        ? this.rooms.create().code
+        : (room || "TEST").trim().toUpperCase().slice(0, 8) || "TEST";
       // Avatar-id opschonen: alleen letters/cijfers, kort. Leeg -> "a01".
       const cleanAvatar = (avatar || "").replace(/[^a-z0-9]/gi, "").slice(0, 8) || "a01";
       // Client-id opschonen. Ontbreekt die, dan val terug op de socket-id: dan
       // gedraagt de speler zich als voorheen (geen reconnect over een refresh heen).
       const id = (clientId || "").replace(/[^a-z0-9-]/gi, "").slice(0, 64) || socket.id;
+
+      // Zelf een code ingetypt: een tikfout mag geen nieuwe, lege room opleveren.
+      if (mustExist === true && !this.rooms.get(code)) {
+        socket.emit("closed", { reason: "unknown", room: code });
+        return;
+      }
 
       // Na lange tijd terug: alleen als er in de room nog gespeeld wordt. Anders
       // begin je opnieuw, in plaats van in een room die al af is.
@@ -267,9 +275,10 @@ export class SocketServer {
   /** Kijk na de bedenktijd of weggevallen spelers terug zijn. */
   private dropGone(room: Room): void {
     if (this.rooms.get(room.code) !== room) return; // intussen opgeruimd
+    // Ook als er niemand meer is blijft de room nog even bestaan: wie de code deelt
+    // in een andere app, verliest daar de verbinding. De opruimer doet de rest.
     room.dropGone();
-    if (room.isEmpty) this.rooms.delete(room.code);
-    else if (room.status === "waiting") {
+    if (room.status === "waiting") {
       this.io.to(room.code).emit("waiting", room.waitingPayload());
     }
   }

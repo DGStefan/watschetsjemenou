@@ -257,3 +257,16 @@ test("een room is stil als er een tijd niets gebeurt", () => {
   assert.ok(!room.isQuiet(1000 + config.emptyRoomMs));
   assert.ok(room.isQuiet(1001 + config.emptyRoomMs));
 });
+
+test("een lege wachtkamer blijft nog even bestaan, bijv. terwijl je de code deelt", () => {
+  const { room } = lobby("a");
+  room.touch(0);
+  room.playerGone("a", 1000);
+  room.dropGone(1000 + GRACE);
+  assert.ok(room.isEmpty);
+  assert.ok(!room.isExpired(999 + config.emptyRoomMs));
+  assert.ok(room.isExpired(1000 + config.emptyRoomMs));
+  room.addPlayer("b", "sock-b", "b", "a01", false, 50_000);
+  assert.ok(room.isLeader("b"));
+  assert.ok(!room.isExpired(1000 + config.emptyRoomMs));
+});

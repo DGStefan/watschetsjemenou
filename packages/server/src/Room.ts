@@ -44,6 +44,7 @@ export class Room {
   private page = 0;
   private readonly lastReactionAt = new Map<string, number>();
   private lastPage = 0; // het scorebord; 0 = er valt niets te bladeren
+  private emptySince: number | null = null; // sinds wanneer er niemand verbonden is
   // Tijdstip (epoch ms) van de laatste betekenisvolle actie; de opruimer sluit
   // rooms die te lang stil zijn.
   lastActivity = Date.now();
@@ -67,7 +68,7 @@ export class Room {
   isExpired(now: number): boolean {
     return (
       now - this.lastActivity > config.roomTimeoutMs ||
-      this.players.every((p) => p.isGoneFor(config.emptyRoomMs, now))
+      (this.emptySince !== null && now - this.emptySince >= config.emptyRoomMs)
     );
   }
 
@@ -183,6 +184,9 @@ export class Room {
    * overnemen loopt zodra iedereen behalve de leider klaar is om te spelen.
    */
   private settle(now: number): void {
+    const empty = this.players.every((p) => p.isGone);
+    this.emptySince = empty ? (this.emptySince ?? now) : null;
+
     const { leader } = this;
     const lost =
       !leader || !this.players.includes(leader) || leader.isGoneFor(config.lobbyGraceMs, now);
