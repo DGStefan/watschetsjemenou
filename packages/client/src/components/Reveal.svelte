@@ -13,7 +13,7 @@
   // je net voor en had je de nieuwe bladzijde nog niet gezien.
   const SETTLE_MS = 400;
   // Even naar de tekening kijken; daarna verschijnt de gok vanzelf.
-  const GUESS_AFTER_MS = 3000;
+  const GUESS_AFTER_MS = 1500;
   // De server laat één reactie per 3 seconden door (zie Room.ts). Iets langer
   // wachten, zodat een tik door wisselende vertraging nooit stilletjes wegvalt.
   const REACTION_PAUSE_MS = 3200;
