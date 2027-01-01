@@ -28,7 +28,8 @@ if (invitedRoom && lastJoin?.room.trim().toUpperCase() !== invitedRoom) {
 // eerder stuurt gaat verloren.
 let joined = false;
 
-// Waarmee je nu probeert mee te doen; telt pas als de server je toelaat.
+// Waarmee je nu probeert mee te doen; telt pas als de server je toelaat. Zolang
+// het antwoord er niet is, telt een volgende tik niet: anders begin je twee spellen.
 let pending: Omit<LastSession, "room"> | null = null;
 
 function requestJoin(
@@ -36,6 +37,7 @@ function requestJoin(
   avatar: string,
   how: { room: string; mustExist?: boolean } | { room: ""; create: true },
 ): void {
+  if (pending) return;
   pending = { name, avatar };
   game.update((s) => ({ ...s, info: "", unknownRoom: undefined }));
   socket.emit("join", { name, avatar, clientId: clientId(), ...how });
@@ -73,6 +75,7 @@ setInterval(() => {
 
 socket.on("disconnect", () => {
   joined = false;
+  pending = null;
 });
 
 socket.on("connect", () => {
@@ -132,6 +135,7 @@ socket.on("reveal", (reveal) =>
 );
 socket.on("page", ({ page }) => setPage(page));
 socket.on("closed", ({ reason, room }) => {
+  pending = null;
   if (reason === "unknown") {
     game.update((s) => ({ ...s, unknownRoom: room }));
     return;
@@ -142,15 +146,16 @@ socket.on("closed", ({ reason, room }) => {
       : "Je vorige spel is afgelopen. Begin gerust opnieuw!",
   );
 });
-socket.on("info", (info) =>
+socket.on("info", (info) => {
+  pending = null;
   game.update((s) => ({
     ...s,
     info,
     // Niet (meer) toegelaten tot de room: terug naar het beginscherm, waar de
     // melding staat, in plaats van achterblijven op een oud scherm.
     screen: joined ? s.screen : "lobby",
-  })),
-);
+  }));
+});
 
 /** Terug naar een schoon beginscherm; een refresh keert dan niet meer terug. */
 function toStart(info = ""): void {
