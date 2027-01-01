@@ -157,8 +157,16 @@ server valt er niets te spelen, en zo heeft iedereen altijd de nieuwste versie.
 ## Moeilijkheidsgraden
 
 Er zijn twee woordenlijsten, te kiezen in de wachtkamer. De keuze is **gedeeld**:
-iedereen in de lobby ziet dezelfde instelling, iedereen mag 'm wisselen, en hij
-blijft tussen potjes door onthouden.
+iedereen in de lobby ziet dezelfde instelling, de leider kiest, en hij blijft
+tussen potjes door onthouden.
+
+## De leider
+
+De eerste speler in een room is de leider (het kroontje): die start het potje en
+kiest de moeilijkheid. De leider kan de leiding doorgeven in de wachtkamer. Valt
+de leider langer dan 15 seconden weg of verlaat die de room, dan neemt de langst
+aanwezige speler het over. Start de leider een minuut lang niet terwijl de rest
+klaarzit, dan krijgen de anderen een knop om de leiding over te nemen.
 
 - `data/eenvoudig.json` — gewone, goed tekenbare woorden.
 - `data/geavanceerd.json` — samenstellingen en abstracte woorden. Lastiger te

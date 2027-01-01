@@ -8,6 +8,7 @@ Volgende versie
 ---------------
 Nieuw
 - Deel een boekje als plaatje.
+- Eén speler is de leider en start het spel.
 
 Gewijzigd
 - Iedereen tekent met dezelfde kleuren.

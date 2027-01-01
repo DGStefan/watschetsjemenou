@@ -4,6 +4,7 @@
 import type {
   JoinPayload,
   JoinedPayload,
+  MakeLeaderPayload,
   WaitingPayload,
   PhasePayload,
   ReactPayload,
@@ -35,9 +36,13 @@ export interface ServerToClientEvents {
 /** Events die de client naar de server stuurt. */
 export interface ClientToServerEvents {
   join: (payload: JoinPayload) => void;
-  // Kies de (gedeelde) moeilijkheid voor de hele lobby.
+  // Kies de (gedeelde) moeilijkheid voor de hele lobby; alleen de leider.
   setDifficulty: (payload: StartPayload) => void;
-  start: () => void;
+  start: () => void; // alleen de leider
+  // Geef de leiding door; alleen de leider.
+  makeLeader: (payload: MakeLeaderPayload) => void;
+  // Neem de leiding over als de leider te lang niets doet.
+  takeLead: () => void;
   submit: (payload: SubmitPayload) => void;
   // Trek je inzending in zolang de fase nog loopt (toch verder tekenen/raden).
   unsubmit: () => void;

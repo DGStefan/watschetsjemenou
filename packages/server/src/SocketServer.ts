@@ -75,7 +75,7 @@ export class SocketServer {
   }
 
   private onConnection(socket: GameSocket): void {
-    socket.on("join", ({ name, room, avatar, clientId }) => {
+    socket.on("join", ({ name, room, avatar, clientId, reading }) => {
       const cleanName = (name || "Naamloos").trim().slice(0, 20) || "Naamloos";
       const code = (room || "TEST").trim().toUpperCase().slice(0, 8) || "TEST";
       // Avatar-id opschonen: alleen letters/cijfers, kort. Leeg -> "a01".
@@ -90,13 +90,11 @@ export class SocketServer {
       if (existing) {
         // Reconnect: dezelfde speler op een nieuwe verbinding. Toegestaan, óók
         // terwijl er gespeeld wordt.
-        existing.reconnect(socket.id);
-        existing.name = cleanName;
-        existing.avatar = cleanAvatar;
+        r.reconnect(id, socket.id, cleanName, cleanAvatar, reading === true);
         socket.join(code);
         socket.data.room = code;
         r.touch(Date.now());
-        socket.emit("joined", { room: code, name: cleanName });
+        socket.emit("joined", { room: code, name: cleanName, nr: existing.nr });
         this.sendCurrentState(socket, r);
         return;
       }
@@ -112,10 +110,10 @@ export class SocketServer {
 
       socket.join(code);
       socket.data.room = code;
-      r.addPlayer(id, socket.id, cleanName, cleanAvatar);
+      const player = r.addPlayer(id, socket.id, cleanName, cleanAvatar, reading === true);
       r.touch(Date.now());
 
-      socket.emit("joined", { room: code, name: cleanName });
+      socket.emit("joined", { room: code, name: cleanName, nr: player.nr });
       this.io.to(code).emit("waiting", r.waitingPayload());
     });
 
@@ -123,7 +121,8 @@ export class SocketServer {
       const code = socket.data.room;
       if (!code) return;
       const r = this.rooms.get(code);
-      if (!r) return;
+      const player = r?.getPlayerBySocket(socket.id);
+      if (!r || !player || !r.isLeader(player.id)) return;
       // Veiligheidsklep: val terug op "eenvoudig" bij een onbekende waarde.
       const safe = difficulty === "geavanceerd" ? "geavanceerd" : "eenvoudig";
       r.setDifficulty(safe);
@@ -136,9 +135,18 @@ export class SocketServer {
       const code = socket.data.room;
       if (!code) return;
       const r = this.rooms.get(code);
-      if (!r) return;
+      const player = r?.getPlayerBySocket(socket.id);
+      if (!r || !player || !r.isLeader(player.id)) return;
       r.touch(Date.now());
       r.startGame(this.emitterFor(code));
+    });
+
+    socket.on("makeLeader", ({ nr }) => {
+      this.changeLeader(socket, (room, id) => room.makeLeader(id, nr));
+    });
+
+    socket.on("takeLead", () => {
+      this.changeLeader(socket, (room, id) => room.takeLead(id));
     });
 
     socket.on("submit", ({ value }) => {
@@ -192,7 +200,8 @@ export class SocketServer {
       const r = this.rooms.get(code);
       if (!r || r.status === "playing") return;
       r.touch(Date.now());
-      r.resetToWaiting();
+      const player = r.getPlayerBySocket(socket.id);
+      if (player) r.backToLobby(player.id);
       this.io.to(code).emit("waiting", r.waitingPayload());
     });
 
@@ -229,16 +238,32 @@ export class SocketServer {
 
       // Bewust géén touch: wegvallen is geen activiteit die de room open moet
       // houden. Een verlaten room verstrijkt vanzelf via de opruimer.
-      if (r.status === "waiting") {
-        const player = r.getPlayerBySocket(socket.id);
-        if (player) r.removePlayer(player.id);
-        if (r.isEmpty) this.rooms.delete(code);
-        else this.io.to(code).emit("waiting", r.waitingPayload());
-      } else {
-        // Tijdens een potje houden we de plek vrij zodat de ketens kloppen (en de
-        // speler kan terugkomen); ontbrekende inzendingen worden automatisch opgevuld.
-        r.getPlayerBySocket(socket.id)?.markGone();
-      }
+      // De plek blijft nog vrij: in de wachtkamer even (voor een refresh), tijdens
+      // een potje tot het einde, zodat de ketens kloppen; ontbrekende inzendingen
+      // worden automatisch opgevuld.
+      const player = r.getPlayerBySocket(socket.id);
+      if (!player) return;
+      r.playerGone(player.id);
+      if (r.status === "waiting") this.io.to(code).emit("waiting", r.waitingPayload());
+      setTimeout(() => this.dropGone(r), config.lobbyGraceMs + 50);
     });
+  }
+
+  /** Kijk na de bedenktijd of weggevallen spelers terug zijn. */
+  private dropGone(room: Room): void {
+    if (this.rooms.get(room.code) !== room) return; // intussen opgeruimd
+    room.dropGone();
+    if (room.isEmpty) this.rooms.delete(room.code);
+    else if (room.status === "waiting") {
+      this.io.to(room.code).emit("waiting", room.waitingPayload());
+    }
+  }
+
+  private changeLeader(socket: GameSocket, change: (room: Room, id: string) => boolean): void {
+    const room = socket.data.room && this.rooms.get(socket.data.room);
+    const player = room && room.getPlayerBySocket(socket.id);
+    if (!room || !player || !change(room, player.id)) return;
+    room.touch(Date.now());
+    if (room.status === "waiting") this.io.to(room.code).emit("waiting", room.waitingPayload());
   }
 }

@@ -45,12 +45,27 @@ export interface PlayerScore {
   points: number;
 }
 
+export interface MakeLeaderPayload {
+  nr: number;
+}
+
+/** Een speler in de wachtkamer. */
+export interface LobbyPlayer extends PlayerScore {
+  // Volgnummer in deze room. Nooit de clientId: daarmee kun je iemands plek innemen.
+  nr: number;
+  away: boolean; // verbinding weg; komt misschien zo terug
+  reading: boolean; // bladert nog door de boekjes van het vorige potje
+}
+
 export interface WaitingPayload {
   players: string[];
   minPlayers: number;
   canStart: boolean;
   difficulty: Difficulty; // de gedeelde keuze voor de hele lobby
-  scores: PlayerScore[]; // lopend toernooi-totaal, hoog naar laag
+  scores: LobbyPlayer[]; // lopend toernooi-totaal, hoog naar laag
+  leader: number | null; // `nr` van wie het spel start en instelt
+  // Zo lang nog tot een ander de leiding mag overnemen; null = nu niet aan de orde.
+  takeoverInMs: number | null;
 }
 
 export interface PassingPayload {
@@ -134,6 +149,7 @@ export interface ReactionPayload extends ReactPayload {
 export interface JoinedPayload {
   room: string;
   name: string;
+  nr: number; // wie jij bent in WaitingPayload
 }
 
 export interface JoinPayload {
@@ -143,6 +159,7 @@ export interface JoinPayload {
   // Stabiele, zelf-gegenereerde client-identiteit (uit localStorage). Overleeft
   // een refresh en laat de server een terugkerende speler herkennen.
   clientId: string;
+  reading?: boolean; // herverbonden terwijl je nog in de boekjes bladerde
 }
 
 export interface SubmitPayload {

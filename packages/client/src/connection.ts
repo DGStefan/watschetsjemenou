@@ -1,4 +1,5 @@
 import type { Difficulty, PhasePayload, Reaction } from "@krabbelketen/shared";
+import { get } from "svelte/store";
 import { socket } from "./socket";
 import { game } from "./stores";
 import {
@@ -48,16 +49,18 @@ socket.on("disconnect", () => {
 
 socket.on("connect", () => {
   if (lastJoin) {
-    socket.emit("join", { ...lastJoin, clientId: clientId() });
+    const reading = get(game).screen === "reveal";
+    socket.emit("join", { ...lastJoin, clientId: clientId(), reading });
   }
 });
 
 // Koppel de inkomende server-events aan de store.
-socket.on("joined", ({ room }) => {
+socket.on("joined", ({ room, nr }) => {
   joined = true;
   game.update((s) => ({
     ...s,
     room,
+    me: nr,
     // Bij een herverbinding blijft het huidige scherm staan, anders ben je kwijt
     // wat je aan het tekenen was. De server stuurt hierna de actuele stand.
     screen: s.screen === "lobby" ? "waiting" : s.screen,
@@ -67,7 +70,10 @@ socket.on("joined", ({ room }) => {
 socket.on("waiting", (waiting) =>
   game.update((s) => ({
     ...s,
-    waiting,
+    waiting: {
+      ...waiting,
+      takeoverAt: waiting.takeoverInMs === null ? null : Date.now() + waiting.takeoverInMs,
+    },
     // Blijf rustig op het onthullingsscherm tot je zélf naar de lobby gaat —
     // ook als iemand anders al terug is of de moeilijkheid wijzigt.
     screen: s.screen === "reveal" ? "reveal" : "waiting",
@@ -111,6 +117,8 @@ export const actions = {
   setDifficulty: (difficulty: Difficulty) =>
     socket.emit("setDifficulty", { difficulty }),
   start: () => socket.emit("start"),
+  makeLeader: (nr: number) => socket.emit("makeLeader", { nr }),
+  takeLead: () => socket.emit("takeLead"),
   submit: (value: string) => setAnswer(value),
   // Toch nog verder tekenen of raden: trek je inzending weer in.
   unsubmit: () => setAnswer(null),

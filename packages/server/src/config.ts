@@ -10,6 +10,11 @@ export const config = {
   passMs: 3500, // duur van het doorgeef-tussenscherm
   graceMs: 2000, // extra marge voordat de server een fase forceert
 
+  // Wie in de wachtkamer wegvalt (refresh, scherm op slot) houdt zo lang zijn plek.
+  lobbyGraceMs: Number(process.env.LOBBY_GRACE_MS) || 15 * 1000,
+  // Start de leider zo lang niet, dan mag een ander de leiding overnemen.
+  takeoverMs: Number(process.env.TAKEOVER_MS) || 60 * 1000,
+
   // Room-opruiming: sluit een room na deze tijd zonder activiteit, en hoe vaak
   // we daarop controleren.
   roomTimeoutMs: Number(process.env.ROOM_TIMEOUT_MS) || 30 * 60 * 1000,

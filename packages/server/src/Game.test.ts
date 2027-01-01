@@ -18,7 +18,7 @@ class CapturingEmitter implements GameEmitter {
 function makePlayers(n: number): Player[] {
   return Array.from(
     { length: n },
-    (_, i) => new Player(`id${i}`, `sock${i}`, `speler${i}`, "a01"),
+    (_, i) => new Player(`id${i}`, i, `sock${i}`, `speler${i}`, "a01"),
   );
 }
 

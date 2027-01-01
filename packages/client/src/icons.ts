@@ -18,6 +18,7 @@ export const icons = {
   timer: '<circle cx="12" cy="13.5" r="8"/><path d="M12 9v4.5l3 2M9.5 2h5M12 2v3.5"/>',
   done: `<circle cx="12" cy="12" r="9.5" fill="${MINT}"/><path d="m7.5 12.5 3 3 6-6.5"/>`,
   trophy: `<path d="M7 5H3.5v1.5A4 4 0 0 0 7.5 10.5M17 5h3.5v1.5a4 4 0 0 1-4 4M12 14.5v6M8 20.5h8"/><path d="M7 3h10v6.5a5 5 0 0 1-10 0z" fill="${YELLOW}"/>`,
+  crown: `<path d="m3 7.5 4.5 4L12 4.5l4.5 7 4.5-4-1.8 11.5H4.8z" fill="${YELLOW}"/>`,
   party: `<path d="M3 21 8 8.5 15.5 16z" fill="${YELLOW}"/><path d="M12.5 8c-.5-2 .5-4 2.5-5M16 11.5c2-1 3.5-1 5 .5"/><circle cx="19.5" cy="5.5" r="2.2" fill="${CORAL}" stroke="none"/>`,
   phone: '<rect x="6.5" y="2" width="11" height="20" rx="2.5" fill="#fff"/><path d="M11 18.5h2"/>',
   install: '<rect x="5.5" y="2" width="13" height="20" rx="2.5" fill="#fff"/><path d="M12 6.5V14M9 11.5l3 3 3-3M11 18.5h2"/>',

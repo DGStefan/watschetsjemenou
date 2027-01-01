@@ -1,4 +1,5 @@
 <script lang="ts">
+  import { onDestroy } from "svelte";
   import { game } from "../stores";
   import { actions } from "../connection";
   import { avatarUrl } from "../avatars";
@@ -12,6 +13,62 @@
   $: anyPoints = scores.some((s) => s.points > 0);
   // Voor het eerste potje zijn er nog geen plaatsen; dan is het gewoon een telling.
   $: ranks = anyPoints ? ranksOf(scores) : scores.map((_, i) => i + 1);
+
+  $: leader = scores.find((s) => s.nr === waiting?.leader);
+  $: leading = leader !== undefined && leader.nr === $game.me;
+  $: present = scores.filter((s) => !s.away);
+  $: readers = present.filter((s) => s.reading && s.nr !== $game.me).map((s) => s.name);
+
+  const list = (names: string[]) =>
+    names.length < 2 ? names.join("") : `${names.slice(0, -1).join(", ")} en ${names[names.length - 1]}`;
+
+  // Starten haalt iedereen bij de boekjes weg; vraag dat dus eerst na.
+  let confirming = false;
+  $: if (readers.length === 0) confirming = false;
+  function start() {
+    if (readers.length > 0 && !confirming) confirming = true;
+    else actions.start();
+  }
+
+  // De speler aan wie je de leiding wilt geven.
+  let chosen: number | null = null;
+  $: if (!leading || !present.some((s) => s.nr === chosen)) chosen = null;
+  function handOver(nr: number) {
+    actions.makeLeader(nr);
+    chosen = null;
+  }
+
+  // Meld het even als de leiding wisselt.
+  let news = "";
+  let newsTimer: ReturnType<typeof setTimeout> | undefined;
+  let previous: number | undefined;
+  $: announce(leader?.nr, leading, leader?.name);
+  function announce(nr: number | undefined, you: boolean, name: string | undefined) {
+    if (nr === previous) return;
+    if (previous !== undefined && nr !== undefined) {
+      news = you ? "Jij bent nu de leider" : `${name} is nu de leider`;
+      clearTimeout(newsTimer);
+      newsTimer = setTimeout(() => (news = ""), 5000);
+    }
+    previous = nr;
+  }
+
+  // Wacht iedereen te lang op de leider, dan mag je het overnemen.
+  let canTakeLead = false;
+  let takeTimer: ReturnType<typeof setTimeout> | undefined;
+  $: watchTakeover(leading ? null : (waiting?.takeoverAt ?? null));
+  function watchTakeover(at: number | null) {
+    clearTimeout(takeTimer);
+    canTakeLead = at !== null && at <= Date.now();
+    if (at !== null && !canTakeLead) {
+      takeTimer = setTimeout(() => (canTakeLead = true), at - Date.now());
+    }
+  }
+
+  onDestroy(() => {
+    clearTimeout(newsTimer);
+    clearTimeout(takeTimer);
+  });
 </script>
 
 <div class="card">
@@ -22,15 +79,51 @@
       <div class="score-row">
         <span class="rank">{#if anyPoints && ranks[i] === 1}<Icon name="trophy" />{:else}{ranks[i]}.{/if}</span>
         <img class="pavatar" src={avatarUrl(row.avatar)} alt="" />
-        <span class="pname">{row.name}</span>
+        <span class="pname">
+          {row.name}
+          {#if row.nr === leader?.nr}
+            <span class="crown" role="img" aria-label="Leider" title="Leider"><Icon name="crown" /></span>
+          {/if}
+          {#if row.away}
+            <span class="where">even weg</span>
+          {:else if row.reading}
+            <span class="where">bij de boekjes</span>
+          {/if}
+        </span>
+        {#if leading && row.nr !== $game.me && !row.away}
+          <button
+            class="give"
+            aria-label="Maak {row.name} leider"
+            title="Maak {row.name} leider"
+            aria-expanded={chosen === row.nr}
+            on:click={() => (chosen = chosen === row.nr ? null : row.nr)}
+          >
+            <Icon name="crown" />
+          </button>
+        {/if}
         <span class="pscore">{row.points}<span class="pt">pt</span></span>
       </div>
+      {#if chosen === row.nr}
+        <div class="confirm">
+          <span>{row.name} de leider maken?</span>
+          <button on:click={() => handOver(row.nr)}>Ja</button>
+          <button class="no" on:click={() => (chosen = null)}>Nee</button>
+        </div>
+      {/if}
     {/each}
   </div>
 
-  <p class="status" class:ready={waiting?.canStart}>
-    {#if waiting?.canStart}
-      {scores.length} spelers in de lobby — klaar om te starten!
+  <p class="status" class:ready={waiting?.canStart && readers.length === 0} aria-live="polite">
+    {#if leader?.away}
+      {leader.name} is even weg. Duurt dat te lang, dan krijgt iemand anders de leiding.
+    {:else if news}
+      <strong>{news}</strong>
+    {:else if waiting?.canStart && readers.length > 0}
+      {list(readers)} {readers.length === 1 ? "bladert" : "bladeren"} nog door de boekjes.
+    {:else if waiting?.canStart && leading}
+      {present.length} spelers in de lobby — klaar om te starten!
+    {:else if waiting?.canStart}
+      Wachten tot {leader?.name} start…
     {:else}
       Wachten op spelers… (minimaal {waiting?.minPlayers ?? 2})
     {/if}
@@ -38,18 +131,24 @@
 
   <div class="settings">
     <span class="settings-title">Instellingen</span>
-    <span class="settings-note">Geldt voor iedereen in de lobby.</span>
+    <span class="settings-note">
+      {leading ? "Geldt voor iedereen in de lobby." : `${leader?.name ?? "De leider"} kiest voor iedereen.`}
+    </span>
 
     <span class="field-label diff-label">Moeilijkheid</span>
     <div class="diff-toggle">
       <button
         class:active={difficulty === "eenvoudig"}
+        aria-pressed={difficulty === "eenvoudig"}
+        disabled={!leading}
         on:click={() => actions.setDifficulty("eenvoudig")}
       >
         Eenvoudig
       </button>
       <button
         class:active={difficulty === "geavanceerd"}
+        aria-pressed={difficulty === "geavanceerd"}
+        disabled={!leading}
         on:click={() => actions.setDifficulty("geavanceerd")}
       >
         Geavanceerd
@@ -66,9 +165,13 @@
   </div>
 
   <div class="actions">
-    <button class="cta" on:click={actions.start} disabled={!waiting?.canStart}>
-      Start het potje
-    </button>
+    {#if leading}
+      <button class="cta" on:click={start} disabled={!waiting?.canStart}>
+        {confirming ? "Toch starten" : "Start het potje"}
+      </button>
+    {:else if canTakeLead}
+      <button class="cta" on:click={actions.takeLead}>Leiding overnemen</button>
+    {/if}
     <button class="leave" on:click={actions.leave}>Verlaten</button>
   </div>
 </div>
@@ -112,6 +215,40 @@
     font-weight: 800;
     color: #1f2d4d;
   }
+  .crown { font-size: 1.05rem; }
+  .where {
+    display: block;
+    font-size: 0.8rem;
+    font-weight: 600;
+    color: var(--muted);
+  }
+  .give {
+    flex: none;
+    margin: 0;
+    padding: 8px;
+    font-size: 1rem;
+    line-height: 1;
+    color: var(--ink);
+    background: none;
+    border: none;
+    box-shadow: none;
+  }
+  /* Een lege kroon: deze speler kan de leider worden. */
+  .give :global(.icon) { opacity: 0.4; filter: grayscale(1); }
+  .give:hover :global(.icon),
+  .give[aria-expanded="true"] :global(.icon) { opacity: 1; filter: none; }
+  .confirm {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: flex-end;
+    gap: 8px;
+    padding: 0 4px 12px;
+    font-weight: 700;
+  }
+  .confirm span { overflow-wrap: anywhere; }
+  .confirm button { margin: 0; padding: 7px 16px; font-size: 0.95rem; box-shadow: none; }
+  .confirm .no { background: #fff; color: var(--ink); }
   .pscore {
     font-size: 1.5rem;
     font-weight: 800;
@@ -167,6 +304,13 @@
     background: #6c5ce7;
     color: #fff;
   }
+  /* Alleen de leider kiest; de anderen zien wel wat er gekozen is. */
+  .diff-toggle button:disabled {
+    border-color: #b9c4da;
+    color: #8a97b3;
+    box-shadow: none;
+  }
+  .diff-toggle button.active:disabled { background: #e3def9; color: #4b3fb0; border-color: #a79df0; }
   .diff-hint {
     font-size: 0.95rem;
     color: #51607d;

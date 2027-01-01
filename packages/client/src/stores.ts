@@ -11,11 +11,15 @@ export type Screen = "lobby" | "waiting" | "phase" | "passing" | "reveal";
 /** Een fase met de eindtijd omgerekend naar de klok van dit apparaat. */
 export type ActivePhase = PhasePayload & { endsAt: number };
 
+/** De wachtkamer, met het moment van overnemen op de klok van dit apparaat. */
+export type Lobby = WaitingPayload & { takeoverAt: number | null };
+
 export interface GameState {
   screen: Screen;
   room: string;
   info: string;
-  waiting?: WaitingPayload;
+  me?: number; // wie jij bent in `waiting` (nr)
+  waiting?: Lobby;
   phase?: ActivePhase;
   passing?: PassingPayload;
   reveal?: RevealPayload;
