@@ -210,8 +210,10 @@ de laatste ronde erbij (in het groen, bijv. `16 pt +8`).
 
 ## Changelog
 
-Wat er per datum is veranderd staat in [`changelog.txt`](./changelog.txt). Zet
-nieuwe wijzigingen bovenaan, in gewone taal voor de spelers.
+Wat er per versie is veranderd staat in [`changelog.txt`](./changelog.txt). Zet
+nieuwe wijzigingen bovenaan, in gewone taal voor de spelers: de app toont dit
+bestand als je onderaan op het versienummer tikt. Houd daarom de opmaak aan
+(versie en datum met streepjes eronder, tussenkopje, regels met `- `).
 
 ## Licentie
 

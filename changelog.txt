@@ -1,12 +1,15 @@
 KRABBELKETEN - CHANGELOG
 
-Wat er per datum is veranderd, nieuwste bovenaan. De datum is de dag van de
-commit, niet per se de dag dat het live ging. Alles hieronder valt nog onder
-versie 0.2.0.
+Wat er per versie is veranderd, nieuwste bovenaan. Vóór 0.3.0 bleef het
+versienummer op 0.2.0 staan; die wijzigingen staan daarom per datum (de dag van
+de commit, niet per se de dag dat het live ging).
 
 
-1 januari 2027
---------------
+Versie 0.3.0 - 1 januari 2027
+-----------------------------
+Nieuw
+- Tik onderaan op het versienummer om te zien wat er nieuw is.
+
 Opgelost
 - Valt je verbinding tijdens het tekenen even weg, dan blijft je tekening staan
   in plaats van een leeg scherm.
