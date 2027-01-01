@@ -1,5 +1,5 @@
 <script lang="ts">
-  import { AVATARS, avatarUrl } from "../avatars";
+  import { AVATAR_SETS, avatarUrl } from "../avatars";
 
   export let avatar: string;
 
@@ -7,6 +7,8 @@
 
   export function open(): void {
     dialog.showModal();
+    // Je huidige avatar in beeld, ook als die in een lagere set zit.
+    dialog.querySelector(".selected")?.scrollIntoView({ block: "center" });
   }
 
   function pick(id: string) {
@@ -27,16 +29,21 @@
       <h2 id="avatar-title">Kies je avatar</h2>
       <button class="secondary" on:click={() => dialog.close()}>Sluiten</button>
     </header>
-    <div class="grid">
-      {#each AVATARS as id}
-        <button
-          class:selected={avatar === id}
-          aria-label="Avatar {id}"
-          aria-pressed={avatar === id}
-          on:click={() => pick(id)}
-        >
-          <img src={avatarUrl(id)} alt="" />
-        </button>
+    <div class="sets">
+      {#each AVATAR_SETS as set}
+        <h3>{set.title}</h3>
+        <div class="grid" role="group" aria-label={set.title}>
+          {#each set.avatars as id}
+            <button
+              class:selected={avatar === id}
+              aria-label="Avatar {id}"
+              aria-pressed={avatar === id}
+              on:click={() => pick(id)}
+            >
+              <img src={avatarUrl(id)} alt="" />
+            </button>
+          {/each}
+        </div>
       {/each}
     </div>
   </div>
@@ -64,14 +71,13 @@
     border-bottom: 2px dashed rgba(31, 45, 77, 0.18);
   }
   header h2 { margin: 0; }
+  .sets { padding: 14px 18px 20px; overflow-y: auto; overscroll-behavior: contain; }
   .grid {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(66px, 1fr));
-    gap: 8px;
-    padding: 16px 18px 20px;
-    overflow-y: auto;
-    overscroll-behavior: contain;
+    grid-template-columns: repeat(auto-fill, minmax(62px, 1fr));
+    gap: 6px;
   }
+  .grid + h3 { margin-top: 18px; }
   .grid button {
     margin: 0;
     padding: 5px;

@@ -1,8 +1,13 @@
-// De beschikbare avatars (bestanden in /public/avatars/).
-export const AVATARS = [
-  "a01", "a02", "a03", "a04", "a05", "a06",
-  "a07", "a08", "a09", "a10", "a11", "a12",
+// De beschikbare avatars per set (bestanden in /public/avatars/).
+const ids = (prefix: string, count: number) =>
+  Array.from({ length: count }, (_, i) => prefix + String(i + 1).padStart(2, "0"));
+
+export const AVATAR_SETS = [
+  { title: "Monstertjes", avatars: ids("a", 12) },
+  { title: "Mensen", avatars: ids("m", 16) }, // zie scripts/avatars-mensen.mjs
 ];
+
+export const AVATARS = AVATAR_SETS.flatMap((set) => set.avatars);
 
 /** URL van een avatar-id; valt terug op de eerste bij een onbekende waarde. */
 export function avatarUrl(id: string): string {

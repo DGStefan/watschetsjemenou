@@ -11,7 +11,7 @@ hier weg en komt in `changelog.txt`.
 
 ## Daarna
 
-- [ ] Meer avatars, misschien in verschillende sets (eerst samen uitdenken)
+- [ ] Een derde set avatars (eerst samen uitdenken)
 - [ ] Prijsuitreiking met de emoticons: mooiste, lelijkste en grootste raadsel
 - [ ] Tekentijd instellen door de leider: kort, normaal of lang
 - [ ] Trillen als er een nieuwe ronde begint (alleen Android)
