@@ -33,7 +33,7 @@ export interface ServerToClientEvents {
   page: (payload: PagePayload) => void;
   // Wie de onthulling mag versnellen of pauzeren.
   turner: (payload: Turner | null) => void;
-  // Iemand reageerde op een tekening; vluchtig, wordt niet bewaard.
+  // Iemand reageerde op een tekening; vervangt een eerdere reactie van die speler.
   reaction: (payload: ReactionPayload) => void;
   // De room bestaat niet (meer); terug naar het beginscherm.
   closed: (payload: ClosedPayload) => void;

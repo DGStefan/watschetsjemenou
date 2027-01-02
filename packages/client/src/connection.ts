@@ -141,6 +141,13 @@ socket.on("reveal", (reveal) =>
 socket.on("page", (page) =>
   game.update((s) => (s.reveal ? { ...s, reveal: { ...s.reveal, ...page } } : s)),
 );
+socket.on("reaction", (given) =>
+  game.update((s) => {
+    if (!s.reveal) return s;
+    const others = s.reveal.reactions.filter((r) => r.nr !== given.nr || r.page !== given.page);
+    return { ...s, reveal: { ...s.reveal, reactions: [...others, given] } };
+  }),
+);
 socket.on("turner", (turner) =>
   game.update((s) => (s.reveal ? { ...s, reveal: { ...s.reveal, turner } } : s)),
 );

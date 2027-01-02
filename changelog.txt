@@ -13,9 +13,14 @@ Nieuw
 - Meer dieren als avatar, zoals een vos en een rode panda.
 
 Gewijzigd
-- De boekjes bladeren vanzelf, voor iedereen gelijk. De leider kan versnellen of
-  pauzeren.
+- Elk boekje is een strook die vanzelf groeit, voor iedereen gelijk. Terugscrollen
+  kan altijd. De leider kan versnellen of pauzeren.
+- Emoticons blijven bij de tekening staan.
+- Met meer dan 6 spelers stopt een boekje na 6 rondes.
 - Zit je nog in de boekjes als de leider start, dan krijg je eerst nog even tijd.
+
+Techniek
+- Bots om alleen te testen: npm run bots.
 
 
 Versie 0.5.0 - 1 jan 2027

@@ -5,10 +5,8 @@
   import { avatarUrl } from "../avatars";
   import Icon from "./Icon.svelte";
 
-  // De tekening die je nu ziet (zie drawingOf in Reveal.svelte). Wie na afloop
-  // terugleest, krijgt geen reacties op een andere tekening.
-  export let drawing: number;
-  export let drawingOf: (page: number) => number;
+  // Alleen reacties op een tekening die je ziet vallen naar beneden.
+  export let inView: (page: number) => boolean;
 
   const MAX_FALLING = 30;
 
@@ -17,7 +15,7 @@
 
   function show(reaction: ReactionPayload) {
     // In een verborgen tabblad staan animaties stil; die zouden zich opstapelen.
-    if (document.hidden || drawingOf(reaction.page) !== drawing) return;
+    if (document.hidden || !inView(reaction.page)) return;
     const left = Math.random(); // 0 = links, 1 = rechts
     falling = [...falling, { ...reaction, id: nextId++, left }].slice(-MAX_FALLING);
   }

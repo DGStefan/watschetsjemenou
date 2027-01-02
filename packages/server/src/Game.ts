@@ -53,7 +53,8 @@ export interface RoundScore {
  *
  * - Elke speler bezit één keten (zijn "boekje"), die begint met een geheim woord.
  * - In fase i werkt de speler op plek p aan keten (p - i) mod N.
- * - draw/guess wisselen af; na N fases (= aantal spelers) volgt de onthulling.
+ * - draw/guess wisselen af; na N fases (of config.maxPhases, als dat minder is)
+ *   volgt de onthulling.
  */
 export class Game {
   // Begint bij de starttijd, zodat een id na een herstart niet opnieuw voorkomt:
@@ -116,19 +117,23 @@ export class Game {
 
   // ---- interne stappen ----
 
+  /** Het aantal fases: elk boekje langs iedereen, tot een maximum. */
+  private get total(): number {
+    return Math.min(this.players.length, config.maxPhases);
+  }
+
   private nextPhase(): void {
     this.phase += 1;
     const i = this.phase;
-    const n = this.players.length;
 
-    if (i >= n) {
+    if (i >= this.total) {
       this.reveal();
       return;
     }
 
     this.submissions.clear();
     this.accepting = true;
-    const type = Game.schedule(i, n);
+    const type = Game.schedule(i, this.total);
     const seconds =
       type === "relay"
         ? config.relaySeconds
@@ -154,7 +159,7 @@ export class Game {
 
     const i = this.phase;
     const n = this.players.length;
-    const type = Game.schedule(i, n);
+    const type = Game.schedule(i, this.total);
 
     // Een relay-fase legt niets vast; de woorden schuiven alleen door.
     if (type !== "relay") {
@@ -315,7 +320,7 @@ export class Game {
     return {
       gameId: this.id,
       index: this.phase,
-      total: n,
+      total: this.total,
       type,
       remainingMs: Math.max(0, this.currentEndsAt - Date.now()),
       prompt,
@@ -337,8 +342,8 @@ export class Game {
   }
 
   /**
-   * Welke soort fase is fase i bij n spelers?
-   * Bij een oneven aantal spelers is fase 0 een 'relay' (kijk & geef je woord
+   * Welke soort fase is fase i van in totaal n fases?
+   * Bij een oneven aantal is fase 0 een 'relay' (kijk & geef je woord
    * door). Daardoor schuift alles één plek op en eindigt het potje altijd op
    * een raad-fase. Bij een even aantal begint het meteen met tekenen.
    */

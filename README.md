@@ -14,10 +14,12 @@ speler. De doorgeefvolgorde wordt elk potje opnieuw willekeurig bepaald.
 2. **Doorgeven** — kort tussenscherm, elke tekening schuift door.
 3. **Raadfase** — je ziet de tekening van je voorganger en typt wat het is.
 4. Tekenen en raden wisselen elkaar af. Het aantal fases = het aantal spelers,
-   zodat elk boekje bij iedereen langskomt.
-5. **Onthulling** — jullie kijken samen naar de boekjes: eerst de tekening, na een
-   paar seconden de gok. Het bladert vanzelf en voor iedereen gelijk, zodat reacties
-   bij de goede tekening horen. De leider kan versnellen of pauzeren. Op het eind volgt het scorebord; daarna leest ieder in eigen tempo terug. Elk
+   zodat elk boekje bij iedereen langskomt. Het zijn er hooguit 6, anders duurt een
+   potje met een grote groep te lang.
+5. **Onthulling** — jullie kijken samen naar de boekjes. Elk boekje is een strook
+   waar vanzelf, en voor iedereen tegelijk, steeds een tekening en daarna de gok bij
+   komt. Terugscrollen kan altijd. Emoticons blijven bij de tekening staan. De leider
+   kan versnellen of pauzeren. Op het eind volgt het scorebord; daarna leest ieder in eigen tempo terug. Elk
    boekje kun je als plaatje delen of opslaan.
 
 Al klaar, maar toch nog iets aanpassen? Zolang de tijd loopt en nog niet iedereen
@@ -26,7 +28,7 @@ klaar is, kun je verder tekenen of je antwoord wijzigen.
 Je ziet altijd alleen wat je voorganger doorgaf, nooit het oorspronkelijke woord
 van een andermans boekje — de server bewaakt dat.
 
-Het potje eindigt altijd op een raad-fase. Bij een **oneven** aantal spelers zou
+Het potje eindigt altijd op een raad-fase. Bij 3 of 5 spelers zou
 dat niet vanzelf uitkomen, daarom begint het dan met een korte "kijk & geef
 door"-ronde (relay): je ziet je eigen woord, geeft het door zonder te tekenen,
 en tekent vervolgens het woord van je voorganger. Bij een even aantal is dat
@@ -101,6 +103,17 @@ een incognito-venster mee met de spelcode en start vanuit de wachtkamer. Met 2 s
 is een potje kort (teken → raad → onthulling); met 4+ krijg je de lange
 afdwalingen.
 
+### Testen met bots
+
+Begin een spel en laat bots meedoen met jouw spelcode:
+
+```bash
+npm run bots -- ABCDE 5
+```
+
+Ze tekenen maar wat, raden soms goed, geven emoticons en gaan daarna terug naar de
+lobby. Het aantal is vrij (3 als je niets invult). Stoppen doe je met ctrl+c.
+
 ## Bouwen voor productie
 
 ```bash
@@ -122,9 +135,11 @@ environment variables (handig in Coolify):
 | `MIN_PLAYERS`   | 2         | Minimaal aantal spelers (normaal 4)|
 | `DRAW_SECONDS`  | 60        | Tekentijd (zet later op 30)        |
 | `GUESS_SECONDS` | 45        | Raadtijd                           |
+| `MAX_PHASES`    | 6         | Langs hoeveel spelers een boekje gaat |
 | `RELAY_SECONDS` | 12        | "Kijk & geef door" (oneven spelers)|
-| `GUESS_AFTER_MS` | 3000     | Onthulling: tijd tot de gok        |
-| `NEXT_DRAWING_MS` | 5000    | En daarna tot de volgende tekening |
+| `GUESS_AFTER_MS` | 1000     | Onthulling: tijd tot de gok        |
+| `NEXT_DRAWING_MS` | 4000    | En daarna tot de volgende tekening |
+| `NEXT_BOOK_MS`  | 7000      | Of, als het boekje uit is, tot het volgende |
 
 ## Deployen op de Pi via Coolify
 

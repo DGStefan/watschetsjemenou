@@ -99,14 +99,26 @@ test("de boekjes bladeren vanzelf, voor iedereen gelijk", (t) => {
   tick(1);
   assert.equal(page(), 1, "de gok");
   tick(1000);
-  assert.equal(room.currentReveal()?.nextInMs, config.nextDrawingMs - 1000, "wie terugkomt loopt gelijk");
-  tick(config.nextDrawingMs - 1000);
-  assert.equal(page(), 2, "de volgende tekening");
+  assert.equal(room.currentReveal()?.nextInMs, config.nextBookMs - 1000, "wie terugkomt loopt gelijk");
+  tick(config.nextBookMs - 1000);
+  assert.equal(page(), 2, "het volgende boekje");
   tick(config.guessAfterMs);
-  tick(config.nextDrawingMs);
+  tick(config.nextBookMs);
   tick(60_000);
   assert.deepEqual(pages.map((p) => p.page), [1, 2, 3, 4], "het scorebord blijft staan");
   assert.equal(pages.at(-1)?.nextInMs, null);
+});
+
+test("na een boekje blijft het iets langer staan dan tussen twee tekeningen", (t) => {
+  const { room, tick } = revealing(t, ["a", "b", "c", "d"]); // twee tekeningen per boekje
+  const next = () => room.currentReveal()?.nextInMs;
+  assert.ok(config.nextBookMs > config.nextDrawingMs);
+  tick(config.guessAfterMs);
+  assert.equal(next(), config.nextDrawingMs);
+  tick(config.nextDrawingMs);
+  tick(config.guessAfterMs);
+  assert.equal(next(), config.nextBookMs, "het boekje is uit");
+  room.dispose();
 });
 
 test("de leider versnelt en pauzeert de boekjes", (t) => {
@@ -115,7 +127,7 @@ test("de leider versnelt en pauzeert de boekjes", (t) => {
   assert.equal(room.nextPage("b", 0), false, "alleen de leider");
   assert.equal(room.pause("b", true), false);
 
-  tick(1000);
+  tick(config.guessAfterMs / 2);
   assert.equal(room.nextPage("a", 0), true);
   assert.equal(room.nextPage("a", 0), false, "dubbele tik");
   assert.equal(page(), 1);
@@ -215,31 +227,26 @@ test("valt iedereen weg tijdens het aftellen, dan begint er niets", (t) => {
   assert.equal(room.status, "waiting");
 });
 
-test("reageren met een gezichtje op een bladzijde", (t) => {
-  t.mock.timers.enable({ apis: ["setTimeout"] });
-  const emitter: RoomEmitter = {
-    sendPhase: () => {},
-    sendPassing: () => {},
-    sendPage: () => {},
-    sendReveal: () => {},
-  };
-  const room = new Room("TEST");
-  for (const id of ["a", "b"]) room.addPlayer(id, `sock-${id}`, `naam-${id}`, "a01");
-  assert.equal(room.react("a", "wow", 0, 0), null, "nog geen onthulling");
+test("een gezichtje blijft bij de tekening staan", (t) => {
+  const { room, tick } = revealing(t, ["a", "b"]);
+  const seen = () => room.currentReveal()?.reactions.map((r) => `${r.name} ${r.reaction} ${r.page}`);
+  const sent = { nr: 1, name: "naam-a", avatar: "a01", reaction: "wow", page: 0 };
+  assert.deepEqual(room.react("a", "wow", 0, 1000), sent);
+  assert.equal(room.react("a", "sick", 0, 3999), null, "binnen 3 seconden op dezelfde tekening");
+  assert.ok(room.react("b", "sick", 0, 1100), "een ander mag wel meteen");
+  assert.equal(room.react("a", "wow", 2, 9000), null, "die tekening is nog niet geweest");
+  tick(config.guessAfterMs);
+  tick(config.nextBookMs);
+  assert.ok(room.react("a", "wow", 2, 1200), "op een andere tekening mag ook meteen");
+  assert.ok(room.react("a", "puzzled", 0, 4000), "terugkijken en van mening veranderen");
+  assert.deepEqual(seen(), ["naam-b sick 0", "naam-a wow 2", "naam-a puzzled 0"]);
 
-  room.startGame(emitter);
-  for (let phase = 0; phase < 2; phase++) {
-    for (const id of ["a", "b"]) room.submit(id, "x");
-    t.mock.timers.tick(config.passMs);
+  assert.equal(room.react("a", "<b>" as never, 0, 9000), null, "onbekende reactie");
+  for (const wrong of [1, 4, -2, 0.5, NaN]) {
+    assert.equal(room.react("a", "wow", wrong, 9000), null, "geen tekening");
   }
-  const sent = { name: "naam-a", avatar: "a01", reaction: "wow", page: 1 };
-  assert.deepEqual(room.react("a", "wow", 1, 1000), sent);
-  assert.equal(room.react("a", "wow", 1, 3999), null, "binnen 3 seconden");
-  assert.ok(room.react("b", "sick", 1, 1100), "een ander mag wel meteen");
-  assert.ok(room.react("a", "puzzled", 1, 4000), "na 3 seconden weer wel");
-  assert.equal(room.react("a", "<b>" as never, 1, 9000), null, "onbekende reactie");
-  assert.equal(room.react("a", "wow", 4, 9000), null, "het scorebord heeft geen tekening");
-  assert.equal(room.react("x", "wow", 1, 5000), null, "onbekende speler");
+  assert.equal(room.react("x", "wow", 0, 9000), null, "onbekende speler");
+  room.dispose();
 });
 
 const SILENT: RoomEmitter = {

@@ -22,7 +22,7 @@ export interface RoomEmitter extends GameEmitter {
 export type RoomStatus = "waiting" | "playing" | "reveal";
 
 const REACTIONS: readonly Reaction[] = ["wow", "sick", "puzzled"];
-/** Zo lang moet je wachten tussen twee reacties; tegen overspoelen. */
+/** Zo lang moet je wachten om je reactie op een tekening te veranderen; tegen overspoelen. */
 const REACTION_INTERVAL_MS = 3000;
 
 /** Eén room: de spelers en (als er gespeeld wordt) het lopende potje. */
@@ -45,7 +45,7 @@ export class Room {
   private readonly decks = new Map<Difficulty, Deck>();
   // Laatste onthulling, bewaard zolang status "reveal" is, zodat een speler die
   // op dat scherm refresht het terugkrijgt.
-  private lastReveal: Omit<RevealPayload, keyof PagePayload | "turner"> | null = null;
+  private lastReveal: Omit<RevealPayload, keyof PagePayload | "turner" | "reactions"> | null = null;
   // Waar de groep is in de onthulling. Staat los van lastReveal: gaat iemand
   // alvast naar de lobby, dan kijken de anderen gewoon samen verder.
   private page = 0;
@@ -56,7 +56,8 @@ export class Room {
   private startTimer: ReturnType<typeof setTimeout> | undefined;
   private startAt: number | null = null;
   private emitter: RoomEmitter | null = null;
-  private readonly lastReactionAt = new Map<string, number>();
+  private reactions: ReactionPayload[] = [];
+  private readonly lastReactionAt = new Map<string, number>(); // per speler en tekening
   private lastPage = 0; // het scorebord; 0 = er valt niets te bladeren
   private emptySince: number | null = null; // sinds wanneer er niemand verbonden is
   // Tijdstip (epoch ms) van de laatste betekenisvolle actie; de opruimer sluit
@@ -227,7 +228,9 @@ export class Room {
 
   /** De bewaarde onthulling (alleen zinvol zolang status "reveal" is). */
   currentReveal(): RevealPayload | null {
-    return this.lastReveal && { ...this.lastReveal, ...this.pagePayload(), turner: this.turner };
+    if (!this.lastReveal) return null;
+    const { turner, reactions } = this;
+    return { ...this.lastReveal, ...this.pagePayload(), turner, reactions };
   }
 
   /**
@@ -276,7 +279,15 @@ export class Room {
     this.nextPageAt = null;
     if (page === this.lastPage || this.paused) return;
     // Tekening en gok wisselen elkaar af, te beginnen met een tekening.
-    const ms = page % 2 === 0 ? config.guessAfterMs : config.nextDrawingMs;
+    // Elk boekje telt evenveel bladzijden.
+    const perBook = this.lastPage / (this.lastReveal?.chains.length ?? 1);
+    const bookDone = (page + 1) % perBook === 0;
+    const ms =
+      page % 2 === 0
+        ? config.guessAfterMs
+        : bookDone
+          ? config.nextBookMs
+          : config.nextDrawingMs;
     this.nextPageAt = Date.now() + ms;
     this.pageTimer = setTimeout(() => this.showPage(page + 1), ms);
   }
@@ -290,16 +301,21 @@ export class Room {
   }
 
   /**
-   * Een reactie op een tekening in de onthulling. Geeft terug wat de anderen te
-   * zien krijgen, of null als hij niet meetelt.
+   * Een reactie op een tekening in de onthulling; je nieuwste telt. Geeft terug wat
+   * de anderen te zien krijgen, of null als hij niet meetelt.
    */
   react(id: string, reaction: Reaction, page: number, now: number): ReactionPayload | null {
     const player = this.getPlayer(id);
     if (!player || !REACTIONS.includes(reaction)) return null;
-    if (!Number.isInteger(page) || page < 0 || page >= this.lastPage) return null;
-    if (now - (this.lastReactionAt.get(id) ?? -Infinity) < REACTION_INTERVAL_MS) return null;
-    this.lastReactionAt.set(id, now);
-    return { name: player.displayName, avatar: player.avatar, reaction, page };
+    // Alleen op een tekening (de even bladzijden) die al geweest is.
+    if (!(page >= 0 && page <= this.page && page < this.lastPage && page % 2 === 0)) return null;
+    const key = `${id}:${page}`;
+    if (now - (this.lastReactionAt.get(key) ?? -Infinity) < REACTION_INTERVAL_MS) return null;
+    this.lastReactionAt.set(key, now);
+    const { nr, name, avatar } = player;
+    const given = { nr, name, avatar, reaction, page };
+    this.reactions = [...this.reactions.filter((r) => r.nr !== nr || r.page !== page), given];
+    return given;
   }
 
   /** Stuur een terugkerende speler het scherm dat bij een lopend potje hoort. */
@@ -425,7 +441,9 @@ export class Room {
       this.lastReveal = { gameId: game.id, chains, scores };
       this.paused = false;
       this.setPage(0);
-      emitter.sendReveal({ ...this.lastReveal, ...this.pagePayload(), turner: this.turner });
+      this.reactions = [];
+      this.lastReactionAt.clear();
+      emitter.sendReveal(this.currentReveal()!);
     });
     this.game = game;
     // Trek per speler een woord uit de stapel van het gekozen niveau.

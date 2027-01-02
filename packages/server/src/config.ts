@@ -4,6 +4,9 @@
 export const config = {
   port: Number(process.env.PORT) || 3000,
   minPlayers: Number(process.env.MIN_PLAYERS) || 2,
+  // Langs hoeveel spelers een boekje hooguit gaat, zodat een potje met een grote
+  // groep niet te lang duurt.
+  maxPhases: Number(process.env.MAX_PHASES) || 6,
   drawSeconds: Number(process.env.DRAW_SECONDS) || 60,
   guessSeconds: Number(process.env.GUESS_SECONDS) || 45,
   relaySeconds: Number(process.env.RELAY_SECONDS) || 12, // 'kijk & geef door' (oneven spelers)
@@ -11,9 +14,10 @@ export const config = {
   graceMs: 2000, // extra marge voordat de server een fase forceert
 
   // De onthulling bladert vanzelf: zo lang kijk je naar een tekening tot de gok
-  // verschijnt, en daarna tot de volgende tekening.
-  guessAfterMs: Number(process.env.GUESS_AFTER_MS) || 3000,
-  nextDrawingMs: Number(process.env.NEXT_DRAWING_MS) || 5000,
+  // verschijnt, daarna tot de volgende tekening, en na een heel boekje iets langer.
+  guessAfterMs: Number(process.env.GUESS_AFTER_MS) || 1000,
+  nextDrawingMs: Number(process.env.NEXT_DRAWING_MS) || 4000,
+  nextBookMs: Number(process.env.NEXT_BOOK_MS) || 7000,
   // Start de leider terwijl er nog iemand in de boekjes zit: de afteller, en wat
   // "nog even" daar per speler bij doet.
   startDelayMs: Number(process.env.START_DELAY_MS) || 20 * 1000,

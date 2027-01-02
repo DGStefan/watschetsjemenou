@@ -25,7 +25,7 @@ export type Prompt =
 export interface PhasePayload {
   gameId: number; // onderscheidt fases van verschillende potjes
   index: number; // 0-based fasenummer
-  total: number; // totaal aantal fases (= aantal spelers)
+  total: number; // totaal aantal fases (= aantal spelers, tot een maximum)
   type: PhaseType;
   // Resterende tijd in plaats van een eindtijdstip: de klok van een apparaat kan
   // afwijken van die van de server.
@@ -127,6 +127,7 @@ export interface ScoreRow {
 export interface RevealPayload extends PagePayload {
   gameId: number;
   turner: Turner | null;
+  reactions: ReactionPayload[]; // hooguit één per speler per tekening
   chains: RevealChain[];
   scores: ScoreRow[];
 }
@@ -160,11 +161,12 @@ export type Reaction = "wow" | "sick" | "puzzled";
 
 export interface ReactPayload {
   reaction: Reaction;
-  page: number; // de bladzijde waarop je reageert
+  page: number; // de bladzijde van de tekening waarop je reageert
 }
 
 /** Wat de anderen van een reactie zien: ook van wie hij komt. */
 export interface ReactionPayload extends ReactPayload {
+  nr: number;
   name: string;
   avatar: string;
 }

@@ -239,3 +239,33 @@ test("geen gok ingestuurd: leeg in de onthulling, zonder punten", (t) => {
   assert.equal(guesses[0].match, "wrong");
   assert.deepEqual(guesses[0].awards, []);
 });
+
+test("met veel spelers stopt een boekje na een vast aantal rondes", (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const play = (n: number) => {
+    const players = makePlayers(n);
+    const emitter = new CapturingEmitter();
+    let chains: RevealChain[] | undefined;
+    const game = new Game(players, emitter, (result) => (chains = result));
+    game.start(players.map(() => "aap"));
+    const types: string[] = [];
+    while (!chains) {
+      const phase = emitter.phases.get("sock0")!;
+      types.push(phase.type);
+      assert.equal(phase.total, Math.min(n, config.maxPhases));
+      for (const player of players) game.submit(player.id, "x");
+      t.mock.timers.tick(config.passMs);
+    }
+    for (const chain of chains) {
+      const by = chain.entries.slice(1).map((entry) => entry.by);
+      assert.equal(new Set(by).size, by.length, "niemand krijgt een boekje twee keer");
+      assert.equal(chain.entries.at(-1)?.type, "guess");
+    }
+    return types.join(" ");
+  };
+  const six = "draw guess draw guess draw guess";
+  assert.equal(play(5), "relay draw guess draw guess");
+  assert.equal(play(6), six);
+  assert.equal(play(7), six, "zonder 'kijk en geef door'");
+  assert.equal(play(12), six);
+});
