@@ -56,8 +56,8 @@ packages/
 │       ├── Player.ts        één speler
 │       ├── Dictionary.ts    laadt de woordenlijst
 │       ├── matching.ts      gok-controle (exact/alias/tikfout)
-│       ├── data/eenvoudig.json   woorden (eenvoudig) + aliassen
-│       ├── data/geavanceerd.json woorden (geavanceerd: samenstellingen e.d.)
+│       ├── data/nl/easy/      woorden (eenvoudig) + aliassen, per categorie
+│       ├── data/nl/advanced/  woorden (geavanceerd: samenstellingen e.d.)
 │       └── config.ts        instellingen (env-overschrijfbaar)
 └── client/   Svelte + Vite:
     └── src/
@@ -182,8 +182,8 @@ Er zijn twee woordenlijsten, te kiezen in de wachtkamer. De keuze is **gedeeld**
 iedereen in de lobby ziet dezelfde instelling, de leider kiest, en hij blijft
 tussen potjes door onthouden.
 
-- `data/eenvoudig.json` — gewone, goed tekenbare woorden.
-- `data/geavanceerd.json` — samenstellingen en abstracte woorden. Lastiger te
+- `data/nl/easy/` — gewone, goed tekenbare woorden.
+- `data/nl/advanced/` — samenstellingen en abstracte woorden. Lastiger te
   tekenen, dus meer kans dat de boodschap onderweg hilarisch ontspoort (juist de
   lol van het spel).
 
@@ -201,7 +201,8 @@ klaar, dan begint het potje meteen.
 
 ## Woorden toevoegen
 
-Voeg een regel toe aan het juiste JSON-bestand in `packages/server/src/data/`:
+Voeg een regel toe aan het juiste JSON-bestand in
+`packages/server/src/data/<taal>/<niveau>/`; elk bestand is een categorie:
 
 ```json
 { "word": "kameel", "aliases": ["dromedaris"] }
@@ -209,6 +210,10 @@ Voeg een regel toe aan het juiste JSON-bestand in `packages/server/src/data/`:
 
 `aliases` is optioneel en wordt gebruikt bij het controleren van een gok. Na een
 wijziging even opnieuw bouwen (`npm run build`) of de dev-server herstarten.
+
+Een nieuwe categorie is een nieuw bestand. Zet het ook in de `index.ts` ernaast en geef
+het een naam in `packages/shared/src/categories.ts`. Elke taal mag eigen categorieën
+hebben. `npm test` (in `packages/server`) let op dubbele woorden en vergeten namen.
 
 ## Scoring
 

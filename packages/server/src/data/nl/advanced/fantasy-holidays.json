@@ -8,7 +8,17 @@
     "aliases": []
   },
   {
+    "word": "aureool",
+    "aliases": [
+      "halo"
+    ]
+  },
+  {
     "word": "ballonhond",
+    "aliases": []
+  },
+  {
+    "word": "boze stiefmoeder",
     "aliases": []
   },
   {
@@ -20,11 +30,25 @@
     "aliases": []
   },
   {
+    "word": "cycloop",
+    "aliases": []
+  },
+  {
     "word": "doodskist",
     "aliases": []
   },
   {
+    "word": "feniks",
+    "aliases": [
+      "phoenix"
+    ]
+  },
+  {
     "word": "gargoyle",
+    "aliases": []
+  },
+  {
+    "word": "geboortekaartje",
     "aliases": []
   },
   {
@@ -76,15 +100,43 @@
     ]
   },
   {
+    "word": "medusa",
+    "aliases": []
+  },
+  {
     "word": "mijter",
     "aliases": [
       "bisschopsmuts"
     ]
   },
   {
+    "word": "minotaurus",
+    "aliases": []
+  },
+  {
+    "word": "moederdag",
+    "aliases": []
+  },
+  {
+    "word": "monster van loch ness",
+    "aliases": [
+      "nessie"
+    ]
+  },
+  {
     "word": "nar",
     "aliases": [
       "hofnar"
+    ]
+  },
+  {
+    "word": "nieuwjaarsduik",
+    "aliases": []
+  },
+  {
+    "word": "pegasus",
+    "aliases": [
+      "vliegend paard"
     ]
   },
   {
@@ -96,10 +148,24 @@
     "aliases": []
   },
   {
+    "word": "praalwagen",
+    "aliases": [
+      "carnavalswagen"
+    ]
+  },
+  {
     "word": "ridderharnas",
     "aliases": [
       "harnas"
     ]
+  },
+  {
+    "word": "sfinx",
+    "aliases": []
+  },
+  {
+    "word": "sint maarten",
+    "aliases": []
   },
   {
     "word": "sneeuwbol",
@@ -148,10 +214,6 @@
     "aliases": [
       "toverspiegeltje"
     ]
-  },
-  {
-    "word": "toverstaf",
-    "aliases": []
   },
   {
     "word": "tuinkabouter",

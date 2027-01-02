@@ -8,6 +8,10 @@
     "aliases": []
   },
   {
+    "word": "atomium",
+    "aliases": []
+  },
+  {
     "word": "bibliotheek",
     "aliases": []
   },
@@ -16,7 +20,15 @@
     "aliases": []
   },
   {
+    "word": "bouwplaats",
+    "aliases": []
+  },
+  {
     "word": "brandkraan",
+    "aliases": []
+  },
+  {
+    "word": "colosseum",
     "aliases": []
   },
   {
@@ -29,6 +41,14 @@
   },
   {
     "word": "dwarsligger",
+    "aliases": []
+  },
+  {
+    "word": "erasmusbrug",
+    "aliases": []
+  },
+  {
+    "word": "euromast",
     "aliases": []
   },
   {
@@ -143,6 +163,10 @@
     "aliases": []
   },
   {
+    "word": "ruïne",
+    "aliases": []
+  },
+  {
     "word": "sluis",
     "aliases": []
   },
@@ -159,6 +183,10 @@
     "aliases": [
       "paardenstal"
     ]
+  },
+  {
+    "word": "stonehenge",
+    "aliases": []
   },
   {
     "word": "telefooncel",
@@ -180,6 +208,10 @@
   },
   {
     "word": "vangrail",
+    "aliases": []
+  },
+  {
+    "word": "veranda",
     "aliases": []
   },
   {

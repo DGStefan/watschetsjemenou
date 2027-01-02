@@ -12,14 +12,45 @@
     "aliases": []
   },
   {
+    "word": "bil",
+    "aliases": [
+      "billen",
+      "kont"
+    ]
+  },
+  {
+    "word": "blaar",
+    "aliases": []
+  },
+  {
+    "word": "blauw oog",
+    "aliases": []
+  },
+  {
     "word": "borst",
     "aliases": []
+  },
+  {
+    "word": "bot",
+    "aliases": [
+      "botten"
+    ]
   },
   {
     "word": "buik",
     "aliases": [
       "pens"
     ]
+  },
+  {
+    "word": "bult",
+    "aliases": [
+      "buil"
+    ]
+  },
+  {
+    "word": "dubbele kin",
+    "aliases": []
   },
   {
     "word": "duim",
@@ -31,6 +62,10 @@
   },
   {
     "word": "enkel",
+    "aliases": []
+  },
+  {
+    "word": "gespierde arm",
     "aliases": []
   },
   {
@@ -46,6 +81,10 @@
     "aliases": []
   },
   {
+    "word": "handafdruk",
+    "aliases": []
+  },
+  {
     "word": "hart",
     "aliases": []
   },
@@ -56,10 +95,29 @@
     ]
   },
   {
+    "word": "hoektand",
+    "aliases": []
+  },
+  {
     "word": "hoofd",
     "aliases": [
       "kop"
     ]
+  },
+  {
+    "word": "kaak",
+    "aliases": []
+  },
+  {
+    "word": "kaal hoofd",
+    "aliases": [
+      "kaal",
+      "kale kop"
+    ]
+  },
+  {
+    "word": "keel",
+    "aliases": []
   },
   {
     "word": "kin",
@@ -70,10 +128,24 @@
     "aliases": []
   },
   {
+    "word": "krullen",
+    "aliases": [
+      "krul"
+    ]
+  },
+  {
     "word": "lippen",
     "aliases": [
       "lip"
     ]
+  },
+  {
+    "word": "litteken",
+    "aliases": []
+  },
+  {
+    "word": "moedervlek",
+    "aliases": []
   },
   {
     "word": "mond",
@@ -86,11 +158,21 @@
     ]
   },
   {
+    "word": "navel",
+    "aliases": [
+      "navelknoop"
+    ]
+  },
+  {
     "word": "nek",
     "aliases": []
   },
   {
     "word": "neus",
+    "aliases": []
+  },
+  {
+    "word": "oksel",
     "aliases": []
   },
   {
@@ -102,8 +184,28 @@
     "aliases": []
   },
   {
+    "word": "piercing",
+    "aliases": []
+  },
+  {
+    "word": "pink",
+    "aliases": []
+  },
+  {
     "word": "pols",
     "aliases": []
+  },
+  {
+    "word": "pukkel",
+    "aliases": [
+      "puist"
+    ]
+  },
+  {
+    "word": "rimpels",
+    "aliases": [
+      "rimpel"
+    ]
   },
   {
     "word": "rug",
@@ -114,13 +216,33 @@
     "aliases": []
   },
   {
+    "word": "sixpack",
+    "aliases": []
+  },
+  {
     "word": "snor",
     "aliases": []
+  },
+  {
+    "word": "sproeten",
+    "aliases": []
+  },
+  {
+    "word": "staartje",
+    "aliases": [
+      "staartjes"
+    ]
   },
   {
     "word": "tand",
     "aliases": [
       "kies"
+    ]
+  },
+  {
+    "word": "tatoeage",
+    "aliases": [
+      "tattoo"
     ]
   },
   {
@@ -132,11 +254,31 @@
     "aliases": []
   },
   {
+    "word": "traan",
+    "aliases": [
+      "tranen"
+    ]
+  },
+  {
     "word": "vinger",
     "aliases": []
   },
   {
+    "word": "vlecht",
+    "aliases": [
+      "vlechten"
+    ]
+  },
+  {
     "word": "voet",
+    "aliases": []
+  },
+  {
+    "word": "voetafdruk",
+    "aliases": []
+  },
+  {
+    "word": "voorhoofd",
     "aliases": []
   },
   {
@@ -149,6 +291,10 @@
   },
   {
     "word": "wenkbrauw",
+    "aliases": []
+  },
+  {
+    "word": "wijsvinger",
     "aliases": []
   },
   {

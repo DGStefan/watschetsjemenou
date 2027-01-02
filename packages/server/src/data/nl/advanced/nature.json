@@ -16,8 +16,18 @@
     "aliases": []
   },
   {
-    "word": "fata morgana",
+    "word": "eb en vloed",
     "aliases": []
+  },
+  {
+    "word": "edelweiss",
+    "aliases": []
+  },
+  {
+    "word": "fata morgana",
+    "aliases": [
+      "luchtspiegeling"
+    ]
   },
   {
     "word": "fjord",
@@ -44,6 +54,14 @@
     "aliases": []
   },
   {
+    "word": "hortensia",
+    "aliases": []
+  },
+  {
+    "word": "hulst",
+    "aliases": []
+  },
+  {
     "word": "ijsschots",
     "aliases": []
   },
@@ -67,6 +85,10 @@
     ]
   },
   {
+    "word": "korenbloem",
+    "aliases": []
+  },
+  {
     "word": "korenveld",
     "aliases": [
       "graanveld"
@@ -74,6 +96,14 @@
   },
   {
     "word": "krater",
+    "aliases": []
+  },
+  {
+    "word": "lagune",
+    "aliases": []
+  },
+  {
+    "word": "lavendel",
     "aliases": []
   },
   {
@@ -87,10 +117,6 @@
     "aliases": []
   },
   {
-    "word": "luchtspiegeling",
-    "aliases": []
-  },
-  {
     "word": "maansikkel",
     "aliases": [
       "halvemaan"
@@ -101,6 +127,16 @@
     "aliases": [
       "sequoia"
     ]
+  },
+  {
+    "word": "maretak",
+    "aliases": [
+      "mistletoe"
+    ]
+  },
+  {
+    "word": "mars",
+    "aliases": []
   },
   {
     "word": "melkweg",
@@ -121,10 +157,18 @@
     ]
   },
   {
+    "word": "narcis",
+    "aliases": []
+  },
+  {
     "word": "noorderlicht",
     "aliases": [
       "poollicht"
     ]
+  },
+  {
+    "word": "oase",
+    "aliases": []
   },
   {
     "word": "onweer",
@@ -142,6 +186,14 @@
   },
   {
     "word": "rotswand",
+    "aliases": []
+  },
+  {
+    "word": "savanne",
+    "aliases": []
+  },
+  {
+    "word": "sneeuwklokje",
     "aliases": []
   },
   {
@@ -177,6 +229,10 @@
     "aliases": []
   },
   {
+    "word": "viooltje",
+    "aliases": []
+  },
+  {
     "word": "waterlelie",
     "aliases": []
   },
@@ -185,6 +241,10 @@
     "aliases": [
       "duin"
     ]
+  },
+  {
+    "word": "zonnestelsel",
+    "aliases": []
   },
   {
     "word": "zonsverduistering",

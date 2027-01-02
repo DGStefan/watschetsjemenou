@@ -1,0 +1,278 @@
+[
+  {
+    "word": "acrobaat",
+    "aliases": []
+  },
+  {
+    "word": "astronaut",
+    "aliases": [
+      "ruimtevaarder"
+    ]
+  },
+  {
+    "word": "automonteur",
+    "aliases": [
+      "monteur"
+    ]
+  },
+  {
+    "word": "bakker",
+    "aliases": []
+  },
+  {
+    "word": "ballerina",
+    "aliases": [
+      "balletdanseres"
+    ]
+  },
+  {
+    "word": "barman",
+    "aliases": []
+  },
+  {
+    "word": "boef",
+    "aliases": [
+      "dief",
+      "inbreker"
+    ]
+  },
+  {
+    "word": "boer",
+    "aliases": []
+  },
+  {
+    "word": "bokser",
+    "aliases": []
+  },
+  {
+    "word": "bouwvakker",
+    "aliases": []
+  },
+  {
+    "word": "brandweerman",
+    "aliases": [
+      "brandweer"
+    ]
+  },
+  {
+    "word": "bruid",
+    "aliases": []
+  },
+  {
+    "word": "bruidegom",
+    "aliases": []
+  },
+  {
+    "word": "buschauffeur",
+    "aliases": []
+  },
+  {
+    "word": "cassière",
+    "aliases": [
+      "kassière"
+    ]
+  },
+  {
+    "word": "clown",
+    "aliases": []
+  },
+  {
+    "word": "cowboy",
+    "aliases": []
+  },
+  {
+    "word": "detective",
+    "aliases": []
+  },
+  {
+    "word": "dierenarts",
+    "aliases": []
+  },
+  {
+    "word": "dj",
+    "aliases": [
+      "diskjockey"
+    ]
+  },
+  {
+    "word": "dokter",
+    "aliases": [
+      "arts"
+    ]
+  },
+  {
+    "word": "drummer",
+    "aliases": []
+  },
+  {
+    "word": "duiker",
+    "aliases": []
+  },
+  {
+    "word": "fotograaf",
+    "aliases": []
+  },
+  {
+    "word": "gitarist",
+    "aliases": []
+  },
+  {
+    "word": "glazenwasser",
+    "aliases": []
+  },
+  {
+    "word": "goochelaar",
+    "aliases": []
+  },
+  {
+    "word": "herder",
+    "aliases": [
+      "schaapherder"
+    ]
+  },
+  {
+    "word": "houthakker",
+    "aliases": []
+  },
+  {
+    "word": "ijscoman",
+    "aliases": [
+      "ijsverkoper"
+    ]
+  },
+  {
+    "word": "jager",
+    "aliases": []
+  },
+  {
+    "word": "jongleur",
+    "aliases": []
+  },
+  {
+    "word": "juf",
+    "aliases": [
+      "juffrouw",
+      "lerares",
+      "meester",
+      "leraar"
+    ]
+  },
+  {
+    "word": "kapitein",
+    "aliases": []
+  },
+  {
+    "word": "kapper",
+    "aliases": [
+      "kapster"
+    ]
+  },
+  {
+    "word": "kok",
+    "aliases": [
+      "chef-kok",
+      "chef"
+    ]
+  },
+  {
+    "word": "koorddanser",
+    "aliases": []
+  },
+  {
+    "word": "loodgieter",
+    "aliases": []
+  },
+  {
+    "word": "matroos",
+    "aliases": [
+      "zeeman"
+    ]
+  },
+  {
+    "word": "ober",
+    "aliases": [
+      "kelner"
+    ]
+  },
+  {
+    "word": "piloot",
+    "aliases": []
+  },
+  {
+    "word": "pizzabezorger",
+    "aliases": []
+  },
+  {
+    "word": "politieagent",
+    "aliases": [
+      "agent",
+      "politie",
+      "politieman"
+    ]
+  },
+  {
+    "word": "postbode",
+    "aliases": [
+      "postbezorger"
+    ]
+  },
+  {
+    "word": "scheidsrechter",
+    "aliases": [
+      "scheids"
+    ]
+  },
+  {
+    "word": "schilder",
+    "aliases": []
+  },
+  {
+    "word": "schoonmaker",
+    "aliases": [
+      "schoonmaakster"
+    ]
+  },
+  {
+    "word": "slager",
+    "aliases": []
+  },
+  {
+    "word": "soldaat",
+    "aliases": []
+  },
+  {
+    "word": "tandarts",
+    "aliases": []
+  },
+  {
+    "word": "timmerman",
+    "aliases": []
+  },
+  {
+    "word": "tuinman",
+    "aliases": [
+      "hovenier"
+    ]
+  },
+  {
+    "word": "verpleegster",
+    "aliases": [
+      "verpleger",
+      "zuster"
+    ]
+  },
+  {
+    "word": "visser",
+    "aliases": []
+  },
+  {
+    "word": "vuilnisman",
+    "aliases": []
+  },
+  {
+    "word": "zanger",
+    "aliases": [
+      "zangeres"
+    ]
+  }
+]

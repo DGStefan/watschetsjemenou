@@ -4,6 +4,12 @@
     "aliases": []
   },
   {
+    "word": "aardappelpuree",
+    "aliases": [
+      "puree"
+    ]
+  },
+  {
     "word": "aardbei",
     "aliases": []
   },
@@ -24,13 +30,43 @@
     "aliases": []
   },
   {
+    "word": "appelmoes",
+    "aliases": []
+  },
+  {
     "word": "appelsap",
     "aliases": [
       "sap"
     ]
   },
   {
+    "word": "babyfles",
+    "aliases": [
+      "fles melk"
+    ]
+  },
+  {
     "word": "banaan",
+    "aliases": []
+  },
+  {
+    "word": "bananensplit",
+    "aliases": [
+      "banana split"
+    ]
+  },
+  {
+    "word": "barbecue",
+    "aliases": [
+      "bbq"
+    ]
+  },
+  {
+    "word": "beschuit",
+    "aliases": []
+  },
+  {
+    "word": "beschuit met muisjes",
     "aliases": []
   },
   {
@@ -80,6 +116,10 @@
     "aliases": []
   },
   {
+    "word": "brownie",
+    "aliases": []
+  },
+  {
     "word": "cake",
     "aliases": []
   },
@@ -90,10 +130,24 @@
     ]
   },
   {
+    "word": "chilipeper",
+    "aliases": [
+      "rode peper"
+    ]
+  },
+  {
+    "word": "chips",
+    "aliases": []
+  },
+  {
     "word": "chocolade",
     "aliases": [
       "chocola"
     ]
+  },
+  {
+    "word": "chocolade-ei",
+    "aliases": []
   },
   {
     "word": "citroen",
@@ -102,6 +156,12 @@
   {
     "word": "cola",
     "aliases": []
+  },
+  {
+    "word": "cornflakes",
+    "aliases": [
+      "ontbijtgranen"
+    ]
   },
   {
     "word": "courgette",
@@ -124,6 +184,10 @@
     "aliases": []
   },
   {
+    "word": "dropveter",
+    "aliases": []
+  },
+  {
     "word": "druif",
     "aliases": [
       "druiven"
@@ -131,6 +195,10 @@
   },
   {
     "word": "ei",
+    "aliases": []
+  },
+  {
+    "word": "eierkoek",
     "aliases": []
   },
   {
@@ -153,6 +221,24 @@
     "aliases": []
   },
   {
+    "word": "fruitsalade",
+    "aliases": []
+  },
+  {
+    "word": "gebakken ei",
+    "aliases": [
+      "spiegelei"
+    ]
+  },
+  {
+    "word": "gehaktbal",
+    "aliases": []
+  },
+  {
+    "word": "gevulde koek",
+    "aliases": []
+  },
+  {
     "word": "ham",
     "aliases": []
   },
@@ -167,6 +253,12 @@
   {
     "word": "hotdog",
     "aliases": []
+  },
+  {
+    "word": "ijsblokje",
+    "aliases": [
+      "ijsklontje"
+    ]
   },
   {
     "word": "ijsje",
@@ -191,7 +283,32 @@
     "aliases": []
   },
   {
+    "word": "ketchup",
+    "aliases": []
+  },
+  {
+    "word": "kibbeling",
+    "aliases": []
+  },
+  {
+    "word": "kipnuggets",
+    "aliases": [
+      "kipnugget"
+    ]
+  },
+  {
+    "word": "kippenpoot",
+    "aliases": [
+      "kippenpootje",
+      "drumstick"
+    ]
+  },
+  {
     "word": "kiwi",
+    "aliases": []
+  },
+  {
+    "word": "knakworst",
     "aliases": []
   },
   {
@@ -219,7 +336,15 @@
     "aliases": []
   },
   {
+    "word": "krentenbol",
+    "aliases": []
+  },
+  {
     "word": "kroket",
+    "aliases": []
+  },
+  {
+    "word": "lasagne",
     "aliases": []
   },
   {
@@ -233,7 +358,11 @@
     "aliases": []
   },
   {
-    "word": "mais",
+    "word": "lunchpakket",
+    "aliases": []
+  },
+  {
+    "word": "macaroni",
     "aliases": []
   },
   {
@@ -245,11 +374,31 @@
     "aliases": []
   },
   {
+    "word": "marshmallow",
+    "aliases": [
+      "spekkie"
+    ]
+  },
+  {
+    "word": "mayonaise",
+    "aliases": []
+  },
+  {
+    "word": "maïs",
+    "aliases": [
+      "maïskolf"
+    ]
+  },
+  {
     "word": "melk",
     "aliases": []
   },
   {
     "word": "milkshake",
+    "aliases": []
+  },
+  {
+    "word": "mosterd",
     "aliases": []
   },
   {
@@ -261,8 +410,18 @@
     "aliases": []
   },
   {
+    "word": "ontbijtkoek",
+    "aliases": []
+  },
+  {
     "word": "pannenkoek",
     "aliases": []
+  },
+  {
+    "word": "pap",
+    "aliases": [
+      "havermout"
+    ]
   },
   {
     "word": "paprika",
@@ -273,6 +432,10 @@
     "aliases": []
   },
   {
+    "word": "peper",
+    "aliases": []
+  },
+  {
     "word": "pepernoot",
     "aliases": [
       "kruidnoot"
@@ -280,6 +443,10 @@
   },
   {
     "word": "perzik",
+    "aliases": []
+  },
+  {
+    "word": "pinda",
     "aliases": []
   },
   {
@@ -315,6 +482,24 @@
     "aliases": []
   },
   {
+    "word": "rijst",
+    "aliases": []
+  },
+  {
+    "word": "rode biet",
+    "aliases": [
+      "biet"
+    ]
+  },
+  {
+    "word": "rode kool",
+    "aliases": []
+  },
+  {
+    "word": "roze koek",
+    "aliases": []
+  },
+  {
     "word": "rozijn",
     "aliases": []
   },
@@ -337,6 +522,10 @@
     "aliases": []
   },
   {
+    "word": "slagroom",
+    "aliases": []
+  },
+  {
     "word": "smoothie",
     "aliases": []
   },
@@ -355,12 +544,37 @@
     ]
   },
   {
+    "word": "speculaas",
+    "aliases": [
+      "speculaasje"
+    ]
+  },
+  {
+    "word": "sperzieboon",
+    "aliases": [
+      "sperziebonen",
+      "boontjes"
+    ]
+  },
+  {
     "word": "spinazie",
     "aliases": []
   },
   {
+    "word": "spruitjes",
+    "aliases": [
+      "spruit"
+    ]
+  },
+  {
     "word": "stokbrood",
     "aliases": []
+  },
+  {
+    "word": "suiker",
+    "aliases": [
+      "suikerklontje"
+    ]
   },
   {
     "word": "suikerspin",
@@ -393,7 +607,21 @@
     "aliases": []
   },
   {
+    "word": "toverbal",
+    "aliases": []
+  },
+  {
     "word": "ui",
+    "aliases": []
+  },
+  {
+    "word": "visstick",
+    "aliases": [
+      "vissticks"
+    ]
+  },
+  {
+    "word": "vla",
     "aliases": []
   },
   {
@@ -407,8 +635,20 @@
     ]
   },
   {
+    "word": "warme chocolademelk",
+    "aliases": [
+      "chocomel"
+    ]
+  },
+  {
     "word": "water",
     "aliases": []
+  },
+  {
+    "word": "waterijsje",
+    "aliases": [
+      "raketje"
+    ]
   },
   {
     "word": "watermeloen",
@@ -432,6 +672,16 @@
   },
   {
     "word": "yoghurt",
+    "aliases": []
+  },
+  {
+    "word": "zout",
+    "aliases": [
+      "zoutvaatje"
+    ]
+  },
+  {
+    "word": "zuurstok",
     "aliases": []
   }
 ]

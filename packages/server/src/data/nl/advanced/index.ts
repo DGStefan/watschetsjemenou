@@ -6,11 +6,17 @@ import foodDrink from "./food-drink.json";
 import nature from "./nature.json";
 import clothing from "./clothing.json";
 import vehicles from "./vehicles.json";
-import sportsGamesMusic from "./sports-games-music.json";
-import household from "./household.json";
+import sports from "./sports.json";
+import gamesToys from "./games-toys.json";
+import music from "./music.json";
+import objects from "./objects.json";
 import buildingsPlaces from "./buildings-places.json";
-import fantasyHolidays from "./fantasy-holidays.json";
+import countries from "./countries.json";
+import jobs from "./jobs.json";
+import actionsFeelings from "./actions-feelings.json";
 import characters from "./characters.json";
+import celebrities from "./celebrities.json";
+import fantasyHolidays from "./fantasy-holidays.json";
 import abstract from "./abstract.json";
 import sayings from "./sayings.json";
 
@@ -26,11 +32,17 @@ const words: WordEntry[] = [
   ...tag("nl", "nature", nature),
   ...tag("nl", "clothing", clothing),
   ...tag("nl", "vehicles", vehicles),
-  ...tag("nl", "sports-games-music", sportsGamesMusic),
-  ...tag("nl", "household", household),
+  ...tag("nl", "sports", sports),
+  ...tag("nl", "games-toys", gamesToys),
+  ...tag("nl", "music", music),
+  ...tag("nl", "objects", objects),
   ...tag("nl", "buildings-places", buildingsPlaces),
-  ...tag("nl", "fantasy-holidays", fantasyHolidays),
+  ...tag("nl", "countries", countries),
+  ...tag("nl", "jobs", jobs),
+  ...tag("nl", "actions-feelings", actionsFeelings),
   ...tag("nl", "characters", characters),
+  ...tag("nl", "celebrities", celebrities),
+  ...tag("nl", "fantasy-holidays", fantasyHolidays),
   ...tag("nl", "abstract", abstract),
   ...tag("nl", "sayings", sayings),
 ];

@@ -1,7 +1,23 @@
 [
   {
+    "word": "aardbeving",
+    "aliases": []
+  },
+  {
+    "word": "aarde",
+    "aliases": [
+      "de wereld"
+    ]
+  },
+  {
     "word": "appelboom",
     "aliases": []
+  },
+  {
+    "word": "beek",
+    "aliases": [
+      "sloot"
+    ]
   },
   {
     "word": "berg",
@@ -9,6 +25,10 @@
   },
   {
     "word": "bergtop",
+    "aliases": []
+  },
+  {
+    "word": "bessenstruik",
     "aliases": []
   },
   {
@@ -26,11 +46,39 @@
     "aliases": []
   },
   {
+    "word": "boeket",
+    "aliases": [
+      "bos bloemen"
+    ]
+  },
+  {
     "word": "boom",
     "aliases": []
   },
   {
+    "word": "boomstam",
+    "aliases": []
+  },
+  {
+    "word": "boomstronk",
+    "aliases": []
+  },
+  {
+    "word": "boomwortel",
+    "aliases": [
+      "wortels"
+    ]
+  },
+  {
     "word": "bos",
+    "aliases": []
+  },
+  {
+    "word": "bosbrand",
+    "aliases": []
+  },
+  {
+    "word": "brandnetel",
     "aliases": []
   },
   {
@@ -47,6 +95,12 @@
     "word": "dennenboom",
     "aliases": [
       "den"
+    ]
+  },
+  {
+    "word": "doorn",
+    "aliases": [
+      "stekel"
     ]
   },
   {
@@ -70,6 +124,16 @@
     "aliases": []
   },
   {
+    "word": "golven",
+    "aliases": []
+  },
+  {
+    "word": "goud",
+    "aliases": [
+      "goudklomp"
+    ]
+  },
+  {
     "word": "gras",
     "aliases": []
   },
@@ -86,7 +150,17 @@
     ]
   },
   {
+    "word": "herfst",
+    "aliases": [
+      "najaar"
+    ]
+  },
+  {
     "word": "heuvel",
+    "aliases": []
+  },
+  {
+    "word": "hooi",
     "aliases": []
   },
   {
@@ -100,6 +174,13 @@
   {
     "word": "ijspegel",
     "aliases": []
+  },
+  {
+    "word": "jungle",
+    "aliases": [
+      "oerwoud",
+      "regenwoud"
+    ]
   },
   {
     "word": "kastanje",
@@ -116,8 +197,24 @@
     "aliases": []
   },
   {
+    "word": "koraal",
+    "aliases": [
+      "koraalrif"
+    ]
+  },
+  {
     "word": "kust",
     "aliases": []
+  },
+  {
+    "word": "lava",
+    "aliases": []
+  },
+  {
+    "word": "lente",
+    "aliases": [
+      "voorjaar"
+    ]
   },
   {
     "word": "maan",
@@ -140,7 +237,39 @@
     ]
   },
   {
+    "word": "moestuin",
+    "aliases": [
+      "groentetuin"
+    ]
+  },
+  {
+    "word": "mos",
+    "aliases": []
+  },
+  {
+    "word": "nacht",
+    "aliases": []
+  },
+  {
+    "word": "nest",
+    "aliases": [
+      "vogelnest"
+    ]
+  },
+  {
+    "word": "noordpool",
+    "aliases": []
+  },
+  {
     "word": "oceaan",
+    "aliases": []
+  },
+  {
+    "word": "orkaan",
+    "aliases": []
+  },
+  {
+    "word": "overstroming",
     "aliases": []
   },
   {
@@ -160,6 +289,12 @@
     "aliases": []
   },
   {
+    "word": "plas",
+    "aliases": [
+      "regenplas"
+    ]
+  },
+  {
     "word": "regen",
     "aliases": []
   },
@@ -176,6 +311,10 @@
     "aliases": []
   },
   {
+    "word": "rook",
+    "aliases": []
+  },
+  {
     "word": "roos",
     "aliases": []
   },
@@ -184,7 +323,21 @@
     "aliases": []
   },
   {
+    "word": "saturnus",
+    "aliases": []
+  },
+  {
+    "word": "schelp",
+    "aliases": [
+      "schelpen"
+    ]
+  },
+  {
     "word": "sneeuw",
+    "aliases": []
+  },
+  {
+    "word": "sneeuwstorm",
     "aliases": []
   },
   {
@@ -238,6 +391,10 @@
     "aliases": []
   },
   {
+    "word": "vlam",
+    "aliases": []
+  },
+  {
     "word": "vulkaan",
     "aliases": []
   },
@@ -260,6 +417,10 @@
     "aliases": []
   },
   {
+    "word": "winter",
+    "aliases": []
+  },
+  {
     "word": "woestijn",
     "aliases": []
   },
@@ -276,6 +437,14 @@
     "aliases": []
   },
   {
+    "word": "zeewier",
+    "aliases": []
+  },
+  {
+    "word": "zomer",
+    "aliases": []
+  },
+  {
     "word": "zon",
     "aliases": []
   },
@@ -286,5 +455,15 @@
   {
     "word": "zonsondergang",
     "aliases": []
+  },
+  {
+    "word": "zonsopgang",
+    "aliases": []
+  },
+  {
+    "word": "zuidpool",
+    "aliases": [
+      "antarctica"
+    ]
   }
 ]

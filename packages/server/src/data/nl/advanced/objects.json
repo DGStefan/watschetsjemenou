@@ -4,6 +4,10 @@
     "aliases": []
   },
   {
+    "word": "babyfoon",
+    "aliases": []
+  },
+  {
     "word": "bankbiljet",
     "aliases": []
   },
@@ -52,6 +56,12 @@
     "aliases": []
   },
   {
+    "word": "breinaalden",
+    "aliases": [
+      "breien"
+    ]
+  },
+  {
     "word": "brievenbus",
     "aliases": []
   },
@@ -80,6 +90,10 @@
     "aliases": []
   },
   {
+    "word": "deodorant",
+    "aliases": []
+  },
+  {
     "word": "duimstok",
     "aliases": [
       "vouwmeter"
@@ -90,6 +104,10 @@
     "aliases": [
       "aardappelschiller"
     ]
+  },
+  {
+    "word": "e-reader",
+    "aliases": []
   },
   {
     "word": "eettafel",
@@ -128,6 +146,10 @@
     "aliases": []
   },
   {
+    "word": "hoogslaper",
+    "aliases": []
+  },
+  {
     "word": "kaasschaaf",
     "aliases": []
   },
@@ -136,7 +158,15 @@
     "aliases": []
   },
   {
+    "word": "kanon",
+    "aliases": []
+  },
+  {
     "word": "kapstok",
+    "aliases": []
+  },
+  {
+    "word": "kattenluik",
     "aliases": []
   },
   {
@@ -228,6 +258,18 @@
     "aliases": []
   },
   {
+    "word": "pincet",
+    "aliases": []
+  },
+  {
+    "word": "powerbank",
+    "aliases": []
+  },
+  {
+    "word": "punaise",
+    "aliases": []
+  },
+  {
     "word": "puntenslijper",
     "aliases": []
   },
@@ -278,6 +320,10 @@
     "aliases": []
   },
   {
+    "word": "smartwatch",
+    "aliases": []
+  },
+  {
     "word": "snijplank",
     "aliases": []
   },
@@ -314,6 +360,10 @@
     "aliases": []
   },
   {
+    "word": "stethoscoop",
+    "aliases": []
+  },
+  {
     "word": "stofzuigerslang",
     "aliases": []
   },
@@ -342,6 +392,10 @@
     "aliases": []
   },
   {
+    "word": "usb-stick",
+    "aliases": []
+  },
+  {
     "word": "vaatwasser",
     "aliases": [
       "afwasmachine"
@@ -353,6 +407,10 @@
   },
   {
     "word": "verlengsnoer",
+    "aliases": []
+  },
+  {
+    "word": "vishaak",
     "aliases": []
   },
   {
@@ -381,6 +439,10 @@
   },
   {
     "word": "waterpas",
+    "aliases": []
+  },
+  {
+    "word": "webcam",
     "aliases": []
   },
   {

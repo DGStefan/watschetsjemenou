@@ -4,6 +4,10 @@
     "aliases": []
   },
   {
+    "word": "arrenslee",
+    "aliases": []
+  },
+  {
     "word": "auto",
     "aliases": [
       "wagen"
@@ -14,10 +18,22 @@
     "aliases": []
   },
   {
+    "word": "batmobiel",
+    "aliases": []
+  },
+  {
     "word": "bestelbus",
     "aliases": [
       "bestelwagen"
     ]
+  },
+  {
+    "word": "bestuurbare auto",
+    "aliases": []
+  },
+  {
+    "word": "bolderkar",
+    "aliases": []
   },
   {
     "word": "boot",
@@ -33,6 +49,12 @@
     "word": "brommer",
     "aliases": [
       "bromfiets"
+    ]
+  },
+  {
+    "word": "buggy",
+    "aliases": [
+      "wandelwagen"
     ]
   },
   {
@@ -58,11 +80,23 @@
     "aliases": []
   },
   {
+    "word": "crossmotor",
+    "aliases": []
+  },
+  {
     "word": "driewieler",
     "aliases": []
   },
   {
+    "word": "drone",
+    "aliases": []
+  },
+  {
     "word": "eenwieler",
+    "aliases": []
+  },
+  {
+    "word": "elektrische step",
     "aliases": []
   },
   {
@@ -72,11 +106,30 @@
     ]
   },
   {
+    "word": "formule 1-auto",
+    "aliases": [
+      "formule 1",
+      "f1-auto"
+    ]
+  },
+  {
+    "word": "golfkarretje",
+    "aliases": []
+  },
+  {
     "word": "graafmachine",
     "aliases": []
   },
   {
     "word": "helikopter",
+    "aliases": []
+  },
+  {
+    "word": "hondenslee",
+    "aliases": []
+  },
+  {
+    "word": "hoverboard",
     "aliases": []
   },
   {
@@ -104,7 +157,21 @@
     "aliases": []
   },
   {
+    "word": "ligfiets",
+    "aliases": []
+  },
+  {
+    "word": "limousine",
+    "aliases": [
+      "limo"
+    ]
+  },
+  {
     "word": "locomotief",
+    "aliases": []
+  },
+  {
+    "word": "loopfiets",
     "aliases": []
   },
   {
@@ -115,6 +182,10 @@
   },
   {
     "word": "metro",
+    "aliases": []
+  },
+  {
+    "word": "monstertruck",
     "aliases": []
   },
   {
@@ -130,7 +201,19 @@
     ]
   },
   {
-    "word": "onderzeeer",
+    "word": "onderzeeër",
+    "aliases": [
+      "duikboot"
+    ]
+  },
+  {
+    "word": "papieren vliegtuig",
+    "aliases": [
+      "papieren vliegtuigje"
+    ]
+  },
+  {
+    "word": "piratenschip",
     "aliases": []
   },
   {
@@ -160,11 +243,23 @@
     ]
   },
   {
+    "word": "rollator",
+    "aliases": []
+  },
+  {
     "word": "rolstoel",
     "aliases": []
   },
   {
+    "word": "rubberboot",
+    "aliases": []
+  },
+  {
     "word": "ruimteschip",
+    "aliases": []
+  },
+  {
+    "word": "schoolbus",
     "aliases": []
   },
   {
@@ -178,6 +273,12 @@
   {
     "word": "slee",
     "aliases": []
+  },
+  {
+    "word": "sleepwagen",
+    "aliases": [
+      "takelwagen"
+    ]
   },
   {
     "word": "speedboot",
@@ -206,6 +307,10 @@
     ]
   },
   {
+    "word": "strooiwagen",
+    "aliases": []
+  },
+  {
     "word": "tandem",
     "aliases": []
   },
@@ -220,6 +325,10 @@
     "aliases": []
   },
   {
+    "word": "titanic",
+    "aliases": []
+  },
+  {
     "word": "tractor",
     "aliases": [
       "trekker"
@@ -230,7 +339,15 @@
     "aliases": []
   },
   {
+    "word": "trapauto",
+    "aliases": []
+  },
+  {
     "word": "trein",
+    "aliases": []
+  },
+  {
+    "word": "veegwagen",
     "aliases": []
   },
   {
@@ -241,11 +358,23 @@
     ]
   },
   {
+    "word": "vikingschip",
+    "aliases": []
+  },
+  {
+    "word": "vissersboot",
+    "aliases": []
+  },
+  {
     "word": "vliegtuig",
     "aliases": []
   },
   {
     "word": "vlot",
+    "aliases": []
+  },
+  {
+    "word": "vrachtschip",
     "aliases": []
   },
   {
@@ -261,11 +390,22 @@
     ]
   },
   {
-    "word": "wagen",
+    "word": "wagon",
     "aliases": []
   },
   {
-    "word": "wagon",
+    "word": "wals",
+    "aliases": [
+      "stoomwals",
+      "pletwals"
+    ]
+  },
+  {
+    "word": "waterfiets",
+    "aliases": []
+  },
+  {
+    "word": "woonboot",
     "aliases": []
   },
   {

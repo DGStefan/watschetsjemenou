@@ -1,6 +1,46 @@
 [
   {
+    "word": "aladdin",
+    "aliases": []
+  },
+  {
+    "word": "angry birds",
+    "aliases": [
+      "angry bird"
+    ]
+  },
+  {
+    "word": "ariel",
+    "aliases": [
+      "de kleine zeemeermin"
+    ]
+  },
+  {
+    "word": "assepoester",
+    "aliases": [
+      "cinderella"
+    ]
+  },
+  {
     "word": "asterix",
+    "aliases": []
+  },
+  {
+    "word": "baby yoda",
+    "aliases": [
+      "grogu"
+    ]
+  },
+  {
+    "word": "baloe",
+    "aliases": []
+  },
+  {
+    "word": "bambi",
+    "aliases": []
+  },
+  {
+    "word": "barbapapa",
     "aliases": []
   },
   {
@@ -10,7 +50,27 @@
     ]
   },
   {
+    "word": "bassie en adriaan",
+    "aliases": [
+      "bassie"
+    ]
+  },
+  {
     "word": "batman",
+    "aliases": []
+  },
+  {
+    "word": "belle en het beest",
+    "aliases": []
+  },
+  {
+    "word": "bert en ernie",
+    "aliases": [
+      "ernie"
+    ]
+  },
+  {
+    "word": "bob de bouwer",
     "aliases": []
   },
   {
@@ -18,7 +78,19 @@
     "aliases": []
   },
   {
+    "word": "brandweerman sam",
+    "aliases": []
+  },
+  {
     "word": "bugs bunny",
+    "aliases": []
+  },
+  {
+    "word": "bumba",
+    "aliases": []
+  },
+  {
+    "word": "buurman en buurman",
     "aliases": []
   },
   {
@@ -32,14 +104,81 @@
     "aliases": []
   },
   {
+    "word": "casper het spookje",
+    "aliases": [
+      "casper"
+    ]
+  },
+  {
+    "word": "catwoman",
+    "aliases": [
+      "cat woman"
+    ]
+  },
+  {
+    "word": "creeper",
+    "aliases": [
+      "minecraft"
+    ]
+  },
+  {
+    "word": "daffy duck",
+    "aliases": []
+  },
+  {
+    "word": "dagobert duck",
+    "aliases": [
+      "oom dagobert",
+      "dagobert"
+    ]
+  },
+  {
     "word": "darth vader",
     "aliases": []
+  },
+  {
+    "word": "de drie biggetjes",
+    "aliases": [
+      "drie biggetjes"
+    ]
+  },
+  {
+    "word": "de wolf en de zeven geitjes",
+    "aliases": []
+  },
+  {
+    "word": "dikkie dik",
+    "aliases": []
+  },
+  {
+    "word": "dombo",
+    "aliases": [
+      "dumbo"
+    ]
   },
   {
     "word": "donald duck",
     "aliases": [
       "donald"
     ]
+  },
+  {
+    "word": "donkey kong",
+    "aliases": []
+  },
+  {
+    "word": "doornroosje",
+    "aliases": []
+  },
+  {
+    "word": "dora",
+    "aliases": [
+      "dora the explorer"
+    ]
+  },
+  {
+    "word": "elmo",
+    "aliases": []
   },
   {
     "word": "elsa",
@@ -52,11 +191,29 @@
     ]
   },
   {
+    "word": "frankenstein",
+    "aliases": [
+      "monster van frankenstein"
+    ]
+  },
+  {
     "word": "garfield",
     "aliases": []
   },
   {
+    "word": "gelaarsde kat",
+    "aliases": []
+  },
+  {
+    "word": "godzilla",
+    "aliases": []
+  },
+  {
     "word": "goofy",
+    "aliases": []
+  },
+  {
+    "word": "hans en grietje",
     "aliases": []
   },
   {
@@ -86,10 +243,42 @@
     ]
   },
   {
+    "word": "jip en janneke",
+    "aliases": []
+  },
+  {
+    "word": "kapitein haak",
+    "aliases": [
+      "captain hook"
+    ]
+  },
+  {
+    "word": "katrien duck",
+    "aliases": [
+      "katrien"
+    ]
+  },
+  {
     "word": "kermit de kikker",
     "aliases": [
       "kermit"
     ]
+  },
+  {
+    "word": "king kong",
+    "aliases": []
+  },
+  {
+    "word": "kirby",
+    "aliases": []
+  },
+  {
+    "word": "klein duimpje",
+    "aliases": []
+  },
+  {
+    "word": "koekiemonster",
+    "aliases": []
   },
   {
     "word": "kuifje",
@@ -98,10 +287,22 @@
     ]
   },
   {
+    "word": "kwik kwek en kwak",
+    "aliases": []
+  },
+  {
     "word": "mario",
     "aliases": [
       "super mario"
     ]
+  },
+  {
+    "word": "maya de bij",
+    "aliases": []
+  },
+  {
+    "word": "mega mindy",
+    "aliases": []
   },
   {
     "word": "mickey mouse",
@@ -116,9 +317,32 @@
     ]
   },
   {
+    "word": "minnie mouse",
+    "aliases": [
+      "minnie"
+    ]
+  },
+  {
+    "word": "mowgli",
+    "aliases": []
+  },
+  {
+    "word": "nemo",
+    "aliases": [
+      "finding nemo"
+    ]
+  },
+  {
     "word": "nijntje",
     "aliases": [
       "miffy"
+    ]
+  },
+  {
+    "word": "ninja turtles",
+    "aliases": [
+      "turtles",
+      "ninja turtle"
     ]
   },
   {
@@ -136,12 +360,99 @@
     ]
   },
   {
+    "word": "paddington",
+    "aliases": [
+      "paddington beer"
+    ]
+  },
+  {
+    "word": "paw patrol",
+    "aliases": []
+  },
+  {
+    "word": "peppa pig",
+    "aliases": []
+  },
+  {
+    "word": "peter pan",
+    "aliases": []
+  },
+  {
+    "word": "pieter post",
+    "aliases": []
+  },
+  {
     "word": "pikachu",
     "aliases": []
   },
   {
+    "word": "pino",
+    "aliases": []
+  },
+  {
+    "word": "pinokkio",
+    "aliases": []
+  },
+  {
+    "word": "pippi langkous",
+    "aliases": [
+      "pippi"
+    ]
+  },
+  {
+    "word": "pluk van de petteflet",
+    "aliases": [
+      "pluk"
+    ]
+  },
+  {
     "word": "pluto",
     "aliases": []
+  },
+  {
+    "word": "popeye",
+    "aliases": []
+  },
+  {
+    "word": "princess peach",
+    "aliases": [
+      "peach",
+      "prinses peach"
+    ]
+  },
+  {
+    "word": "rapunzel",
+    "aliases": [
+      "raponsje"
+    ]
+  },
+  {
+    "word": "repelsteeltje",
+    "aliases": []
+  },
+  {
+    "word": "robin",
+    "aliases": []
+  },
+  {
+    "word": "robin hood",
+    "aliases": []
+  },
+  {
+    "word": "roodkapje",
+    "aliases": []
+  },
+  {
+    "word": "roze panter",
+    "aliases": [
+      "pink panther"
+    ]
+  },
+  {
+    "word": "samson en gert",
+    "aliases": [
+      "samson"
+    ]
   },
   {
     "word": "scooby doo",
@@ -154,11 +465,22 @@
     "aliases": []
   },
   {
+    "word": "simba",
+    "aliases": [
+      "de leeuwenkoning",
+      "lion king"
+    ]
+  },
+  {
     "word": "smurf",
     "aliases": [
       "smurfen",
       "de smurfen"
     ]
+  },
+  {
+    "word": "sneeuwwitje",
+    "aliases": []
   },
   {
     "word": "sonic",
@@ -179,6 +501,12 @@
     ]
   },
   {
+    "word": "stitch",
+    "aliases": [
+      "lilo en stitch"
+    ]
+  },
+  {
     "word": "stormtrooper",
     "aliases": []
   },
@@ -187,15 +515,51 @@
     "aliases": []
   },
   {
+    "word": "suske en wiske",
+    "aliases": []
+  },
+  {
+    "word": "tarzan",
+    "aliases": []
+  },
+  {
+    "word": "teletubbies",
+    "aliases": [
+      "teletubbie"
+    ]
+  },
+  {
     "word": "the joker",
     "aliases": [
       "joker"
     ]
   },
   {
+    "word": "thomas de trein",
+    "aliases": [
+      "thomas de stoomlocomotief"
+    ]
+  },
+  {
+    "word": "tinkerbell",
+    "aliases": [
+      "tinkelbel"
+    ]
+  },
+  {
     "word": "tom en jerry",
     "aliases": [
       "tom and jerry"
+    ]
+  },
+  {
+    "word": "tweety",
+    "aliases": []
+  },
+  {
+    "word": "wall-e",
+    "aliases": [
+      "walle"
     ]
   },
   {

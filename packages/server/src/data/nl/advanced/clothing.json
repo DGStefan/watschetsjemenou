@@ -1,5 +1,9 @@
 [
   {
+    "word": "aktetas",
+    "aliases": []
+  },
+  {
     "word": "badjas",
     "aliases": []
   },
@@ -42,6 +46,16 @@
     "aliases": []
   },
   {
+    "word": "kilt",
+    "aliases": [
+      "schotse rok"
+    ]
+  },
+  {
+    "word": "kimono",
+    "aliases": []
+  },
+  {
     "word": "korset",
     "aliases": []
   },
@@ -51,6 +65,10 @@
   },
   {
     "word": "manchetknoop",
+    "aliases": []
+  },
+  {
+    "word": "monocle",
     "aliases": []
   },
   {
@@ -96,8 +114,22 @@
     ]
   },
   {
+    "word": "toga",
+    "aliases": []
+  },
+  {
     "word": "tulband",
     "aliases": []
+  },
+  {
+    "word": "uniform",
+    "aliases": []
+  },
+  {
+    "word": "wetsuit",
+    "aliases": [
+      "duikpak"
+    ]
   },
   {
     "word": "winterjas",

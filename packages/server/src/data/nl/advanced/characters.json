@@ -1,6 +1,18 @@
 [
   {
+    "word": "alfred jodocus kwak",
+    "aliases": []
+  },
+  {
+    "word": "among us",
+    "aliases": []
+  },
+  {
     "word": "beetlejuice",
+    "aliases": []
+  },
+  {
+    "word": "betty boop",
     "aliases": []
   },
   {
@@ -18,6 +30,10 @@
     ]
   },
   {
+    "word": "calimero",
+    "aliases": []
+  },
+  {
     "word": "chewbacca",
     "aliases": [
       "chewie"
@@ -28,7 +44,19 @@
     "aliases": []
   },
   {
+    "word": "de denker",
+    "aliases": []
+  },
+  {
     "word": "deadpool",
+    "aliases": []
+  },
+  {
+    "word": "dik trom",
+    "aliases": []
+  },
+  {
+    "word": "droopy",
     "aliases": []
   },
   {
@@ -79,9 +107,23 @@
     ]
   },
   {
+    "word": "heidi",
+    "aliases": []
+  },
+  {
+    "word": "hercules",
+    "aliases": []
+  },
+  {
     "word": "hermelien",
     "aliases": [
       "hermione"
+    ]
+  },
+  {
+    "word": "het meisje met de parel",
+    "aliases": [
+      "meisje met de parel"
     ]
   },
   {
@@ -126,6 +168,12 @@
     "aliases": []
   },
   {
+    "word": "lightning mcqueen",
+    "aliases": [
+      "bliksem mcqueen"
+    ]
+  },
+  {
     "word": "link",
     "aliases": []
   },
@@ -135,6 +183,10 @@
   },
   {
     "word": "luigi",
+    "aliases": []
+  },
+  {
+    "word": "mary poppins",
     "aliases": []
   },
   {
@@ -148,9 +200,24 @@
     "aliases": []
   },
   {
+    "word": "mike wazowski",
+    "aliases": []
+  },
+  {
+    "word": "mona lisa",
+    "aliases": []
+  },
+  {
     "word": "mr bean",
     "aliases": [
       "meneer bean"
+    ]
+  },
+  {
+    "word": "ollie b. bommel",
+    "aliases": [
+      "heer bommel",
+      "bommel"
     ]
   },
   {
@@ -168,7 +235,21 @@
     ]
   },
   {
+    "word": "ratatouille",
+    "aliases": []
+  },
+  {
+    "word": "road runner",
+    "aliases": [
+      "roadrunner"
+    ]
+  },
+  {
     "word": "robocop",
+    "aliases": []
+  },
+  {
+    "word": "sherlock holmes",
     "aliases": []
   },
   {
@@ -196,6 +277,14 @@
     "aliases": []
   },
   {
+    "word": "toad",
+    "aliases": []
+  },
+  {
+    "word": "tom poes",
+    "aliases": []
+  },
+  {
     "word": "voldemort",
     "aliases": []
   },
@@ -220,5 +309,9 @@
       "princess zelda",
       "prinses zelda"
     ]
+  },
+  {
+    "word": "zorro",
+    "aliases": []
   }
 ]

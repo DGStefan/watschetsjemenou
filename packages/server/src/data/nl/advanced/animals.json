@@ -1,5 +1,9 @@
 [
   {
+    "word": "albatros",
+    "aliases": []
+  },
+  {
     "word": "alpaca",
     "aliases": []
   },
@@ -26,11 +30,23 @@
     "aliases": []
   },
   {
+    "word": "buffel",
+    "aliases": []
+  },
+  {
     "word": "chimpansee",
     "aliases": []
   },
   {
+    "word": "chinchilla",
+    "aliases": []
+  },
+  {
     "word": "cobra",
+    "aliases": []
+  },
+  {
+    "word": "condor",
     "aliases": []
   },
   {
@@ -50,6 +66,10 @@
     "aliases": [
       "wild zwijn"
     ]
+  },
+  {
+    "word": "fazant",
+    "aliases": []
   },
   {
     "word": "fret",
@@ -88,11 +108,19 @@
     "aliases": []
   },
   {
+    "word": "karper",
+    "aliases": []
+  },
+  {
     "word": "kolibrie",
     "aliases": []
   },
   {
     "word": "kraanvogel",
+    "aliases": []
+  },
+  {
+    "word": "kwartel",
     "aliases": []
   },
   {
@@ -112,6 +140,10 @@
     "aliases": []
   },
   {
+    "word": "marmot",
+    "aliases": []
+  },
+  {
     "word": "miereneter",
     "aliases": []
   },
@@ -120,7 +152,21 @@
     "aliases": []
   },
   {
+    "word": "muilezel",
+    "aliases": [
+      "muildier"
+    ]
+  },
+  {
     "word": "narwal",
+    "aliases": []
+  },
+  {
+    "word": "nerts",
+    "aliases": []
+  },
+  {
+    "word": "okapi",
     "aliases": []
   },
   {
@@ -138,13 +184,45 @@
     "aliases": []
   },
   {
+    "word": "patrijs",
+    "aliases": []
+  },
+  {
     "word": "poema",
     "aliases": [
       "bergleeuw"
     ]
   },
   {
+    "word": "pterodactylus",
+    "aliases": [
+      "vliegende dinosaurus"
+    ]
+  },
+  {
+    "word": "python",
+    "aliases": []
+  },
+  {
+    "word": "rog",
+    "aliases": [
+      "pijlstaartrog"
+    ]
+  },
+  {
     "word": "sabeltandtijger",
+    "aliases": []
+  },
+  {
+    "word": "schotse hooglander",
+    "aliases": []
+  },
+  {
+    "word": "siamese kat",
+    "aliases": []
+  },
+  {
+    "word": "snoek",
     "aliases": []
   },
   {
@@ -160,11 +238,35 @@
     "aliases": []
   },
   {
+    "word": "tasmaanse duivel",
+    "aliases": []
+  },
+  {
     "word": "toekan",
     "aliases": []
   },
   {
+    "word": "triceratops",
+    "aliases": []
+  },
+  {
+    "word": "valk",
+    "aliases": []
+  },
+  {
+    "word": "varaan",
+    "aliases": []
+  },
+  {
+    "word": "vogelbekdier",
+    "aliases": []
+  },
+  {
     "word": "wezel",
+    "aliases": []
+  },
+  {
+    "word": "wombat",
     "aliases": []
   },
   {

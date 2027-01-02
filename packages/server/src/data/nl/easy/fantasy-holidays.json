@@ -6,13 +6,11 @@
     ]
   },
   {
-    "word": "astronaut",
-    "aliases": [
-      "ruimtevaarder"
-    ]
+    "word": "ballon",
+    "aliases": []
   },
   {
-    "word": "ballon",
+    "word": "bigfoot",
     "aliases": []
   },
   {
@@ -23,7 +21,7 @@
     ]
   },
   {
-    "word": "clown",
+    "word": "carnaval",
     "aliases": []
   },
   {
@@ -35,17 +33,11 @@
     "aliases": []
   },
   {
-    "word": "cowboy",
+    "word": "draak",
     "aliases": []
   },
   {
-    "word": "dokter",
-    "aliases": [
-      "arts"
-    ]
-  },
-  {
-    "word": "draak",
+    "word": "dracula",
     "aliases": []
   },
   {
@@ -61,11 +53,23 @@
     "aliases": []
   },
   {
+    "word": "duivelshoorns",
+    "aliases": []
+  },
+  {
     "word": "eenhoorn",
     "aliases": []
   },
   {
+    "word": "eieren zoeken",
+    "aliases": []
+  },
+  {
     "word": "elf",
+    "aliases": []
+  },
+  {
+    "word": "elfenvleugels",
     "aliases": []
   },
   {
@@ -88,11 +92,29 @@
     ]
   },
   {
+    "word": "geest uit de fles",
+    "aliases": [
+      "geest uit de lamp"
+    ]
+  },
+  {
+    "word": "glazen muiltje",
+    "aliases": []
+  },
+  {
+    "word": "halloween",
+    "aliases": []
+  },
+  {
     "word": "heks",
     "aliases": []
   },
   {
     "word": "heksenhoed",
+    "aliases": []
+  },
+  {
+    "word": "heksenhuisje",
     "aliases": []
   },
   {
@@ -106,6 +128,10 @@
     "aliases": [
       "kerstbol"
     ]
+  },
+  {
+    "word": "kerstdiner",
+    "aliases": []
   },
   {
     "word": "kerstkrans",
@@ -126,6 +152,12 @@
     "aliases": []
   },
   {
+    "word": "kikkerkoning",
+    "aliases": [
+      "kikkerprins"
+    ]
+  },
+  {
     "word": "koning",
     "aliases": []
   },
@@ -134,11 +166,11 @@
     "aliases": []
   },
   {
-    "word": "kristal",
+    "word": "koningsdag",
     "aliases": []
   },
   {
-    "word": "kroontje",
+    "word": "kristal",
     "aliases": []
   },
   {
@@ -154,7 +186,40 @@
     "aliases": []
   },
   {
+    "word": "oudjaar",
+    "aliases": [
+      "oud en nieuw",
+      "oudejaarsavond"
+    ]
+  },
+  {
+    "word": "paasei",
+    "aliases": []
+  },
+  {
+    "word": "paashaas",
+    "aliases": []
+  },
+  {
+    "word": "pakjesavond",
+    "aliases": []
+  },
+  {
+    "word": "peperkoekenhuisje",
+    "aliases": [
+      "snoephuisje"
+    ]
+  },
+  {
     "word": "piraat",
+    "aliases": []
+  },
+  {
+    "word": "piratenvlag",
+    "aliases": []
+  },
+  {
+    "word": "pot met goud",
     "aliases": []
   },
   {
@@ -182,7 +247,15 @@
     "aliases": []
   },
   {
+    "word": "schatgraver",
+    "aliases": []
+  },
+  {
     "word": "schild",
+    "aliases": []
+  },
+  {
+    "word": "schoen zetten",
     "aliases": []
   },
   {
@@ -190,10 +263,21 @@
     "aliases": []
   },
   {
+    "word": "sinterklaas",
+    "aliases": [
+      "sint",
+      "sint nicolaas"
+    ]
+  },
+  {
     "word": "skelet",
     "aliases": [
       "geraamte"
     ]
+  },
+  {
+    "word": "slee van de kerstman",
+    "aliases": []
   },
   {
     "word": "slinger",
@@ -214,10 +298,24 @@
     ]
   },
   {
+    "word": "sprookjesboek",
+    "aliases": []
+  },
+  {
+    "word": "stoomboot van sinterklaas",
+    "aliases": [
+      "pakjesboot"
+    ]
+  },
+  {
     "word": "taartkaarsje",
     "aliases": [
       "verjaardagskaarsje"
     ]
+  },
+  {
+    "word": "tandenfee",
+    "aliases": []
   },
   {
     "word": "toeter",
@@ -230,6 +328,12 @@
     "aliases": []
   },
   {
+    "word": "toverboek",
+    "aliases": [
+      "spreukenboek"
+    ]
+  },
+  {
     "word": "toverhoed",
     "aliases": [
       "tovenaarshoed"
@@ -237,7 +341,9 @@
   },
   {
     "word": "toverstok",
-    "aliases": []
+    "aliases": [
+      "toverstaf"
+    ]
   },
   {
     "word": "trol",
@@ -254,7 +360,21 @@
     ]
   },
   {
+    "word": "valentijnsdag",
+    "aliases": [
+      "valentijn"
+    ]
+  },
+  {
     "word": "vampier",
+    "aliases": []
+  },
+  {
+    "word": "verjaardag",
+    "aliases": []
+  },
+  {
+    "word": "verkleedkleren",
     "aliases": []
   },
   {
@@ -272,7 +392,21 @@
     "aliases": []
   },
   {
+    "word": "wensput",
+    "aliases": []
+  },
+  {
+    "word": "yeti",
+    "aliases": [
+      "verschrikkelijke sneeuwman"
+    ]
+  },
+  {
     "word": "zeemeermin",
+    "aliases": []
+  },
+  {
+    "word": "zeemonster",
     "aliases": []
   },
   {

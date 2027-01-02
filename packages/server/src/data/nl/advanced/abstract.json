@@ -191,7 +191,9 @@
   },
   {
     "word": "spiegelbeeld",
-    "aliases": []
+    "aliases": [
+      "weerspiegeling"
+    ]
   },
   {
     "word": "stilte",
@@ -249,10 +251,6 @@
   },
   {
     "word": "waarheid",
-    "aliases": []
-  },
-  {
-    "word": "weerspiegeling",
     "aliases": []
   },
   {

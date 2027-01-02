@@ -11,6 +11,7 @@ Volgende versie
 ---------------
 Nieuw
 - Meer dieren als avatar, zoals een vos en een rode panda.
+- Veel meer woorden, ook over landen, beroepen en beroemdheden.
 
 Gewijzigd
 - Elk boekje is een strook die vanzelf groeit, voor iedereen gelijk. Terugscrollen

@@ -1,6 +1,30 @@
 [
   {
+    "word": "badkamer",
+    "aliases": []
+  },
+  {
+    "word": "bakkerij",
+    "aliases": []
+  },
+  {
+    "word": "balkon",
+    "aliases": []
+  },
+  {
+    "word": "big ben",
+    "aliases": []
+  },
+  {
+    "word": "bioscoop",
+    "aliases": []
+  },
+  {
     "word": "boerderij",
+    "aliases": []
+  },
+  {
+    "word": "brandweerkazerne",
     "aliases": []
   },
   {
@@ -14,6 +38,20 @@
     ]
   },
   {
+    "word": "camping",
+    "aliases": []
+  },
+  {
+    "word": "chinese muur",
+    "aliases": []
+  },
+  {
+    "word": "circus",
+    "aliases": [
+      "circustent"
+    ]
+  },
+  {
     "word": "dak",
     "aliases": []
   },
@@ -22,11 +60,35 @@
     "aliases": []
   },
   {
+    "word": "dierentuin",
+    "aliases": []
+  },
+  {
+    "word": "disco",
+    "aliases": [
+      "discotheek"
+    ]
+  },
+  {
+    "word": "doolhof",
+    "aliases": [
+      "labyrint"
+    ]
+  },
+  {
     "word": "dorp",
     "aliases": []
   },
   {
+    "word": "eiffeltoren",
+    "aliases": []
+  },
+  {
     "word": "fabriek",
+    "aliases": []
+  },
+  {
+    "word": "fietspad",
     "aliases": []
   },
   {
@@ -38,6 +100,16 @@
     "aliases": []
   },
   {
+    "word": "gevangenis",
+    "aliases": [
+      "cel"
+    ]
+  },
+  {
+    "word": "golfbaan",
+    "aliases": []
+  },
+  {
     "word": "haven",
     "aliases": []
   },
@@ -46,6 +118,10 @@
     "aliases": [
       "hekje"
     ]
+  },
+  {
+    "word": "hotel",
+    "aliases": []
   },
   {
     "word": "huis",
@@ -60,11 +136,47 @@
     "aliases": []
   },
   {
+    "word": "ijsbaan",
+    "aliases": []
+  },
+  {
+    "word": "ijssalon",
+    "aliases": []
+  },
+  {
     "word": "kasteel",
     "aliases": []
   },
   {
+    "word": "kelder",
+    "aliases": []
+  },
+  {
     "word": "kerk",
+    "aliases": []
+  },
+  {
+    "word": "kerkhof",
+    "aliases": [
+      "begraafplaats"
+    ]
+  },
+  {
+    "word": "keuken",
+    "aliases": []
+  },
+  {
+    "word": "kinderboerderij",
+    "aliases": []
+  },
+  {
+    "word": "klaslokaal",
+    "aliases": [
+      "klas"
+    ]
+  },
+  {
+    "word": "kleedkamer",
     "aliases": []
   },
   {
@@ -76,6 +188,18 @@
     "aliases": [
       "marktkraam"
     ]
+  },
+  {
+    "word": "kruispunt",
+    "aliases": []
+  },
+  {
+    "word": "lift",
+    "aliases": []
+  },
+  {
+    "word": "markt",
+    "aliases": []
   },
   {
     "word": "molen",
@@ -98,7 +222,19 @@
     "aliases": []
   },
   {
+    "word": "parkeerplaats",
+    "aliases": []
+  },
+  {
+    "word": "perron",
+    "aliases": []
+  },
+  {
     "word": "piramide",
+    "aliases": []
+  },
+  {
+    "word": "politiebureau",
     "aliases": []
   },
   {
@@ -116,7 +252,31 @@
     "aliases": []
   },
   {
+    "word": "racebaan",
+    "aliases": [
+      "racecircuit"
+    ]
+  },
+  {
+    "word": "restaurant",
+    "aliases": []
+  },
+  {
+    "word": "rijtjeshuis",
+    "aliases": []
+  },
+  {
+    "word": "scheve toren van pisa",
+    "aliases": [
+      "toren van pisa"
+    ]
+  },
+  {
     "word": "school",
+    "aliases": []
+  },
+  {
+    "word": "schoolplein",
     "aliases": []
   },
   {
@@ -128,12 +288,43 @@
     "aliases": []
   },
   {
+    "word": "skipiste",
+    "aliases": []
+  },
+  {
+    "word": "slaapkamer",
+    "aliases": []
+  },
+  {
+    "word": "snackbar",
+    "aliases": [
+      "frietkraam"
+    ]
+  },
+  {
+    "word": "snelweg",
+    "aliases": []
+  },
+  {
     "word": "speeltuin",
     "aliases": []
   },
   {
+    "word": "spoorweg",
+    "aliases": [
+      "spoor",
+      "rails"
+    ]
+  },
+  {
     "word": "stad",
     "aliases": []
+  },
+  {
+    "word": "stadhuis",
+    "aliases": [
+      "gemeentehuis"
+    ]
   },
   {
     "word": "stadion",
@@ -152,12 +343,36 @@
     ]
   },
   {
+    "word": "stoep",
+    "aliases": [
+      "trottoir"
+    ]
+  },
+  {
+    "word": "supermarkt",
+    "aliases": []
+  },
+  {
     "word": "tankstation",
     "aliases": []
   },
   {
     "word": "tempel",
     "aliases": []
+  },
+  {
+    "word": "tennisbaan",
+    "aliases": []
+  },
+  {
+    "word": "terras",
+    "aliases": []
+  },
+  {
+    "word": "theater",
+    "aliases": [
+      "schouwburg"
+    ]
   },
   {
     "word": "toren",
@@ -176,10 +391,28 @@
     "aliases": []
   },
   {
+    "word": "villa",
+    "aliases": []
+  },
+  {
+    "word": "vliegveld",
+    "aliases": [
+      "luchthaven"
+    ]
+  },
+  {
     "word": "voetbalveld",
     "aliases": [
       "sportveld"
     ]
+  },
+  {
+    "word": "voordeur",
+    "aliases": []
+  },
+  {
+    "word": "vrijheidsbeeld",
+    "aliases": []
   },
   {
     "word": "vuurtoren",
@@ -208,11 +441,19 @@
     ]
   },
   {
+    "word": "zandbak",
+    "aliases": []
+  },
+  {
     "word": "zandkasteel",
     "aliases": []
   },
   {
     "word": "ziekenhuis",
+    "aliases": []
+  },
+  {
+    "word": "zolder",
     "aliases": []
   },
   {

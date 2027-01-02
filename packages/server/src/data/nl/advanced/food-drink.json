@@ -1,5 +1,9 @@
 [
   {
+    "word": "andijvie",
+    "aliases": []
+  },
+  {
     "word": "artisjok",
     "aliases": []
   },
@@ -30,7 +34,19 @@
     "aliases": []
   },
   {
+    "word": "bokkenpootje",
+    "aliases": []
+  },
+  {
+    "word": "burrito",
+    "aliases": []
+  },
+  {
     "word": "cappuccino",
+    "aliases": []
+  },
+  {
+    "word": "champagne",
     "aliases": []
   },
   {
@@ -38,7 +54,18 @@
     "aliases": []
   },
   {
+    "word": "döner kebab",
+    "aliases": [
+      "kebab",
+      "broodje döner"
+    ]
+  },
+  {
     "word": "eclair",
+    "aliases": []
+  },
+  {
+    "word": "energiedrank",
     "aliases": []
   },
   {
@@ -52,9 +79,21 @@
     "aliases": []
   },
   {
+    "word": "fondue",
+    "aliases": [
+      "kaasfondue"
+    ]
+  },
+  {
     "word": "fruitschaal",
     "aliases": [
       "fruitmand"
+    ]
+  },
+  {
+    "word": "gourmetten",
+    "aliases": [
+      "gourmet"
     ]
   },
   {
@@ -66,10 +105,22 @@
     "aliases": []
   },
   {
+    "word": "kerststol",
+    "aliases": []
+  },
+  {
     "word": "kwarktaart",
     "aliases": [
       "cheesecake"
     ]
+  },
+  {
+    "word": "lamsbout",
+    "aliases": []
+  },
+  {
+    "word": "loempia",
+    "aliases": []
   },
   {
     "word": "macaron",
@@ -86,8 +137,26 @@
     ]
   },
   {
+    "word": "noedels",
+    "aliases": []
+  },
+  {
     "word": "olijf",
     "aliases": []
+  },
+  {
+    "word": "omelet",
+    "aliases": []
+  },
+  {
+    "word": "paella",
+    "aliases": []
+  },
+  {
+    "word": "peperkoekmannetje",
+    "aliases": [
+      "gingerbread man"
+    ]
   },
   {
     "word": "poffertjes",
@@ -102,7 +171,19 @@
     "aliases": []
   },
   {
+    "word": "selderij",
+    "aliases": []
+  },
+  {
     "word": "slagroomtaart",
+    "aliases": []
+  },
+  {
+    "word": "sorbet",
+    "aliases": []
+  },
+  {
+    "word": "speklap",
     "aliases": []
   },
   {
@@ -127,6 +208,10 @@
   },
   {
     "word": "tompouce",
+    "aliases": []
+  },
+  {
+    "word": "venkel",
     "aliases": []
   },
   {

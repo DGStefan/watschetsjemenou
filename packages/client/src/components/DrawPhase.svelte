@@ -2,7 +2,7 @@
   import { game } from "../stores";
   import { actions, keyOf } from "../connection";
   import { loadDraft, saveDraft } from "../draft";
-  import { categoryLabel } from "../categories";
+  import { categoryLabel } from "@krabbelketen/shared";
   import Icon from "./Icon.svelte";
   import Timer from "./Timer.svelte";
   import DrawingBoard from "./DrawingBoard.svelte";

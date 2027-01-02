@@ -10,11 +10,49 @@
     ]
   },
   {
+    "word": "balletrokje",
+    "aliases": [
+      "tutu"
+    ]
+  },
+  {
+    "word": "balletschoen",
+    "aliases": []
+  },
+  {
     "word": "baret",
     "aliases": []
   },
   {
+    "word": "beha",
+    "aliases": [
+      "bh"
+    ]
+  },
+  {
+    "word": "bergschoen",
+    "aliases": [
+      "wandelschoen"
+    ]
+  },
+  {
     "word": "bikini",
+    "aliases": []
+  },
+  {
+    "word": "bolhoed",
+    "aliases": []
+  },
+  {
+    "word": "bontjas",
+    "aliases": []
+  },
+  {
+    "word": "bouwhelm",
+    "aliases": []
+  },
+  {
+    "word": "boxershort",
     "aliases": []
   },
   {
@@ -28,11 +66,39 @@
     "aliases": []
   },
   {
+    "word": "broekzak",
+    "aliases": []
+  },
+  {
     "word": "cape",
     "aliases": []
   },
   {
     "word": "capuchon",
+    "aliases": []
+  },
+  {
+    "word": "cowboyhoed",
+    "aliases": []
+  },
+  {
+    "word": "doktersjas",
+    "aliases": []
+  },
+  {
+    "word": "enkelband",
+    "aliases": []
+  },
+  {
+    "word": "fietshelm",
+    "aliases": []
+  },
+  {
+    "word": "haarband",
+    "aliases": []
+  },
+  {
+    "word": "haarspeld",
     "aliases": []
   },
   {
@@ -50,8 +116,29 @@
     ]
   },
   {
+    "word": "heuptasje",
+    "aliases": []
+  },
+  {
     "word": "hoed",
     "aliases": []
+  },
+  {
+    "word": "hoge hak",
+    "aliases": [
+      "hakken",
+      "naaldhak"
+    ]
+  },
+  {
+    "word": "hoge hoed",
+    "aliases": []
+  },
+  {
+    "word": "hoodie",
+    "aliases": [
+      "capuchontrui"
+    ]
   },
   {
     "word": "horloge",
@@ -64,8 +151,20 @@
     ]
   },
   {
+    "word": "joggingbroek",
+    "aliases": [
+      "trainingsbroek"
+    ]
+  },
+  {
     "word": "jurk",
     "aliases": []
+  },
+  {
+    "word": "kaplaars",
+    "aliases": [
+      "regenlaars"
+    ]
   },
   {
     "word": "ketting",
@@ -76,11 +175,27 @@
     "aliases": []
   },
   {
+    "word": "kniekous",
+    "aliases": []
+  },
+  {
     "word": "knoop",
     "aliases": []
   },
   {
+    "word": "koksmuts",
+    "aliases": []
+  },
+  {
+    "word": "korte broek",
+    "aliases": []
+  },
+  {
     "word": "kous",
+    "aliases": []
+  },
+  {
+    "word": "kraag",
     "aliases": []
   },
   {
@@ -100,6 +215,14 @@
     "aliases": []
   },
   {
+    "word": "minirok",
+    "aliases": []
+  },
+  {
+    "word": "mouw",
+    "aliases": []
+  },
+  {
     "word": "muts",
     "aliases": []
   },
@@ -110,6 +233,18 @@
   {
     "word": "oorbel",
     "aliases": []
+  },
+  {
+    "word": "oorwarmers",
+    "aliases": [
+      "oorwarmer"
+    ]
+  },
+  {
+    "word": "panty",
+    "aliases": [
+      "maillot"
+    ]
   },
   {
     "word": "pet",
@@ -123,6 +258,10 @@
   },
   {
     "word": "portemonnee",
+    "aliases": []
+  },
+  {
+    "word": "pruik",
     "aliases": []
   },
   {
@@ -148,6 +287,12 @@
   {
     "word": "rok",
     "aliases": []
+  },
+  {
+    "word": "rolkraagtrui",
+    "aliases": [
+      "coltrui"
+    ]
   },
   {
     "word": "rugzak",
@@ -176,6 +321,20 @@
     "aliases": []
   },
   {
+    "word": "skipak",
+    "aliases": []
+  },
+  {
+    "word": "slabbetje",
+    "aliases": [
+      "slab"
+    ]
+  },
+  {
+    "word": "sleutelhanger",
+    "aliases": []
+  },
+  {
     "word": "slof",
     "aliases": [
       "pantoffel"
@@ -183,6 +342,14 @@
   },
   {
     "word": "sok",
+    "aliases": []
+  },
+  {
+    "word": "sombrero",
+    "aliases": []
+  },
+  {
+    "word": "strohoed",
     "aliases": []
   },
   {
@@ -198,10 +365,30 @@
     ]
   },
   {
+    "word": "teenslipper",
+    "aliases": [
+      "slipper"
+    ]
+  },
+  {
+    "word": "trouwjurk",
+    "aliases": [
+      "bruidsjurk"
+    ]
+  },
+  {
+    "word": "trouwring",
+    "aliases": []
+  },
+  {
     "word": "trui",
     "aliases": [
       "sweater"
     ]
+  },
+  {
+    "word": "tuinbroek",
+    "aliases": []
   },
   {
     "word": "vest",
@@ -224,7 +411,21 @@
     "aliases": []
   },
   {
+    "word": "zakdoek",
+    "aliases": []
+  },
+  {
+    "word": "zwembril",
+    "aliases": []
+  },
+  {
     "word": "zwembroek",
     "aliases": []
+  },
+  {
+    "word": "zwemvest",
+    "aliases": [
+      "reddingsvest"
+    ]
   }
 ]

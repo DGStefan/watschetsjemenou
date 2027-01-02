@@ -1,13 +1,13 @@
 [
   {
+    "word": "american football",
+    "aliases": []
+  },
+  {
     "word": "bal",
     "aliases": [
       "voetbal"
     ]
-  },
-  {
-    "word": "banjo",
-    "aliases": []
   },
   {
     "word": "basketbal",
@@ -22,14 +22,12 @@
     "aliases": []
   },
   {
-    "word": "blokfluit",
+    "word": "boemerang",
     "aliases": []
   },
   {
-    "word": "blokken",
-    "aliases": [
-      "bouwblokken"
-    ]
+    "word": "boksen",
+    "aliases": []
   },
   {
     "word": "bokshandschoen",
@@ -42,8 +40,10 @@
     "aliases": []
   },
   {
-    "word": "cello",
-    "aliases": []
+    "word": "bungeejumpen",
+    "aliases": [
+      "bungeejump"
+    ]
   },
   {
     "word": "dartbord",
@@ -56,60 +56,58 @@
     ]
   },
   {
-    "word": "dobbelsteen",
+    "word": "duikplank",
     "aliases": []
   },
   {
-    "word": "domino",
+    "word": "finishlijn",
     "aliases": [
-      "dominosteen"
+      "finish"
     ]
-  },
-  {
-    "word": "drumstel",
-    "aliases": []
-  },
-  {
-    "word": "drumstok",
-    "aliases": [
-      "drumstokje"
-    ]
-  },
-  {
-    "word": "fluit",
-    "aliases": []
   },
   {
     "word": "frisbee",
     "aliases": []
   },
   {
-    "word": "gitaar",
+    "word": "gele kaart",
     "aliases": []
   },
   {
-    "word": "glijbaan",
-    "aliases": []
+    "word": "golf",
+    "aliases": [
+      "golfen"
+    ]
   },
   {
     "word": "golfclub",
     "aliases": []
   },
   {
-    "word": "harp",
+    "word": "halter",
+    "aliases": [
+      "gewichtheffen"
+    ]
+  },
+  {
+    "word": "hengel",
+    "aliases": [
+      "vishengel"
+    ]
+  },
+  {
+    "word": "hockey",
     "aliases": []
   },
   {
-    "word": "hobbelpaard",
+    "word": "hoekvlag",
     "aliases": [
-      "schommelpaard"
+      "cornervlag"
     ]
   },
   {
-    "word": "hoepel",
-    "aliases": [
-      "hoelahoep"
-    ]
+    "word": "hometrainer",
+    "aliases": []
   },
   {
     "word": "honkbal",
@@ -122,53 +120,56 @@
     ]
   },
   {
+    "word": "hoogspringen",
+    "aliases": []
+  },
+  {
+    "word": "ijshockey",
+    "aliases": []
+  },
+  {
+    "word": "judo",
+    "aliases": []
+  },
+  {
+    "word": "karate",
+    "aliases": []
+  },
+  {
+    "word": "keeper",
+    "aliases": [
+      "doelman"
+    ]
+  },
+  {
+    "word": "keepershandschoen",
+    "aliases": []
+  },
+  {
     "word": "kegel",
     "aliases": []
   },
   {
-    "word": "knuffel",
-    "aliases": [
-      "teddybeer"
-    ]
+    "word": "loopband",
+    "aliases": []
   },
   {
     "word": "medaille",
     "aliases": []
   },
   {
-    "word": "muzieknoot",
+    "word": "pijl en boog",
     "aliases": [
-      "noot"
+      "boogschieten",
+      "handboog"
     ]
   },
   {
-    "word": "piano",
-    "aliases": []
-  },
-  {
-    "word": "pop",
-    "aliases": []
-  },
-  {
-    "word": "puzzel",
+    "word": "rode kaart",
     "aliases": []
   },
   {
     "word": "rugbybal",
-    "aliases": []
-  },
-  {
-    "word": "saxofoon",
-    "aliases": [
-      "sax"
-    ]
-  },
-  {
-    "word": "schaakbord",
-    "aliases": []
-  },
-  {
-    "word": "schaakstuk",
     "aliases": []
   },
   {
@@ -179,7 +180,11 @@
     ]
   },
   {
-    "word": "schommel",
+    "word": "schietschijf",
+    "aliases": []
+  },
+  {
+    "word": "scorebord",
     "aliases": []
   },
   {
@@ -189,9 +194,22 @@
     ]
   },
   {
+    "word": "skeelers",
+    "aliases": [
+      "inline skates",
+      "skeeleren"
+    ]
+  },
+  {
     "word": "ski",
     "aliases": [
       "ski's"
+    ]
+  },
+  {
+    "word": "snorkel",
+    "aliases": [
+      "snorkelen"
     ]
   },
   {
@@ -199,16 +217,22 @@
     "aliases": []
   },
   {
-    "word": "speelgoedauto",
-    "aliases": []
+    "word": "strafschop",
+    "aliases": [
+      "penalty"
+    ]
   },
   {
-    "word": "speelkaart",
-    "aliases": []
+    "word": "surfen",
+    "aliases": [
+      "windsurfen"
+    ]
   },
   {
-    "word": "springtouw",
-    "aliases": []
+    "word": "tennis",
+    "aliases": [
+      "tennissen"
+    ]
   },
   {
     "word": "tennisbal",
@@ -219,46 +243,16 @@
     "aliases": []
   },
   {
-    "word": "tol",
-    "aliases": []
-  },
-  {
-    "word": "treintje",
-    "aliases": [
-      "speelgoedtrein"
-    ]
-  },
-  {
-    "word": "triangel",
-    "aliases": []
-  },
-  {
     "word": "trofee",
     "aliases": [
       "beker"
     ]
   },
   {
-    "word": "trommel",
+    "word": "turnen",
     "aliases": [
-      "drum"
+      "gymnastiek"
     ]
-  },
-  {
-    "word": "trompet",
-    "aliases": []
-  },
-  {
-    "word": "viool",
-    "aliases": []
-  },
-  {
-    "word": "vleugel",
-    "aliases": []
-  },
-  {
-    "word": "vlieger",
-    "aliases": []
   },
   {
     "word": "voetbaldoel",
@@ -276,10 +270,16 @@
     "aliases": []
   },
   {
-    "word": "wip",
-    "aliases": [
-      "wipwap"
-    ]
+    "word": "wielrennen",
+    "aliases": []
+  },
+  {
+    "word": "worstelen",
+    "aliases": []
+  },
+  {
+    "word": "yoga",
+    "aliases": []
   },
   {
     "word": "zwemvliezen",

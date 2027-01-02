@@ -4,7 +4,25 @@
     "aliases": []
   },
   {
+    "word": "afstandsbediening",
+    "aliases": []
+  },
+  {
+    "word": "agenda",
+    "aliases": []
+  },
+  {
     "word": "anker",
+    "aliases": []
+  },
+  {
+    "word": "aquarium",
+    "aliases": [
+      "vissenkom"
+    ]
+  },
+  {
+    "word": "autoband",
     "aliases": []
   },
   {
@@ -34,12 +52,26 @@
     ]
   },
   {
+    "word": "bestek",
+    "aliases": []
+  },
+  {
     "word": "bezem",
+    "aliases": []
+  },
+  {
+    "word": "bijl",
     "aliases": []
   },
   {
     "word": "biljet",
     "aliases": []
+  },
+  {
+    "word": "blik",
+    "aliases": [
+      "conservenblik"
+    ]
   },
   {
     "word": "bloempot",
@@ -48,6 +80,13 @@
   {
     "word": "boek",
     "aliases": []
+  },
+  {
+    "word": "bol wol",
+    "aliases": [
+      "wol",
+      "bolletje wol"
+    ]
   },
   {
     "word": "bom",
@@ -60,6 +99,12 @@
   {
     "word": "bord",
     "aliases": []
+  },
+  {
+    "word": "borstel",
+    "aliases": [
+      "haarborstel"
+    ]
   },
   {
     "word": "brief",
@@ -82,6 +127,17 @@
     ]
   },
   {
+    "word": "computermuis",
+    "aliases": []
+  },
+  {
+    "word": "container",
+    "aliases": [
+      "kliko",
+      "vuilniscontainer"
+    ]
+  },
+  {
     "word": "deken",
     "aliases": []
   },
@@ -99,6 +155,10 @@
   },
   {
     "word": "deurklink",
+    "aliases": []
+  },
+  {
+    "word": "deurmat",
     "aliases": []
   },
   {
@@ -128,6 +188,16 @@
     "aliases": []
   },
   {
+    "word": "eierdopje",
+    "aliases": []
+  },
+  {
+    "word": "elastiek",
+    "aliases": [
+      "elastiekje"
+    ]
+  },
+  {
     "word": "emmer",
     "aliases": []
   },
@@ -136,12 +206,38 @@
     "aliases": []
   },
   {
+    "word": "fietsbel",
+    "aliases": []
+  },
+  {
+    "word": "fietspomp",
+    "aliases": []
+  },
+  {
     "word": "fles",
     "aliases": []
   },
   {
-    "word": "fototoestel",
+    "word": "fopspeen",
+    "aliases": [
+      "speen"
+    ]
+  },
+  {
+    "word": "foto",
     "aliases": []
+  },
+  {
+    "word": "fotolijstje",
+    "aliases": [
+      "fotolijst"
+    ]
+  },
+  {
+    "word": "föhn",
+    "aliases": [
+      "haardroger"
+    ]
   },
   {
     "word": "garde",
@@ -155,6 +251,10 @@
   },
   {
     "word": "gieter",
+    "aliases": []
+  },
+  {
+    "word": "gipsvoet",
     "aliases": []
   },
   {
@@ -184,6 +284,10 @@
     "aliases": []
   },
   {
+    "word": "handboeien",
+    "aliases": []
+  },
+  {
     "word": "handdoek",
     "aliases": []
   },
@@ -198,6 +302,22 @@
     "aliases": []
   },
   {
+    "word": "hoefijzer",
+    "aliases": []
+  },
+  {
+    "word": "hondenmand",
+    "aliases": []
+  },
+  {
+    "word": "hondenriem",
+    "aliases": []
+  },
+  {
+    "word": "ijsschep",
+    "aliases": []
+  },
+  {
     "word": "kaars",
     "aliases": []
   },
@@ -208,7 +328,15 @@
     ]
   },
   {
+    "word": "kaasplank",
+    "aliases": []
+  },
+  {
     "word": "kachel",
+    "aliases": []
+  },
+  {
+    "word": "kalender",
     "aliases": []
   },
   {
@@ -216,7 +344,19 @@
     "aliases": []
   },
   {
+    "word": "kampeerstoel",
+    "aliases": []
+  },
+  {
     "word": "kan",
+    "aliases": []
+  },
+  {
+    "word": "kapmes",
+    "aliases": []
+  },
+  {
+    "word": "kassa",
     "aliases": []
   },
   {
@@ -224,7 +364,29 @@
     "aliases": []
   },
   {
+    "word": "kattenbak",
+    "aliases": []
+  },
+  {
+    "word": "kinderstoel",
+    "aliases": [
+      "babystoel"
+    ]
+  },
+  {
+    "word": "kleerhanger",
+    "aliases": []
+  },
+  {
     "word": "klok",
+    "aliases": []
+  },
+  {
+    "word": "kluis",
+    "aliases": []
+  },
+  {
+    "word": "koelbox",
     "aliases": []
   },
   {
@@ -246,11 +408,13 @@
     "aliases": []
   },
   {
-    "word": "kopje",
-    "aliases": []
+    "word": "kooi",
+    "aliases": [
+      "vogelkooi"
+    ]
   },
   {
-    "word": "koptelefoon",
+    "word": "kopje",
     "aliases": []
   },
   {
@@ -260,11 +424,35 @@
     ]
   },
   {
+    "word": "krabpaal",
+    "aliases": []
+  },
+  {
     "word": "krant",
     "aliases": []
   },
   {
+    "word": "krat",
+    "aliases": [
+      "kratje"
+    ]
+  },
+  {
+    "word": "krijtje",
+    "aliases": [
+      "krijt"
+    ]
+  },
+  {
     "word": "kruk",
+    "aliases": []
+  },
+  {
+    "word": "krukken",
+    "aliases": []
+  },
+  {
+    "word": "kunstgebit",
     "aliases": []
   },
   {
@@ -302,7 +490,19 @@
     "aliases": []
   },
   {
+    "word": "liniaal",
+    "aliases": []
+  },
+  {
+    "word": "lippenstift",
+    "aliases": []
+  },
+  {
     "word": "lucifer",
+    "aliases": []
+  },
+  {
+    "word": "lunchtrommel",
     "aliases": []
   },
   {
@@ -322,7 +522,41 @@
     "aliases": []
   },
   {
-    "word": "microfoon",
+    "word": "mondkapje",
+    "aliases": []
+  },
+  {
+    "word": "muizenval",
+    "aliases": []
+  },
+  {
+    "word": "naaimachine",
+    "aliases": []
+  },
+  {
+    "word": "naald en draad",
+    "aliases": [
+      "naald"
+    ]
+  },
+  {
+    "word": "naambordje",
+    "aliases": []
+  },
+  {
+    "word": "nagelknipper",
+    "aliases": []
+  },
+  {
+    "word": "nagellak",
+    "aliases": []
+  },
+  {
+    "word": "ontstopper",
+    "aliases": []
+  },
+  {
+    "word": "oplader",
     "aliases": []
   },
   {
@@ -334,11 +568,19 @@
     "aliases": []
   },
   {
+    "word": "paperclip",
+    "aliases": []
+  },
+  {
     "word": "paraplu",
     "aliases": []
   },
   {
     "word": "parel",
+    "aliases": []
+  },
+  {
+    "word": "parfum",
     "aliases": []
   },
   {
@@ -350,7 +592,31 @@
     "aliases": []
   },
   {
+    "word": "pil",
+    "aliases": [
+      "pillen"
+    ]
+  },
+  {
+    "word": "pizzasnijder",
+    "aliases": []
+  },
+  {
+    "word": "plakband",
+    "aliases": []
+  },
+  {
     "word": "plank",
+    "aliases": []
+  },
+  {
+    "word": "plant",
+    "aliases": [
+      "kamerplant"
+    ]
+  },
+  {
+    "word": "pleister",
     "aliases": []
   },
   {
@@ -370,13 +636,27 @@
     "aliases": []
   },
   {
+    "word": "printer",
+    "aliases": []
+  },
+  {
     "word": "prullenbak",
     "aliases": [
       "vuilnisbak"
     ]
   },
   {
-    "word": "radio",
+    "word": "pylon",
+    "aliases": [
+      "verkeerskegel"
+    ]
+  },
+  {
+    "word": "rasp",
+    "aliases": []
+  },
+  {
+    "word": "reddingsboei",
     "aliases": []
   },
   {
@@ -394,11 +674,29 @@
     ]
   },
   {
+    "word": "scheermes",
+    "aliases": []
+  },
+  {
     "word": "schep",
     "aliases": []
   },
   {
     "word": "schilderij",
+    "aliases": []
+  },
+  {
+    "word": "schoolbord",
+    "aliases": [
+      "krijtbord"
+    ]
+  },
+  {
+    "word": "schooltas",
+    "aliases": []
+  },
+  {
+    "word": "schrift",
     "aliases": []
   },
   {
@@ -414,11 +712,23 @@
     "aliases": []
   },
   {
+    "word": "shampoo",
+    "aliases": []
+  },
+  {
     "word": "sleutel",
     "aliases": []
   },
   {
     "word": "sleutelbos",
+    "aliases": []
+  },
+  {
+    "word": "sleutelgat",
+    "aliases": []
+  },
+  {
+    "word": "spaarpot",
     "aliases": []
   },
   {
@@ -438,8 +748,24 @@
     "aliases": []
   },
   {
+    "word": "spuit",
+    "aliases": [
+      "injectiespuit"
+    ]
+  },
+  {
+    "word": "stapelbed",
+    "aliases": []
+  },
+  {
     "word": "stekker",
     "aliases": []
+  },
+  {
+    "word": "stift",
+    "aliases": [
+      "viltstift"
+    ]
   },
   {
     "word": "stoel",
@@ -450,15 +776,43 @@
     "aliases": []
   },
   {
+    "word": "stokjes",
+    "aliases": [
+      "eetstokjes"
+    ]
+  },
+  {
+    "word": "stopbord",
+    "aliases": []
+  },
+  {
     "word": "stopcontact",
     "aliases": []
+  },
+  {
+    "word": "stuur",
+    "aliases": []
+  },
+  {
+    "word": "tablet",
+    "aliases": [
+      "ipad"
+    ]
   },
   {
     "word": "tafel",
     "aliases": []
   },
   {
+    "word": "tafelkleed",
+    "aliases": []
+  },
+  {
     "word": "tandenborstel",
+    "aliases": []
+  },
+  {
+    "word": "tandpasta",
     "aliases": []
   },
   {
@@ -496,15 +850,31 @@
     "aliases": []
   },
   {
+    "word": "thermosfles",
+    "aliases": [
+      "thermoskan"
+    ]
+  },
+  {
     "word": "ticket",
     "aliases": [
       "kaartje"
     ]
   },
   {
+    "word": "toetsenbord",
+    "aliases": []
+  },
+  {
     "word": "toilet",
     "aliases": [
       "wc"
+    ]
+  },
+  {
+    "word": "ton",
+    "aliases": [
+      "vat"
     ]
   },
   {
@@ -516,8 +886,19 @@
     "aliases": []
   },
   {
+    "word": "vaatdoek",
+    "aliases": []
+  },
+  {
     "word": "veer",
     "aliases": []
+  },
+  {
+    "word": "veger en blik",
+    "aliases": [
+      "stoffer en blik",
+      "stoffer"
+    ]
   },
   {
     "word": "ventilator",
@@ -532,7 +913,15 @@
     "aliases": []
   },
   {
+    "word": "verkeersbord",
+    "aliases": []
+  },
+  {
     "word": "verrekijker",
+    "aliases": []
+  },
+  {
+    "word": "visnet",
     "aliases": []
   },
   {
@@ -540,7 +929,23 @@
     "aliases": []
   },
   {
+    "word": "vliegenmepper",
+    "aliases": []
+  },
+  {
+    "word": "voerbak",
+    "aliases": []
+  },
+  {
     "word": "vork",
+    "aliases": []
+  },
+  {
+    "word": "vuilniszak",
+    "aliases": []
+  },
+  {
+    "word": "washandje",
     "aliases": []
   },
   {
@@ -556,6 +961,23 @@
   {
     "word": "waterkoker",
     "aliases": []
+  },
+  {
+    "word": "watje",
+    "aliases": [
+      "watten"
+    ]
+  },
+  {
+    "word": "wc-borstel",
+    "aliases": []
+  },
+  {
+    "word": "wc-papier",
+    "aliases": [
+      "toiletpapier",
+      "wc-rol"
+    ]
   },
   {
     "word": "weegschaal",
@@ -576,7 +998,15 @@
     "aliases": []
   },
   {
+    "word": "winkelmandje",
+    "aliases": []
+  },
+  {
     "word": "zaag",
+    "aliases": []
+  },
+  {
+    "word": "zadel",
     "aliases": []
   },
   {
@@ -585,6 +1015,10 @@
   },
   {
     "word": "zeep",
+    "aliases": []
+  },
+  {
+    "word": "zonnescherm",
     "aliases": []
   }
 ]

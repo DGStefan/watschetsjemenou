@@ -10,6 +10,10 @@
     "aliases": []
   },
   {
+    "word": "catamaran",
+    "aliases": []
+  },
+  {
     "word": "cruiseschip",
     "aliases": []
   },
@@ -19,10 +23,6 @@
   },
   {
     "word": "dubbeldekker",
-    "aliases": []
-  },
-  {
-    "word": "duikboot",
     "aliases": []
   },
   {
@@ -70,7 +70,25 @@
     ]
   },
   {
+    "word": "lijkwagen",
+    "aliases": []
+  },
+  {
     "word": "maanlander",
+    "aliases": []
+  },
+  {
+    "word": "marsrover",
+    "aliases": []
+  },
+  {
+    "word": "motor met zijspan",
+    "aliases": [
+      "zijspan"
+    ]
+  },
+  {
+    "word": "oldtimer",
     "aliases": []
   },
   {
@@ -82,6 +100,10 @@
     "aliases": []
   },
   {
+    "word": "riksja",
+    "aliases": []
+  },
+  {
     "word": "ruimtependel",
     "aliases": [
       "spaceshuttle"
@@ -89,6 +111,18 @@
   },
   {
     "word": "ruimtestation",
+    "aliases": []
+  },
+  {
+    "word": "satelliet",
+    "aliases": []
+  },
+  {
+    "word": "scootmobiel",
+    "aliases": []
+  },
+  {
+    "word": "segway",
     "aliases": []
   },
   {
@@ -122,6 +156,10 @@
     ]
   },
   {
+    "word": "strijdwagen",
+    "aliases": []
+  },
+  {
     "word": "tankwagen",
     "aliases": [
       "tankauto"
@@ -132,10 +170,26 @@
     "aliases": []
   },
   {
+    "word": "trolleybus",
+    "aliases": []
+  },
+  {
+    "word": "tuktuk",
+    "aliases": []
+  },
+  {
+    "word": "tweedekker",
+    "aliases": []
+  },
+  {
     "word": "verhuiswagen",
     "aliases": [
       "verhuisbus"
     ]
+  },
+  {
+    "word": "vliegdekschip",
+    "aliases": []
   },
   {
     "word": "vliegend tapijt",

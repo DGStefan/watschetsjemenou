@@ -16,7 +16,43 @@
     "aliases": []
   },
   {
+    "word": "bok",
+    "aliases": []
+  },
+  {
+    "word": "buldog",
+    "aliases": []
+  },
+  {
     "word": "cavia",
+    "aliases": []
+  },
+  {
+    "word": "cheeta",
+    "aliases": [
+      "jachtluipaard"
+    ]
+  },
+  {
+    "word": "chihuahua",
+    "aliases": []
+  },
+  {
+    "word": "clownvis",
+    "aliases": []
+  },
+  {
+    "word": "dalmatier",
+    "aliases": []
+  },
+  {
+    "word": "dinosaurus",
+    "aliases": [
+      "dino"
+    ]
+  },
+  {
+    "word": "dodo",
     "aliases": []
   },
   {
@@ -37,6 +73,10 @@
   },
   {
     "word": "egel",
+    "aliases": []
+  },
+  {
+    "word": "ekster",
     "aliases": []
   },
   {
@@ -61,6 +101,10 @@
   },
   {
     "word": "geit",
+    "aliases": []
+  },
+  {
+    "word": "gier",
     "aliases": []
   },
   {
@@ -90,7 +134,23 @@
     "aliases": []
   },
   {
+    "word": "hamerhaai",
+    "aliases": []
+  },
+  {
     "word": "hamster",
+    "aliases": []
+  },
+  {
+    "word": "hamsterwiel",
+    "aliases": []
+  },
+  {
+    "word": "haring",
+    "aliases": []
+  },
+  {
+    "word": "herdershond",
     "aliases": []
   },
   {
@@ -108,7 +168,23 @@
     "aliases": []
   },
   {
+    "word": "ijsvogel",
+    "aliases": []
+  },
+  {
+    "word": "kaketoe",
+    "aliases": []
+  },
+  {
+    "word": "kakkerlak",
+    "aliases": []
+  },
+  {
     "word": "kalf",
+    "aliases": []
+  },
+  {
+    "word": "kalkoen",
     "aliases": []
   },
   {
@@ -140,11 +216,35 @@
     "aliases": []
   },
   {
+    "word": "kikkervisje",
+    "aliases": [
+      "dikkopje"
+    ]
+  },
+  {
     "word": "kip",
     "aliases": []
   },
   {
+    "word": "kitten",
+    "aliases": []
+  },
+  {
+    "word": "koala",
+    "aliases": [
+      "koalabeer"
+    ]
+  },
+  {
     "word": "koe",
+    "aliases": []
+  },
+  {
+    "word": "koekoek",
+    "aliases": []
+  },
+  {
+    "word": "kogelvis",
     "aliases": []
   },
   {
@@ -212,7 +312,15 @@
     ]
   },
   {
+    "word": "merel",
+    "aliases": []
+  },
+  {
     "word": "mier",
+    "aliases": []
+  },
+  {
+    "word": "mierenkolonie",
     "aliases": []
   },
   {
@@ -224,11 +332,23 @@
     "aliases": []
   },
   {
+    "word": "mot",
+    "aliases": []
+  },
+  {
     "word": "mug",
     "aliases": []
   },
   {
     "word": "muis",
+    "aliases": []
+  },
+  {
+    "word": "mus",
+    "aliases": []
+  },
+  {
+    "word": "naaktslak",
     "aliases": []
   },
   {
@@ -258,6 +378,10 @@
     "aliases": []
   },
   {
+    "word": "oorworm",
+    "aliases": []
+  },
+  {
     "word": "otter",
     "aliases": []
   },
@@ -270,6 +394,12 @@
     "aliases": []
   },
   {
+    "word": "paling",
+    "aliases": [
+      "aal"
+    ]
+  },
+  {
     "word": "panda",
     "aliases": []
   },
@@ -278,11 +408,31 @@
     "aliases": []
   },
   {
+    "word": "parkiet",
+    "aliases": []
+  },
+  {
     "word": "pauw",
     "aliases": []
   },
   {
-    "word": "pinguin",
+    "word": "pelikaan",
+    "aliases": []
+  },
+  {
+    "word": "pinguïn",
+    "aliases": []
+  },
+  {
+    "word": "piranha",
+    "aliases": []
+  },
+  {
+    "word": "pissebed",
+    "aliases": []
+  },
+  {
+    "word": "poedel",
     "aliases": []
   },
   {
@@ -290,7 +440,19 @@
     "aliases": []
   },
   {
+    "word": "puppy",
+    "aliases": []
+  },
+  {
+    "word": "ram",
+    "aliases": []
+  },
+  {
     "word": "rat",
+    "aliases": []
+  },
+  {
+    "word": "ratelslang",
     "aliases": []
   },
   {
@@ -299,6 +461,10 @@
   },
   {
     "word": "rendier",
+    "aliases": []
+  },
+  {
+    "word": "roodborstje",
     "aliases": []
   },
   {
@@ -324,6 +490,12 @@
   {
     "word": "slak",
     "aliases": []
+  },
+  {
+    "word": "slakkenhuis",
+    "aliases": [
+      "slakkenhuisje"
+    ]
   },
   {
     "word": "slang",
@@ -354,7 +526,33 @@
     "aliases": []
   },
   {
+    "word": "t-rex",
+    "aliases": [
+      "tyrannosaurus"
+    ]
+  },
+  {
+    "word": "tarantula",
+    "aliases": [
+      "vogelspin"
+    ]
+  },
+  {
+    "word": "teckel",
+    "aliases": [
+      "worsthond"
+    ]
+  },
+  {
+    "word": "teek",
+    "aliases": []
+  },
+  {
     "word": "tijger",
+    "aliases": []
+  },
+  {
+    "word": "tonijn",
     "aliases": []
   },
   {
@@ -366,6 +564,10 @@
     "aliases": [
       "big"
     ]
+  },
+  {
+    "word": "veulen",
+    "aliases": []
   },
   {
     "word": "vis",
@@ -384,8 +586,18 @@
     "aliases": []
   },
   {
+    "word": "vlo",
+    "aliases": []
+  },
+  {
     "word": "vos",
     "aliases": []
+  },
+  {
+    "word": "vuurvliegje",
+    "aliases": [
+      "glimworm"
+    ]
   },
   {
     "word": "walrus",
@@ -414,7 +626,15 @@
     ]
   },
   {
+    "word": "zalm",
+    "aliases": []
+  },
+  {
     "word": "zebra",
+    "aliases": []
+  },
+  {
+    "word": "zee-egel",
     "aliases": []
   },
   {
@@ -435,6 +655,10 @@
   },
   {
     "word": "zwaan",
+    "aliases": []
+  },
+  {
+    "word": "zwaardvis",
     "aliases": []
   },
   {
