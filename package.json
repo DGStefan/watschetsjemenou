@@ -20,6 +20,7 @@
     "dev:server": "npm run dev --workspace @krabbelketen/server",
     "dev:client": "npm run dev --workspace @krabbelketen/client",
     "build": "npm run build --workspace @krabbelketen/client && npm run build --workspace @krabbelketen/server",
+    "bots": "node packages/client/scripts/bots.mjs",
     "start": "node packages/server/dist/index.js",
     "typecheck": "npm run typecheck --workspaces --if-present"
   },
