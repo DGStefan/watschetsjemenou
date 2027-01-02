@@ -191,6 +191,7 @@ export const actions = {
     requestJoin(name, avatar, { room, mustExist }),
   setDifficulty: (difficulty: Difficulty) =>
     socket.emit("setDifficulty", { difficulty }),
+  setCategories: (categories: string[]) => socket.emit("setCategories", { categories }),
   start: () => socket.emit("start"),
   cancelStart: () => socket.emit("cancelStart"),
   extendStart: () => socket.emit("extendStart"),

@@ -22,7 +22,7 @@ export const CATEGORY_LABELS: Record<Language, Record<string, string>> = {
     jobs: "Beroepen",
     "actions-feelings": "Doen & voelen",
     characters: "Personages",
-    celebrities: "Beroemdheden",
+    celebrities: "Beroemd\u00adheden", // mag in een smal vakje afbreken
     "fantasy-holidays": "Fantasie & feest",
     abstract: "Abstract",
     sayings: "Gezegdes",

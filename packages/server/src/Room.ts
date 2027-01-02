@@ -30,7 +30,7 @@ export class Room {
   status: RoomStatus = "waiting";
   private players: Player[] = []; // op volgorde van binnenkomst
   private nextNr = 1;
-  // De leider start het potje en kiest de moeilijkheid.
+  // De leider start het potje en kiest de woorden.
   private leader: Player | null = null;
   // Sinds wanneer de rest op de leider wacht (zie settle); null = nu niet.
   private waitingSince: number | null = null;
@@ -43,6 +43,8 @@ export class Room {
   // als de hele lijst van dat niveau een keer geweest is. Leeft alleen in het
   // geheugen van de room en verdwijnt bij het opruimen.
   private readonly decks = new Map<Difficulty, Deck>();
+  // De categorieën die meedoen, per niveau; ontbreekt een niveau, dan alles.
+  private readonly chosen = new Map<Difficulty, Set<string>>();
   // Laatste onthulling, bewaard zolang status "reveal" is, zodat een speler die
   // op dat scherm refresht het terugkrijgt.
   private lastReveal: Omit<RevealPayload, keyof PagePayload | "turner" | "reactions"> | null = null;
@@ -92,6 +94,21 @@ export class Room {
     this.difficulty = difficulty;
     this.waitingSince = null; // de leider is er duidelijk nog
     this.settle(now);
+  }
+
+  /** Kies welke categorieën van dit niveau meedoen; niets gekozen = alles. */
+  setCategories(keys: string[], now = Date.now()): void {
+    if (this.status !== "waiting" || !Array.isArray(keys)) return;
+    const all = dictionary.categoriesOf(this.difficulty);
+    const on = all.filter(({ key }) => keys.includes(key));
+    if (on.length === 0 || on.length === all.length) this.chosen.delete(this.difficulty);
+    else this.chosen.set(this.difficulty, new Set(on.map(({ key }) => key)));
+    this.waitingSince = null; // de leider is er duidelijk nog
+    this.settle(now);
+  }
+
+  private isOn(category: string): boolean {
+    return this.chosen.get(this.difficulty)?.has(category) ?? true;
   }
 
   /** De stapel van een niveau; lui aangemaakt en daarna hergebruikt. */
@@ -344,6 +361,9 @@ export class Room {
       minPlayers: config.minPlayers,
       canStart: this.canStart,
       difficulty: this.difficulty,
+      categories: dictionary
+        .categoriesOf(this.difficulty)
+        .map((category) => ({ ...category, on: this.isOn(category.key) })),
       leader: this.leader?.nr ?? null,
       takeoverInMs: this.takeoverIn(now),
       startInMs: this.startAt === null ? null : Math.max(0, this.startAt - now),
@@ -447,7 +467,9 @@ export class Room {
     });
     this.game = game;
     // Trek per speler een woord uit de stapel van het gekozen niveau.
-    const words = this.deckFor(this.difficulty).draw(this.players.length);
+    const words = this.deckFor(this.difficulty).draw(this.players.length, (word) =>
+      this.isOn(dictionary.categoryFor(word) ?? ""),
+    );
     if (words.length < this.players.length) {
       console.warn(
         `[room ${this.code}] pool "${this.difficulty}" heeft te weinig woorden ` +

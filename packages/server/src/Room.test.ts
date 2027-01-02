@@ -395,3 +395,36 @@ test("een lege wachtkamer blijft nog even bestaan, bijv. terwijl je de code deel
   assert.ok(room.isLeader("b"));
   assert.ok(!room.isExpired(1000 + config.emptyRoomMs));
 });
+
+test("de gekozen categorieën bepalen de woorden, per niveau", (t) => {
+  t.mock.timers.enable({ apis: ["setTimeout"] });
+  const { room } = lobby("a", "b", "c", "d");
+  const on = () => room.waitingPayload().categories.filter((c) => c.on).map((c) => c.key);
+  const all = on().length;
+  assert.equal(all, room.waitingPayload().categories.length, "standaard doet alles mee");
+
+  room.setCategories(["countries", "bestaat niet", "countries"]);
+  assert.deepEqual(on(), ["countries"]);
+  room.setDifficulty("geavanceerd");
+  assert.ok(on().includes("sayings"), "het andere niveau heeft een eigen keuze");
+  room.setDifficulty("eenvoudig");
+  assert.deepEqual(on(), ["countries"]);
+
+  const phases: PhasePayload[] = [];
+  room.startGame({ ...SILENT, sendPhase: (_id, phase) => phases.push(phase) });
+  assert.deepEqual(phases.map((p) => p.category), Array(4).fill("countries"));
+  room.setCategories(["animals"]);
+  assert.deepEqual(on(), ["countries"], "niet tijdens een potje");
+  room.dispose();
+});
+
+test("niets gekozen betekent dat alles meedoet", () => {
+  const { room } = lobby("a", "b");
+  const off = () => room.waitingPayload().categories.filter((c) => !c.on).length;
+  room.setCategories(["animals"]);
+  assert.ok(off() > 0);
+  room.setCategories([]);
+  assert.equal(off(), 0);
+  room.setCategories("animals" as never);
+  assert.equal(off(), 0, "onzin van een client");
+});

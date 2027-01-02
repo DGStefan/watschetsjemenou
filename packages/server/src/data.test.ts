@@ -28,6 +28,15 @@ for (const [language, levels] of Object.entries(wordSets)) {
     assert.deepEqual(double, []);
   });
 
+  test(`${language}: elke categorie heeft genoeg woorden om los te kiezen`, () => {
+    for (const [level, words] of Object.entries(levels)) {
+      const count = new Map<string, number>();
+      for (const { category } of words) count.set(category, (count.get(category) ?? 0) + 1);
+      const small = [...count].filter(([, n]) => n < 20);
+      assert.deepEqual(small, [], level);
+    }
+  });
+
   test(`${language}: elke categorie heeft een naam, en andersom`, () => {
     const used = new Set(entries.map((entry) => entry.category));
     const named = Object.keys(CATEGORY_LABELS[language as Language]);

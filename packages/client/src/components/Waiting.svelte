@@ -5,13 +5,29 @@
   import { avatarUrl } from "../avatars";
   import { MASCOT } from "../brand";
   import { ranksOf } from "../ranks";
+  import { categoryLabel } from "@krabbelketen/shared";
+  import CategoryIcon from "./CategoryIcon.svelte";
   import Icon from "./Icon.svelte";
   import Invite from "./Invite.svelte";
   import Seconds from "./Seconds.svelte";
+  import WordSettings from "./WordSettings.svelte";
 
   $: waiting = $game.waiting;
-  // De moeilijkheid is gedeeld: iedereen in de lobby ziet dezelfde keuze.
+  // De woorden zijn gedeeld: iedereen in de lobby ziet dezelfde keuze.
+  let settings: WordSettings;
   $: difficulty = waiting?.difficulty ?? "eenvoudig";
+  $: categories = waiting?.categories ?? [];
+  $: picked = categories.filter((c) => c.on);
+  $: summary = summarize(
+    picked.map((c) => categoryLabel(c.key)),
+    categories.filter((c) => !c.on).map((c) => categoryLabel(c.key)),
+  );
+  function summarize(on: string[], off: string[]): string {
+    if (off.length === 0) return "Alle categorieën";
+    if (on.length <= 3) return list(on);
+    if (off.length <= 2) return `Alles behalve ${list(off)}`;
+    return `${on.length} van de ${on.length + off.length} categorieën`;
+  }
   $: scores = waiting?.scores ?? [];
   $: anyPoints = scores.some((s) => s.points > 0);
   $: ranks = ranksOf(scores);
@@ -158,34 +174,24 @@
     </div>
   {/if}
 
-  <div class="settings">
-    <span class="label" id="words">Woorden</span>
-    {#if leading}
-      <div class="toggle" role="group" aria-labelledby="words">
-        <button
-          class:active={difficulty === "eenvoudig"}
-          aria-pressed={difficulty === "eenvoudig"}
-          on:click={() => actions.setDifficulty("eenvoudig")}
-        >
-          Eenvoudig
-        </button>
-        <button
-          class:active={difficulty === "geavanceerd"}
-          aria-pressed={difficulty === "geavanceerd"}
-          on:click={() => actions.setDifficulty("geavanceerd")}
-        >
-          Geavanceerd
-        </button>
-      </div>
-    {:else}
-      <strong class="choice">{difficulty === "eenvoudig" ? "Eenvoudig" : "Geavanceerd"}</strong>
+  <!-- Iedereen ziet met welke woorden je speelt; alleen de leider past het aan. -->
+  <button class="words" on:click={() => settings.open()}>
+    <span class="what">
+      <strong>{difficulty === "eenvoudig" ? "Eenvoudig" : "Geavanceerd"}</strong>
+      <span>{summary}</span>
+    </span>
+    <span class="edit">
+      <span>{leading ? "Aanpassen" : "Bekijken"}</span>
+      {#if leading}<Icon name="pencil" />{/if}
+    </span>
+    <!-- Bij (bijna) alles zegt de tekst al genoeg. -->
+    {#if categories.length - picked.length > 2}
+      <span class="pics" aria-hidden="true">
+        {#each picked as { key } (key)}<CategoryIcon category={key} />{/each}
+      </span>
     {/if}
-    <p>
-      {difficulty === "eenvoudig"
-        ? "Gewone woorden, goed te tekenen."
-        : "Lastig, dus meer kans op misverstanden!"}
-    </p>
-  </div>
+  </button>
+  <WordSettings bind:this={settings} {difficulty} {categories} {leading} />
 
   {#if leading && waiting?.canStart}
     <div class="actions">
@@ -335,32 +341,28 @@
     text-indent: 0.12em;
   }
 
-  .settings {
+  .words {
     display: flex;
     flex-wrap: wrap;
     align-items: center;
-    justify-content: space-between;
-    gap: 8px 12px;
-    margin-top: 24px;
-    padding-top: 16px;
-    border-top: 3px dotted rgba(31, 45, 77, 0.2);
-  }
-  .label { font-weight: 800; }
-  .settings p { flex-basis: 100%; margin: 0; font-size: 0.9rem; color: var(--muted); }
-  .toggle { display: flex; flex: 1 0 auto; max-width: 300px; padding: 3px; background: #eef2fa; border: 2.5px solid var(--ink); border-radius: 14px; }
-  .toggle button {
-    flex: 1 0 auto;
-    margin: 0;
-    padding: 7px 8px;
-    font-size: 0.9rem;
+    gap: 10px 12px;
+    width: 100%;
+    margin: 24px 0 0;
+    padding: 10px 14px;
+    text-align: left;
     color: var(--ink);
-    background: none;
-    border: none;
-    border-radius: 9px;
+    background: #f5f3ff;
+    border: 2.5px solid var(--ink);
+    border-radius: 16px;
     box-shadow: none;
   }
-  .toggle button:active:not(:disabled) { transform: none; box-shadow: none; }
-  .toggle .active { color: #fff; background: var(--purple); }
+  .words:active:not(:disabled) { transform: scale(0.98); box-shadow: none; }
+  .pics { display: flex; flex-basis: 100%; flex-wrap: wrap; gap: 8px 9px; font-size: 1.35rem; }
+  .what { flex: 1; min-width: 0; line-height: 1.25; }
+  .what strong { display: block; }
+  .what span { font-size: 0.85rem; font-weight: 600; color: var(--muted); overflow-wrap: anywhere; }
+  .edit { flex: none; font-size: 1.1rem; }
+  .edit span { font-size: 0.85rem; color: #4b3fb0; text-decoration: underline; text-underline-offset: 3px; }
 
   /* Ook met veel spelers blijft de startknop in beeld. */
   .actions {
@@ -380,6 +382,8 @@
     .host { margin: 10px 0 20px; gap: 14px; }
     .host img { width: 54px; }
     .players { --seat: 76px; --across: 3; }
+    /* Te smal voor het woord erbij; het potloodje zegt genoeg. */
+    .edit span { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); }
   }
   @media (max-width: 340px) {
     .players { --seat: 66px; }

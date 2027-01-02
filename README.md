@@ -182,6 +182,9 @@ Er zijn twee woordenlijsten, te kiezen in de wachtkamer. De keuze is **gedeeld**
 iedereen in de lobby ziet dezelfde instelling, de leider kiest, en hij blijft
 tussen potjes door onthouden.
 
+In hetzelfde venster kiest de leider welke **categorieën** meedoen. Zet je er één aan,
+dan speel je een themaronde. Elk niveau onthoudt zijn eigen keuze.
+
 - `data/nl/easy/` — gewone, goed tekenbare woorden.
 - `data/nl/advanced/` — samenstellingen en abstracte woorden. Lastiger te
   tekenen, dus meer kans dat de boodschap onderweg hilarisch ontspoort (juist de

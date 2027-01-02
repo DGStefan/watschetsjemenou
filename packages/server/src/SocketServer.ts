@@ -155,6 +155,14 @@ export class SocketServer {
       this.io.to(code).emit("waiting", r.waitingPayload());
     });
 
+    socket.on("setCategories", ({ categories }) => {
+      this.act(socket, (room, id) => {
+        if (!room.isLeader(id)) return;
+        room.setCategories(categories);
+        this.sendWaiting(room);
+      });
+    });
+
     socket.on("start", () => {
       const code = socket.data.room;
       if (!code) return;

@@ -53,3 +53,17 @@ test("geen naadloze herhaling op de grens van twee rondes", () => {
     assert.notEqual(drawn[i], drawn[i - 1], `dubbel op index ${i}: ${drawn}`);
   }
 });
+
+test("trekt alleen wat mag, en onthoudt wat al geweest is", () => {
+  const deck = new Deck(["a1", "a2", "b1", "b2"], identity);
+  const a = (word: string) => word.startsWith("a");
+  assert.deepEqual(deck.draw(1, a), ["a2"]);
+  assert.deepEqual(deck.draw(1, a), ["a1"]);
+  assert.ok(a(deck.draw(1, a)[0]), "de a's zijn op: opnieuw schudden");
+  // Een andere keuze begint niet van voren af aan.
+  assert.deepEqual(deck.draw(2).filter((w) => !a(w)).length, 2, "de b's waren nog niet geweest");
+});
+
+test("mag er niets, dan komt er niets", () => {
+  assert.deepEqual(new Deck(["a"], identity).draw(2, () => false), []);
+});

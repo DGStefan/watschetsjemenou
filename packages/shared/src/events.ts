@@ -16,6 +16,7 @@ import type {
   PausePayload,
   RevealPayload,
   StartPayload,
+  CategoriesPayload,
   SubmitPayload,
   Turner,
 } from "./types";
@@ -45,6 +46,8 @@ export interface ClientToServerEvents {
   join: (payload: JoinPayload) => void;
   // Kies de (gedeelde) moeilijkheid voor de hele lobby; alleen de leider.
   setDifficulty: (payload: StartPayload) => void;
+  // Kies welke woordcategorieën van dit niveau meedoen; alleen de leider.
+  setCategories: (payload: CategoriesPayload) => void;
   // Start het potje; zit er nog iemand in de boekjes, dan begint een afteller.
   // Alleen de leider, net als het stoppen daarvan.
   start: () => void;

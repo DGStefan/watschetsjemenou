@@ -17,6 +17,17 @@ export interface StartPayload {
   difficulty: Difficulty;
 }
 
+/** Een woordcategorie waaruit de leider kan kiezen; zie ook categories.ts. */
+export interface CategoryOption {
+  key: string;
+  words: number; // zoveel woorden heeft hij
+  on: boolean; // doet mee
+}
+
+export interface CategoriesPayload {
+  categories: string[]; // de sleutels die meedoen; leeg = alles
+}
+
 /** Wat een speler aan het begin van een fase te zien krijgt. */
 export type Prompt =
   | { kind: "word"; text: string } // teken dit woord
@@ -71,6 +82,7 @@ export interface WaitingPayload {
   minPlayers: number;
   canStart: boolean;
   difficulty: Difficulty; // de gedeelde keuze voor de hele lobby
+  categories: CategoryOption[]; // van dit niveau
   scores: LobbyPlayer[]; // lopend toernooi-totaal, hoog naar laag
   leader: number | null; // `nr` van wie het spel start en instelt
   // Zo lang nog tot een ander de leiding mag overnemen; null = nu niet aan de orde.

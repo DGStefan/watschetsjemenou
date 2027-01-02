@@ -1,5 +1,13 @@
 [
   {
+    "word": "afstuderen",
+    "aliases": []
+  },
+  {
+    "word": "behangen",
+    "aliases": []
+  },
+  {
     "word": "betalen",
     "aliases": []
   },
@@ -8,13 +16,68 @@
     "aliases": []
   },
   {
+    "word": "blozen",
+    "aliases": []
+  },
+  {
+    "word": "demonstreren",
+    "aliases": [
+      "protesteren"
+    ]
+  },
+  {
     "word": "denken",
     "aliases": [
       "nadenken"
     ]
   },
   {
+    "word": "flirten",
+    "aliases": []
+  },
+  {
+    "word": "hypnotiseren",
+    "aliases": []
+  },
+  {
+    "word": "ijsberen",
+    "aliases": []
+  },
+  {
+    "word": "inparkeren",
+    "aliases": [
+      "fileparkeren",
+      "parkeren"
+    ]
+  },
+  {
+    "word": "luistervinken",
+    "aliases": [
+      "afluisteren"
+    ]
+  },
+  {
+    "word": "mediteren",
+    "aliases": []
+  },
+  {
+    "word": "onderhandelen",
+    "aliases": []
+  },
+  {
+    "word": "opscheppen",
+    "aliases": []
+  },
+  {
     "word": "ramen lappen",
+    "aliases": []
+  },
+  {
+    "word": "roddelen",
+    "aliases": []
+  },
+  {
+    "word": "slaapwandelen",
     "aliases": []
   },
   {
@@ -22,7 +85,35 @@
     "aliases": []
   },
   {
+    "word": "sneeuwruimen",
+    "aliases": [
+      "sneeuwschuiven"
+    ]
+  },
+  {
+    "word": "solliciteren",
+    "aliases": []
+  },
+  {
+    "word": "speeddaten",
+    "aliases": []
+  },
+  {
+    "word": "spieken",
+    "aliases": []
+  },
+  {
+    "word": "uitglijden over een bananenschil",
+    "aliases": [
+      "uitglijden"
+    ]
+  },
+  {
     "word": "verdwalen",
+    "aliases": []
+  },
+  {
+    "word": "verhuizen",
     "aliases": []
   }
 ]

@@ -50,6 +50,18 @@ class DictionaryImpl {
     return this.sets[language][difficulty].length;
   }
 
+  /** De categorieën van een niveau, in vaste volgorde. */
+  categoriesOf(
+    difficulty: Difficulty,
+    language: Language = DEFAULT_LANGUAGE,
+  ): { key: string; words: number }[] {
+    const count = new Map<string, number>();
+    for (const { category } of this.sets[language][difficulty]) {
+      count.set(category, (count.get(category) ?? 0) + 1);
+    }
+    return [...count].map(([key, words]) => ({ key, words }));
+  }
+
   /** Aliassen van een bekend woord (leeg als het woord niet voorkomt). */
   aliasesFor(word: string): string[] {
     return this.aliasByWord.get(normalize(word)) ?? [];

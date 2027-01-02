@@ -8,7 +8,23 @@
     "aliases": []
   },
   {
+    "word": "beeldhouwer",
+    "aliases": []
+  },
+  {
+    "word": "buikspreker",
+    "aliases": []
+  },
+  {
+    "word": "chirurg",
+    "aliases": []
+  },
+  {
     "word": "conducteur",
+    "aliases": []
+  },
+  {
+    "word": "dakdekker",
     "aliases": []
   },
   {
@@ -16,11 +32,41 @@
     "aliases": []
   },
   {
+    "word": "gids",
+    "aliases": [
+      "reisleider"
+    ]
+  },
+  {
+    "word": "glasblazer",
+    "aliases": []
+  },
+  {
     "word": "imker",
     "aliases": []
   },
   {
+    "word": "influencer",
+    "aliases": []
+  },
+  {
+    "word": "makelaar",
+    "aliases": []
+  },
+  {
     "word": "nachtwaker",
+    "aliases": []
+  },
+  {
+    "word": "notaris",
+    "aliases": []
+  },
+  {
+    "word": "opticien",
+    "aliases": []
+  },
+  {
+    "word": "pottenbakker",
     "aliases": []
   },
   {
@@ -29,6 +75,10 @@
   },
   {
     "word": "schoorsteenveger",
+    "aliases": []
+  },
+  {
+    "word": "slotenmaker",
     "aliases": []
   },
   {
@@ -46,13 +96,33 @@
     "aliases": []
   },
   {
+    "word": "stratenmaker",
+    "aliases": []
+  },
+  {
+    "word": "stuntman",
+    "aliases": [
+      "stuntvrouw"
+    ]
+  },
+  {
     "word": "sumoworstelaar",
+    "aliases": []
+  },
+  {
+    "word": "tolk",
     "aliases": []
   },
   {
     "word": "uitvinder",
     "aliases": [
       "professor"
+    ]
+  },
+  {
+    "word": "waarzegger",
+    "aliases": [
+      "waarzegster"
     ]
   }
 ]
